@@ -415,3 +415,25 @@ body.yi{font-size:18px}
 .qr{display:inline-block;margin-top:6px}.qr img{display:block;width:132px;height:auto;border-radius:12px;border:1px solid var(--line)}
 .video{margin-top:26px;max-width:720px}.video .player{margin:10px 0;min-height:120px}.video .player iframe{border-radius:var(--r);background:#000}.video .player .lb{font-size:.9rem;color:var(--muted)}.video .player .lb a{color:var(--gold)}
 @media (prefers-color-scheme:dark){.givebtn{background:var(--goldb);color:#1c1108}.givebtn:hover{background:#f0d27e}}
+
+/* a picture of a statement; the tools on a collection page; gifts by card */
+.picrow{margin:10px 0 0}.picrow .sb{font-size:.82rem;padding:8px 13px}
+.tools{margin:12px 0 0}
+.cardrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px}
+.thanks{background:var(--el-soft);border:1px solid var(--gold);border-radius:var(--r);padding:12px 16px;margin:0 0 18px;font-weight:500;max-width:66ch}
+/* the sheet to print: every statement of one collection, small, in two columns */
+body.sheetpage{background:#fff;color:#111;margin:0}
+.sheetbar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:190mm;margin:0 auto;padding:14px 10px}
+.sheetbar a{color:#6b4a12}
+.sheet{max-width:190mm;margin:0 auto 30px;padding:0 10px;font:400 var(--fs,8.4pt)/1.32 var(--serif);color:#111}
+.ru .sheet{font-family:"Noto Serif",var(--serif)}.am .sheet{font-family:"Noto Serif Ethiopic",var(--serif)}
+.sheet header{text-align:center;border-bottom:1.2pt solid #111;padding-bottom:5pt;margin-bottom:6pt}
+.sheet .ssite{margin:0;font-size:.95em;letter-spacing:.04em}.sheet h1{margin:2pt 0;font-size:2.1em;line-height:1.1}
+.sheet .sq{margin:0;font-size:1.25em;font-weight:700}.sheet .ssrc{margin:3pt auto 0;font-size:.86em;color:#333;max-width:150mm}
+.sheet h2{font-size:1.15em;margin:7pt 0 3pt;border-bottom:.6pt solid #777}
+.sheet .scol{columns:2;column-gap:6mm;column-rule:.4pt solid #bbb;margin:0;padding:0;list-style:none}
+.sheet .scol li{break-inside:avoid;margin:0 0 3.6pt}.sheet .scol b{font-weight:700}.sheet .scol i{font-style:normal;font-weight:400;color:#555}
+.sheet .scol span{color:#444;font-size:.92em}
+.sheet footer{border-top:.6pt solid #111;margin-top:5pt;padding-top:3pt;text-align:center;font-size:.95em}.sheet footer p{margin:0}
+@page{size:A4;margin:9mm 10mm}
+@media print{.sheetbar{display:none}.sheet{max-width:none;margin:0;padding:0}body.sheetpage{-webkit-print-color-adjust:exact}}

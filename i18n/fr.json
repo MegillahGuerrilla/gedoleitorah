@@ -641,5 +641,11 @@
  "support.qrAlt": "Code PayPal",
  "support.shareP": "Envoyez ce site, ou les propos d’un seul rabbin, à une personne qui devrait les voir. Les boutons prévus pour cela se trouvent sur chaque page.",
  "support.foot": "Soutenir ce travail",
- "video.menachem-mendel-schneerson": "« La terre contre la paix ? » Extrait de la causerie de Pourim 5740 (2 mars 1980) : la loi relative à une ville frontalière, Choul’han Aroukh, Ora’h ’Haïm 329, et ce qui en découle lorsqu’il s’agit de céder des territoires."
+ "video.menachem-mendel-schneerson": "« La terre contre la paix ? » Extrait de la causerie de Pourim 5740 (2 mars 1980) : la loi relative à une ville frontalière, Choul’han Aroukh, Ora’h ’Haïm 329, et ce qui en découle lorsqu’il s’agit de céder des territoires.",
+ "ui.share.pic": "Enregistrer en image",
+ "ui.sheet.link": "Feuille à imprimer",
+ "ui.sheet.print": "Imprimer",
+ "ui.sheet.more": "Les sources, les dates et les pages originales se trouvent sur gedoleitorah.com.",
+ "support.cardP": "Ou donnez par carte bancaire :",
+ "support.thanks": "Merci. Votre don a bien été reçu."
 }

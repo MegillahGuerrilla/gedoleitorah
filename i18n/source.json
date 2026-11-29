@@ -80,6 +80,26 @@
   "en": "Share"
  },
  {
+  "k": "ui.share.pic",
+  "he": "שמירה כתמונה",
+  "en": "Save as a picture"
+ },
+ {
+  "k": "ui.sheet.link",
+  "he": "דף להדפסה",
+  "en": "Printable sheet"
+ },
+ {
+  "k": "ui.sheet.print",
+  "he": "הדפסה",
+  "en": "Print"
+ },
+ {
+  "k": "ui.sheet.more",
+  "he": "המקורות, התאריכים והדפים המקוריים נמצאים באתר gedoleitorah.com.",
+  "en": "The sources, the dates and the original pages are at gedoleitorah.com."
+ },
+ {
   "k": "ui.video.h",
   "he": "וידאו",
   "en": "Video"
@@ -748,6 +768,16 @@
   "k": "support.qrAlt",
   "he": "קוד PayPal",
   "en": "PayPal code"
+ },
+ {
+  "k": "support.cardP",
+  "he": "או בכרטיס אשראי:",
+  "en": "Or give by card:"
+ },
+ {
+  "k": "support.thanks",
+  "he": "תודה רבה. תרומתכם התקבלה.",
+  "en": "Thank you. Your gift has been received."
  },
  {
   "k": "support.shareP",
