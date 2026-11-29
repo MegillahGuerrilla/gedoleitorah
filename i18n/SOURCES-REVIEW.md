@@ -23,3 +23,10 @@ Do not edit any other file. Do not run the site build. Do not use git.
 
 Report in under 150 words: which keys you changed and why (old text, new text), anything you could not settle,
 and your verdict: fit to publish?
+
+## Three points already known (settle them the same way in every language)
+- `tr.say.1.note`: the Hebrew says "thousands of Jews" (אלפי ישראל), the English only "thousands". Either is acceptable;
+  do not change the translation over this.
+- `tr.say.11.note`: the Hebrew says Menachem Av, the English Av. It is the same month. Write the month as this pack
+  already writes it elsewhere; if the pack has no precedent, "Menachem Av" in this language's spelling.
+- `tr.say.20.note`: the word for ישוב must be the same word this pack uses in `tr.say.20.quote` just above it.
