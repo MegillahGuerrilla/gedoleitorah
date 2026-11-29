@@ -790,6 +790,41 @@
   "en": "Support this work"
  },
  {
+  "k": "about.title",
+  "he": "אודות האתר",
+  "en": "About This Site"
+ },
+ {
+  "k": "about.p1",
+  "he": "האתר מקבץ את דברי גדולי התורה בשתי שאלות, בלשונם, כפי שנדפסו, כל דבר עם מקורו. הוא מוגש בשבע לשונות.",
+  "en": "This site gathers what the Torah leaders said on two questions, in their own words, as they were printed, each with its source. It is set out in seven languages."
+ },
+ {
+  "k": "about.p2",
+  "he": "האתר הוא פרי עמלו של מרדכי סונז. תיקונים, מקורות נוספים ושאלות יתקבלו בברכה בכתובת:",
+  "en": "The site is the work of Mordechai Sones. Corrections, further sources and questions are welcome at:"
+ },
+ {
+  "k": "about.privacyH",
+  "he": "פרטיות",
+  "en": "Privacy"
+ },
+ {
+  "k": "about.privacyP",
+  "he": "האתר אינו שומר עוגיות (cookies) ואינו שומר את כתובתו של שום מבקר. הוא סופר צפיות בדפים ולחיצות על כפתורים אחדים, בלי לזהות איש, כדי לדעת מה נקרא. חלקים אחדים של הדפים נטענים משירותים אחרים: האותיות מ־Google Fonts, קווי מפת העולם מ־jsDelivr, והסרטון שבאחד הדפים מ־Chabad.org. התרומות מטופלות על ידי PayPal ו־Stripe. לכל אחד מן השירותים הללו תנאים משלו.",
+  "en": "The site sets no cookies and keeps no visitor’s address. It counts page views and presses on a few buttons, without identifying anyone, to see what is read. Some parts of the pages are loaded from other services: the lettering from Google Fonts, the outlines of the world map from jsDelivr, and the video on one page from Chabad.org. Gifts are handled by PayPal and Stripe. Each of these services has terms of its own."
+ },
+ {
+  "k": "about.rights",
+  "he": "© {y} מרדכי סונז",
+  "en": "© {y} Mordechai Sones"
+ },
+ {
+  "k": "about.foot",
+  "he": "אודות",
+  "en": "About"
+ },
+ {
   "k": "video.menachem-mendel-schneerson",
   "he": "״שטחים תמורת שלום?״ מתוך שיחת פורים תש״מ (2 במרץ 1980): דין עיר הסמוכה לספר, שולחן ערוך אורח חיים סימן שכ״ט, ומה שעולה ממנו לעניין מסירת שטחים.",
   "en": "“Land for Peace?” From the talk of Purim 5740 (March 2, 1980): the law of a border town, Shulchan Aruch, Orach Chaim 329, and what follows from it for giving up land."

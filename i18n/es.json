@@ -647,5 +647,12 @@
  "ui.sheet.print": "Imprimir",
  "ui.sheet.more": "Las fuentes, las fechas y las páginas originales están en gedoleitorah.com.",
  "support.cardP": "O done con tarjeta:",
- "support.thanks": "Muchas gracias. Su donación fue recibida."
+ "support.thanks": "Muchas gracias. Su donación fue recibida.",
+ "about.title": "Acerca de este sitio",
+ "about.p1": "Este sitio reúne lo que dijeron los grandes de la Torá sobre dos preguntas, en sus propias palabras, tal como se imprimieron, cada declaración con su fuente. Se presenta en siete idiomas.",
+ "about.p2": "El sitio es obra de Mordejai Sones. Las correcciones, las fuentes adicionales y las preguntas son bienvenidas en:",
+ "about.privacyH": "Privacidad",
+ "about.privacyP": "El sitio no usa cookies y no guarda la dirección de ningún visitante. Cuenta las vistas de las páginas y las pulsaciones de algunos botones, sin identificar a nadie, para saber qué se lee. Algunas partes de las páginas se cargan desde otros servicios: la tipografía desde Google Fonts, los contornos del mapa del mundo desde jsDelivr y el video de una de las páginas desde Chabad.org. Las donaciones las gestionan PayPal y Stripe. Cada uno de estos servicios tiene sus propias condiciones.",
+ "about.rights": "© {y} Mordejai Sones",
+ "about.foot": "Acerca de"
 }

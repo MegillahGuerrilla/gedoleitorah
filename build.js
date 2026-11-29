@@ -173,6 +173,17 @@ const SUP = {
     giveH: 'Give', giveP: 'Every gift, of any size, helps carry this work. Giving is through PayPal; from the PayPal app you can scan the code.', giveBtn: 'Give through PayPal', qrAlt: 'PayPal code', cardP: 'Or give by card:', thanks: 'Thank you. Your gift has been received.',
     shareP: 'Send the archive, or one rabbi’s statement, to one person who should see it. The buttons for it are on every page.', foot: 'Support this work' },
 };
+const ABOUT = {
+  he: { title: 'אודות האתר', p1: 'האתר מקבץ את דברי גדולי התורה בשתי שאלות, בלשונם, כפי שנדפסו, כל דבר עם מקורו. הוא מוגש בשבע לשונות.',
+    p2: 'האתר הוא פרי עמלו של מרדכי סונז. תיקונים, מקורות נוספים ושאלות יתקבלו בברכה בכתובת:',
+    privacyH: 'פרטיות', privacyP: 'האתר אינו שומר עוגיות (cookies) ואינו שומר את כתובתו של שום מבקר. הוא סופר צפיות בדפים ולחיצות על כפתורים אחדים, בלי לזהות איש, כדי לדעת מה נקרא. חלקים אחדים של הדפים נטענים משירותים אחרים: האותיות מ־Google Fonts, קווי מפת העולם מ־jsDelivr, והסרטון שבאחד הדפים מ־Chabad.org. התרומות מטופלות על ידי PayPal ו־Stripe. לכל אחד מן השירותים הללו תנאים משלו.',
+    rights: '© {y} מרדכי סונז', foot: 'אודות' },
+  en: { title: 'About This Site', p1: 'This site gathers what the Torah leaders said on two questions, in their own words, as they were printed, each with its source. It is set out in seven languages.',
+    p2: 'The site is the work of Mordechai Sones. Corrections, further sources and questions are welcome at:',
+    privacyH: 'Privacy', privacyP: 'The site sets no cookies and keeps no visitor’s address. It counts page views and presses on a few buttons, without identifying anyone, to see what is read. Some parts of the pages are loaded from other services: the lettering from Google Fonts, the outlines of the world map from jsDelivr, and the video on one page from Chabad.org. Gifts are handled by PayPal and Stripe. Each of these services has terms of its own.',
+    rights: '© {y} Mordechai Sones', foot: 'About' },
+};
+const CONTACT = 'mordechai@mordechaisones.com';
 const PAYPAL = 'https://paypal.me/MordechaiSones';
 // Gifts by card go through the Stripe account on the mordechaisones.com server.
 const CARD = true, CARD_AMOUNTS = [18, 36, 72, 180, 360];
@@ -234,7 +245,7 @@ ${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://
 <main id="main" class="${bleed ? 'bleed' : 'wrap' + (wide ? ' wide' : '')}">
 ${body}
 </main>
-<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p></div></footer>
+<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'about/')}">${esc0(ABOUT[lang].foot)}</a> · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p></div></footer>
 ${SHARE_JS}<script src="/assets/count.js" defer></script>
 </body>
 </html>
@@ -785,6 +796,17 @@ function archive(lang) {
   return layout(lang, 'archive/', { title: t.archiveTitle, desc: t.archiveLede, body, active: 'archive', wide: true });
 }
 
+function about(lang) {
+  const t = L[lang], a = ABOUT[lang];
+  const body = `<header class="phead"><h1>${esc(a.title)}</h1></header>
+<div class="prose"><p>${esc(a.p1)}</p>
+<ul><li><a href="${url(lang, 'territories/')}">${esc(t.terrQ)}</a></li><li><a href="${url(lang, 'elections/')}">${esc(t.elQ)}</a></li></ul>
+<p>${esc(a.p2)} <a href="mailto:${CONTACT}" dir="ltr">${CONTACT}</a></p>
+<h2>${esc(a.privacyH)}</h2><p>${esc(a.privacyP)}</p>
+<p class="rights"><a href="mailto:${CONTACT}">${esc(a.rights.replace('{y}', String(new Date().getFullYear())))}</a></p></div>`;
+  return layout(lang, 'about/', { title: a.title, desc: a.p1, body, active: 'about' });
+}
+
 function support(lang) {
   const t = L[lang], u = SUP[lang];
   const body = `<p class="thanks" id="thanks" hidden>${esc(u.thanks)}</p><script>if(/[?&]thanks=1/.test(location.search))document.getElementById('thanks').hidden=false</script>
@@ -854,7 +876,7 @@ const B = [];
 const bind = (key, he, obj, prop) => { if (typeof obj[prop] === 'string' && obj[prop]) B.push({ key, he: he || '', obj, prop, orig: obj[prop] }); };
 const walk = (pre, en, he, skip) => { for (const k of Object.keys(en)) { const v = en[k], h = he == null ? undefined : he[k]; if (skip && skip(k, v)) continue; if (typeof v === 'string') { if (v.length > 1) bind(`${pre}.${k}`, typeof h === 'string' ? h : '', en, k); } else if (v && typeof v === 'object') walk(`${pre}.${k}`, v, h, skip); } };
 walk('ui', L.en, L.he, k => ['dir', 'other', 'otherName'].includes(k));
-walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
+walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); walk('about', ABOUT.en, ABOUT.he); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
 COMMON.communities.forEach(c => bind(`comm.${c.id}`, c.he, c, 'en'));
 Object.entries(PLACES).forEach(([k, v]) => { if (usedPlaces.has(k)) bind(`place.${k}`, v.he, v, 'en'); });
 EL.forEach(it => ['name', 'title', 'quote', 'date', 'bio'].forEach(f => bind(`el.${it.n}.${f}`, it['he_' + f], it, 'en_' + f)));
@@ -890,6 +912,7 @@ function buildLang(lang, pre) {
   out(pre + 'connect/index.html', connect(lang));
   out(pre + 'archive/index.html', archive(lang));
   out(pre + 'support/index.html', support(lang));
+  out(pre + 'about/index.html', about(lang));
   out(pre + 'territories/sheet/index.html', sheet(lang, 'territories'));
   out(pre + 'elections/sheet/index.html', sheet(lang, 'elections'));
 }

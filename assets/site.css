@@ -438,3 +438,5 @@ body.sheetpage{background:#fff;color:#111;margin:0}
 .sheet footer{border-top:.6pt solid #111;margin-top:5pt;padding-top:3pt;text-align:center;font-size:.95em}.sheet footer p{margin:0}
 @page{size:A4;margin:9mm 10mm}
 @media print{.sheetbar{display:none}.sheet{max-width:none;margin:0;padding:0}body.sheetpage{-webkit-print-color-adjust:exact}}
+
+.rights{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:.95rem}.rights a{color:var(--muted);text-decoration:none}.rights a:hover{color:var(--gold)}

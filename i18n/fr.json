@@ -647,5 +647,12 @@
  "ui.sheet.print": "Imprimer",
  "ui.sheet.more": "Les sources, les dates et les pages originales se trouvent sur gedoleitorah.com.",
  "support.cardP": "Ou donnez par carte bancaire :",
- "support.thanks": "Merci. Votre don a bien été reçu."
+ "support.thanks": "Merci. Votre don a bien été reçu.",
+ "about.title": "À propos de ce site",
+ "about.p1": "Ce site rassemble ce que les Grands de la Torah ont dit sur deux questions, dans leurs propres termes, tels qu’ils ont été imprimés, chaque propos avec sa source. Il est présenté en sept langues.",
+ "about.p2": "Ce site est l’œuvre de Mordechai Sones. Corrections, sources supplémentaires et questions sont les bienvenues à l’adresse :",
+ "about.privacyH": "Confidentialité",
+ "about.privacyP": "Le site ne dépose aucun cookie et ne conserve l’adresse d’aucun visiteur. Il compte les pages vues et les appuis sur quelques boutons, sans identifier personne, pour savoir ce qui est lu. Certaines parties des pages sont chargées depuis d’autres services : les caractères depuis Google Fonts, le tracé de la carte du monde depuis jsDelivr, et la vidéo d’une des pages depuis Chabad.org. Les dons sont traités par PayPal et Stripe. Chacun de ces services a ses propres conditions.",
+ "about.rights": "© {y} Mordechai Sones",
+ "about.foot": "À propos"
 }
