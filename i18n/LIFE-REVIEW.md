@@ -24,3 +24,12 @@ Do not edit any other file. Do not run the site build. Do not use git.
 
 Report in under 150 words: which keys you changed and why (old text, new text), anything you could not settle,
 and your verdict: fit to publish?
+
+## Three points already known (the English was corrected after the translators finished; make the pack agree)
+- `life3`: the verse quoted is Exodus 23:8, יעוור פקחים: a bribe "blinds the clear-sighted" (not "the eyes of the wise").
+- `last1`: מסתמא is "presumably" (the English first said "it seems").
+- `last2`: the Nachem words are addressed to G-d: "With fire You set her ablaze (הצתה), and with fire You will rebuild her."
+  "Set ablaze / burned", not merely "destroyed". Where the language marks address to G-d (capital pronoun), mark it.
+Also: in `last1` the Yiddish has no word for "and so" before "we will save". Either reading is acceptable
+("...better offerings if we repent, and so we will save..." or "...better offerings; if we repent, we will save...");
+do not change the translation over this alone.

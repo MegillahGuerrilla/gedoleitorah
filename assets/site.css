@@ -233,9 +233,9 @@ main.bleed>.wrap{padding-block:28px 8px}
 .heroband{position:relative;overflow:hidden;color:var(--cream);text-align:center;
   background:radial-gradient(ellipse 46% 60% at 50% 36%,rgba(236,160,50,.34),rgba(236,160,50,0) 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px,rgba(255,220,160,.025) 9px 10px,transparent 10px 23px),linear-gradient(180deg,#3d2315 0%,#2a170d 55%,#1c0f08 100%)}
 .heroband{--aw:clamp(520px,78vw,940px)}
-.heroband::before{content:"";position:absolute;inset:-12px 0 0;background:url(/assets/ark.svg?v=4) center top/var(--aw) auto no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%);mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%)}
+.heroband::before{content:"";position:absolute;inset:-12px 0 0;background:url(/assets/ark.svg?v=5) center top/var(--aw) auto no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%);mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%)}
 .heroband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,15,8,0) 48%,rgba(20,10,5,.8) 100%);pointer-events:none}
-.heroband .hero2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-block:calc(var(--aw)*.455) 40px!important}
+.heroband .hero2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-block:calc(var(--aw)*.525) 40px!important}
 .heroband .kicker{color:var(--goldb);font-size:1.05rem;letter-spacing:.08em}
 .heroband h1{color:#fff7e6;font-size:clamp(2rem,5.2vw,3.5rem);text-shadow:0 2px 18px rgba(20,8,0,.9),0 0 2px rgba(20,8,0,.9);max-width:22ch}
 .heroband h1::after{content:"";display:block;width:min(260px,60%);height:26px;margin:14px auto 0;background:url(/assets/flourish.svg) center/contain no-repeat;filter:brightness(1.6)}
@@ -353,7 +353,7 @@ body.am .lchart .nm,body.am .lchart .evt{font-size:11px}
 body.yi{font-size:18px}
 
 /* The stone: one cut diamond, a facet for each rabbi. Small in the crown of the Aron; full size on velvet under it. */
-.jewel{position:absolute;left:calc(50% + var(--aw)*0.00000);top:calc(var(--aw)*0.21868 - 12px);width:calc(var(--aw)*0.07317);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%;z-index:2}
+.jewel{position:absolute;left:calc(50% + var(--aw)*0.00000);top:calc(var(--aw)*0.28868 - 12px);width:calc(var(--aw)*0.07317);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%;z-index:2}
 .jewel::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,180,.30),rgba(255,226,150,0));pointer-events:none}
 .jewel::after{content:"";position:absolute;inset:-45%;border-radius:50%}
 .jewel canvas,.jewel .claws{position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -460,7 +460,7 @@ body.sheetpage{background:#fff;color:#111;margin:0}
 .brand{grid-column:2;display:inline-flex;align-items:center;gap:13px;font-size:1.46rem;letter-spacing:.012em;line-height:1.2}
 .brand span{background:linear-gradient(180deg,#fff7e0 0%,#f3d992 56%,#d6a94c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .brand:hover span{background-image:linear-gradient(180deg,#fff 0%,#f8e3a6 56%,#e3bf62 100%)}
-.bmark{flex:0 0 auto;width:36px;height:33px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.bmark{flex:0 0 auto;width:36px;height:39px;margin-block:-4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
 .langs{grid-column:3;justify-self:end}
 .nav{border-top:1px solid;border-image:linear-gradient(90deg,rgba(227,191,98,0),rgba(227,191,98,.5) 18%,rgba(227,191,98,.5) 82%,rgba(227,191,98,0)) 1;padding-block:6px 10px;gap:4px}
 .nav a{position:relative;letter-spacing:.015em;transition:color .15s;padding-inline:9px}
@@ -471,7 +471,7 @@ body.sheetpage{background:#fff;color:#111;margin:0}
 .nav a[aria-current="page"]{box-shadow:none}
 .nav a+a:not(.navsup)::before{content:"";position:absolute;inset-inline-start:-5px;top:50%;width:4px;height:4px;margin-top:-2px;transform:rotate(45deg);background:rgba(227,191,98,.5)}
 @media (prefers-reduced-motion:reduce){.nav a,.nav a::after{transition:none}}
-@media (max-width:760px){.toprow{display:flex;padding-block:10px 6px}.brand{font-size:1.1rem;gap:9px}.bmark{width:27px;height:25px}}
+@media (max-width:760px){.toprow{display:flex;padding-block:10px 6px}.brand{font-size:1.1rem;gap:9px}.bmark{width:28px;height:30px}}
 @media (max-width:640px){.top{position:relative}}
 @media print{.top::after{display:none}}
 
