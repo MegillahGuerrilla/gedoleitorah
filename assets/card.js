@@ -22,12 +22,12 @@ function draw(d,pim){var hasP=!!(pim&&pim.complete&&pim.naturalWidth);var c=docu
   var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3a2114");g.addColorStop(.45,"#2a170d");g.addColorStop(1,"#170c06");x.fillStyle=g;x.fillRect(0,0,W,H);
   var v=x.createRadialGradient(W/2,250,40,W/2,250,620);v.addColorStop(0,"rgba(255,220,140,.20)");v.addColorStop(1,"rgba(255,220,140,0)");x.fillStyle=v;x.fillRect(0,0,W,H);
   x.strokeStyle="#e3bf62";x.lineWidth=3;x.strokeRect(30,30,W-60,H-60);x.lineWidth=1;x.strokeRect(42,42,W-84,H-84);
-  if(!hasP&&emblem.complete&&emblem.naturalWidth){var ew=540,eh=ew*emblem.naturalHeight/emblem.naturalWidth;x.drawImage(emblem,(W-ew)/2,62,ew,eh)}
+  var embB=0;if(!hasP&&emblem.complete&&emblem.naturalWidth){var ew=500,eh=ew*emblem.naturalHeight/emblem.naturalWidth;x.drawImage(emblem,(W-ew)/2,58,ew,eh);embB=58+eh}
   x.direction=rtl?"rtl":"ltr";x.textBaseline="alphabetic";
   // the name and title are measured first, so the statement gets the room that is left
   x.font="700 46px "+SERIF;var nameL=wrap(x,d.name,W-200).slice(0,2);
   x.font="400 27px "+SANS;var titleL=d.title?wrap(x,d.title,W-240).slice(0,2):[];
-  var footY=H-96,nameH=nameL.length*58+titleL.length*38+(titleL.length?10:0),top=392,bottom=footY-70-nameH-64,q;
+  var footY=H-96,nameH=nameL.length*58+titleL.length*38+(titleL.length?10:0),top=Math.max(392,embB+10),bottom=footY-70-nameH-64,q;
   if(hasP){ // the portrait is drawn as large as the statement leaves room for
     var hs=[470,420,370,320,280,244],mins=[40,35,31,0],ph=0,i2,i3;
     for(i3=0;i3<mins.length&&!ph;i3++)for(i2=0;i2<hs.length;i2++){top=78+hs[i2]+46;q=fit(x,d.q,W-190,bottom-top,56,27);if(!q.cut&&q.size>=mins[i3]){ph=hs[i2];break}}
