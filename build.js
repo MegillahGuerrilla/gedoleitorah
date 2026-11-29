@@ -174,8 +174,8 @@ const SUP = {
     shareP: 'Send the archive, or one rabbi’s statement, to one person who should see it. The buttons for it are on every page.', foot: 'Support this work' },
 };
 const PAYPAL = 'https://paypal.me/MordechaiSones';
-// Gifts by card go through the Stripe account on the mordechaisones.com server. Off until that server has its Stripe key.
-const CARD = false, CARD_AMOUNTS = [18, 36, 72, 180, 360];
+// Gifts by card go through the Stripe account on the mordechaisones.com server.
+const CARD = true, CARD_AMOUNTS = [18, 36, 72, 180, 360];
 const COUNT = 'https://mordechaisones.com/admin/gedoleitorah'; // where the visit counts are read
 // A talk on film, shown with the publisher's own player (Chabad.org's terms allow its embeddable player, unmodified).
 const VIDEOS = {
