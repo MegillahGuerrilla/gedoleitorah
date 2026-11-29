@@ -474,3 +474,11 @@ body.sheetpage{background:#fff;color:#111;margin:0}
 @media (max-width:760px){.toprow{display:flex;padding-block:10px 6px}.brand{font-size:1.1rem;gap:9px}.bmark{width:27px;height:25px}}
 @media (max-width:640px){.top{position:relative}}
 @media print{.top::after{display:none}}
+
+/* a fuller life and last words on a rabbi's page */
+.life p,.lastwords>p{max-width:68ch}
+.lastq{margin:14px 0;padding:16px 20px;border-inline-start:4px solid var(--gold);background:var(--surface);border-radius:0 var(--r) var(--r) 0;max-width:70ch}
+[dir=rtl] .lastq{border-radius:var(--r) 0 0 var(--r)}
+.lastq p{font-family:var(--serif);font-size:1.18rem;line-height:1.7;margin:0 0 10px}.lastq p:last-child{margin-bottom:0}
+.lastwords .orig blockquote{margin:8px 0 12px;padding:0 14px;max-width:70ch}
+.lastwords .src{margin-top:14px}
