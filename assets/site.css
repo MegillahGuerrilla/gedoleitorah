@@ -333,10 +333,9 @@ main.bleed>.wrap{padding-block:28px 8px}
 .carrow:hover{background:var(--wood2)}
 .ctrack{flex:1 1 auto;height:18px;border:1px solid #cdb98a;border-radius:9px;background:var(--soft);position:relative;cursor:pointer;touch-action:none;overflow:hidden}
 .cthumb{position:absolute;top:2px;bottom:2px;left:0;width:60px;border-radius:7px;background:linear-gradient(180deg,var(--goldb),var(--gold));cursor:grab}
-.cscroll{scrollbar-color:var(--gold) var(--soft);scrollbar-width:auto}
-.cscroll::-webkit-scrollbar{height:14px;-webkit-appearance:none}
-.cscroll::-webkit-scrollbar-track{background:var(--soft)}
-.cscroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:7px;border:3px solid var(--soft)}
+/* the chart's own scroll bar is hidden: the bar with the arrows beside it does the same work */
+.cscroll{scrollbar-width:none}
+.cscroll::-webkit-scrollbar{display:none}
 
 /* language menu */
 .langs{position:relative;font-size:.9rem}
