@@ -12,7 +12,7 @@ const TR = read('territories.json');
 const OT = read('others.json');
 const PLACES = COMMON.places;
 const COMM = Object.fromEntries(COMMON.communities.map(c => [c.id, c]));
-const INDEX = false; // flip to true when the site is approved for search engines
+const INDEX = true; // open to search engines since the opening (Nov 29, 2026); false puts a 'do not index' mark on every page
 
 const esc0 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // keep year ranges like 1887–1979 in reading order inside Hebrew text
@@ -218,7 +218,7 @@ function layout(lang, p, { title, desc, body, og, active, wide, bleed, share, sh
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${INDEX ? '' : '<meta name="robots" content="noindex">\n'}<title>${esc0(full)}</title>
+${INDEX ? `<link rel="canonical" href="https://gedoleitorah.com${url(lang, p)}">\n` : '<meta name="robots" content="noindex">\n'}<title>${esc0(full)}</title>
 <meta name="description" content="${esc0(desc || t.tagline)}">
 <meta property="og:title" content="${esc0(title || t.site)}">
 <meta property="og:description" content="${esc0(desc || t.tagline)}">
@@ -957,7 +957,7 @@ out('404.html', notFound('he'));
 out('admin/index.html', `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Admin</title><meta http-equiv="refresh" content="0;url=${COUNT}"><p><a href="${COUNT}">Admin</a></p>`);
 // When the site is opened to search engines, they are handed the list of pages too.
 if (INDEX) {
-  const pages = written.filter(f => f.endsWith('index.html')).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
+  const pages = written.filter(f => f.endsWith('index.html') && !/(^|\/)(admin|sheet)\//.test(f)).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://gedoleitorah.com/sitemap.xml\n');
 }

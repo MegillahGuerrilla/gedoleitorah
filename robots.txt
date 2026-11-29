@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gedoleitorah.com/sitemap.xml
