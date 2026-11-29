@@ -204,6 +204,9 @@ function shareRow(lang, p, text, subject) {
 const SHARE_JS = `<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy],[data-share]');if(!b)return;if(b.dataset.share){navigator.share({text:b.dataset.text,url:b.dataset.share}).catch(function(){});return}var u=b.dataset.copy,l=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=l},1600)}).catch(function(){prompt('',u)})});if(navigator.share)document.querySelectorAll('[data-share]').forEach(function(b){b.hidden=false})</script>`;
 
 // ---------- layout ----------
+// the small crown beside the site's name
+const BMARK = '<svg class="bmark" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><defs><linearGradient id="bmk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".55" stop-color="#e3bf62"/><stop offset="1" stop-color="#a97b22"/></linearGradient></defs><path d="M22 1.2l3.6 4.1L22 9.4l-3.6-4.1z" fill="#c9d6ff" stroke="#fbe9b4" stroke-width=".8" stroke-linejoin="round"/><g fill="none" stroke="url(#bmk)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30C3.5 19 10 11.6 22 10.6 34 11.6 40.5 19 38 30"/><path d="M14.5 30C13 20 16.5 13.2 22 10.6 27.5 13.2 31 20 29.5 30"/><path d="M22 10.6V30"/></g><rect x="4.5" y="30" width="35" height="6.6" rx="2" fill="url(#bmk)"/><g fill="#3a2114"><circle cx="11" cy="33.3" r="1.3"/><circle cx="22" cy="33.3" r="1.5"/><circle cx="33" cy="33.3" r="1.3"/></g></svg>';
+
 function layout(lang, p, { title, desc, body, og, active, wide, bleed, share, shareText }) {
   const t = L[lang];
   const full = title ? `${title} | ${t.site}` : t.site;
@@ -235,7 +238,7 @@ ${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://
 <a class="skip" href="#main">${esc0(t.skip)}</a>
 <header class="top">
   <div class="wrap toprow">
-    <a class="brand" href="${url(lang)}">${esc0(t.site)}</a>
+    <a class="brand" href="${url(lang)}">${BMARK}<span>${esc0(t.site)}</span></a>
     <details class="langs"><summary aria-label="${esc0(t.langLabel)}">${LANGS.find(l => l.code === cur).name}</summary><ul>${SITE_LANGS.filter(l => l.code !== cur).map(l => `<li><a href="${urlFor(l.code, p)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}">${l.name}</a></li>`).join('')}</ul></details>
   </div>
   <nav class="wrap nav" aria-label="${esc0(t.navLabel)}">
@@ -569,7 +572,7 @@ function home(lang) {
   const stone = `<section class="stonestage" id="stone" hidden><div class="stonegrid">
 <div class="stonehead"><p class="skick">${esc(s.kicker)}</p><h2>${esc(nOf(s.h))}</h2></div>
 <div class="stonecv"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(nOf(s.aria))}"></canvas></div>
-<div class="stonewords" id="st-words" aria-live="off"><span class="schip" id="st-chip"><i></i><span></span></span><h3 id="st-name"></h3><p class="smeta" id="st-meta"></p><p class="squote" id="st-quote"></p><a class="smore" id="st-more" href="${url(lang, 'rabbis/')}">${esc(s.more)} ${arrow(lang)}</a></div>
+<div class="stonewords" id="st-words" aria-live="off"><span class="schip" id="st-chip"><i></i><span></span></span><h3 id="st-name"></h3><p class="smeta" id="st-meta"></p><p class="squote" id="st-quote"></p><a class="smore" id="st-more" data-k="stone-more" href="${url(lang, 'rabbis/')}">${esc(s.more)} ${arrow(lang)}</a></div>
 <div class="stonebar"><ul class="slegend"><li><i class="sw-el"></i><b>${esc(t.elTitle)}</b><span>${esc(s.upper)} · ${cnt('el')}</span></li><li><i class="sw-tr"></i><b>${esc(t.terrTitle)}</b><span>${esc(s.lower)} · ${cnt('tr')}</span></li></ul>
 <div class="sctl"><button type="button" id="st-prev">${esc(s.prev)}</button><button type="button" id="st-next">${esc(s.next)}</button><button type="button" id="st-auto" aria-pressed="true">${esc(s.auto)}</button><label for="st-names"><input type="checkbox" id="st-names" checked><span>${esc(s.names)}</span></label></div></div>
 </div></section>
@@ -658,9 +661,21 @@ function placeList(lang, p) {
   return out.length ? `<p class="places"><b>${t.places}:</b> ${out.join(' · ')}</p>` : '';
 }
 
+// the height of a JPEG, read from its header, so the page keeps its shape while the picture loads
+function jpegHeight(file) {
+  const b = fs.readFileSync(file);
+  for (let i = 2; i < b.length - 9;) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return b.readUInt16BE(i + 5);
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return 1080;
+}
+
 function rabbiPage(lang, p) {
   const t = L[lang], d = p[lang];
-  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}" data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p>${s.scan ? `<a class="scan" href="/img/zb/${s.scan}" target="_blank" rel="noopener"><img src="/img/zb/t/${s.scan}" alt="${esc0(t.origPage)}" loading="lazy" width="420" height="606"><span>${esc(t.origPage)}</span></a>` : ''}</div>`).join('');
+  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}" data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
   const links = p.links.length ? `<section class="links"><h2>${esc(t.sources)}</h2><ul>${p.links.map(l => `<li><a href="${esc0(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : '';
   const ctx = d.context ? `<aside class="context"><b>${esc(t.note)}</b> ${esc(d.context)}</aside>` : '';
   const vd = VIDEOS[p.slug];
@@ -668,11 +683,17 @@ function rabbiPage(lang, p) {
   const q0 = lang === 'he' ? p.sayings[0].he : p.sayings[0].en;
   const shareText = `${bare(d.name)}:\n${q0.length > 260 ? q0.slice(0, 259).replace(/\s+\S*$/, '') + '…' : q0}`;
   const when = d.when ? `<p class="when">${esc(d.when)}</p>` : '';
+  const scan = (p.sayings.find(s => s.scan) || {}).scan;
+  const card = scan ? `<figure class="rcard"><a href="/img/zb/${scan}" target="_blank" rel="noopener" data-k="card"><img src="/img/zb/${scan}" alt="${esc0(bare(d.name))}" width="760" height="${jpegHeight(path.join(ROOT, 'img', 'zb', scan))}"></a><figcaption>${esc(t.origPage)}</figcaption></figure>` : '';
   const body = `<p class="crumbs"><a href="${url(lang, 'rabbis/')}">${esc(t.allRabbis)}</a></p>
+<div class="rtop${card ? ' hascard' : ''}">
 <header class="rhead"><div class="badges">${collBadge(lang, p.coll)} ${commChip(lang, p.comm)}</div><h1>${esc(d.name)}</h1>${d.title ? `<p class="rtitle">${esc(d.title)}</p>` : ''}${when}</header>
+${card}
 <section class="bio">${d.fromBook ? `<p class="label">${esc(t.fromBook)}</p>` : ''}<p>${esc(d.bio)}</p>${placeList(lang, p)}</section>
+${card ? `<section class="rsays">${says}</section>` : ''}
+</div>
 ${ctx}
-<section>${says}</section>
+${card ? '' : `<section>${says}</section>`}
 <div class="sharehere">${shareRow(lang, `rabbis/${p.slug}/`, shareText, `${bare(d.name)} | ${t.site}`)}</div><script src="/assets/card.js" defer></script>
 ${video}
 ${links}`;

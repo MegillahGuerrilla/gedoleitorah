@@ -128,7 +128,7 @@ function setActive(i,quick){
   if(i===active||i<0)return;active=i;seen.push(i);if(seen.length>24)seen.shift();
   const fill=()=>{const d=DATA[i];
     words.style.setProperty("--c",tintVar[d.g]);
-    $("st-chip").lastElementChild.textContent=(d.g==="tr"?T.lower+" \u00b7 "+T.tr:d.g==="el"?T.upper+" \u00b7 "+T.el:T.top);
+    $("st-chip").lastElementChild.textContent=(d.g==="tr"?T.tr:d.g==="el"?T.el:T.top);
     $("st-name").textContent=d.n;$("st-meta").textContent=d.t;$("st-meta").hidden=!d.t;
     $("st-quote").textContent=d.q;$("st-more").href=d.u;
     words.classList.remove("swap")};
@@ -236,14 +236,16 @@ cv.addEventListener("pointermove",e=>{const p=pos(e);
   if(drag){const dx=p[0]-drag.x,dy=p[1]-drag.y,now=performance.now(),dt=Math.max(1,now-drag.t)/1000;
     if(Math.hypot(p[0]-drag.sx,p[1]-drag.sy)>5)drag.moved=true;
     q=qn(qmul(qmul(qax(0,1,0,dx*0.0085),qax(1,0,0,dy*0.0085)),q));vel=[dx*0.0085/dt*0.6,dy*0.0085/dt*0.6];drag.x=p[0];drag.y=p[1];drag.t=now}
-  else if(e.pointerType==="mouse"){const h=facetAt(p[0],p[1]);hover=h;if(h>=0&&!pinned)setActive(h,true)}});
+  else if(e.pointerType==="mouse"){const h=facetAt(p[0],p[1]);hover=h;cv.classList.toggle("onfacet",h>=0);if(h>=0)setActive(h,true)}});
+function go(i){const a=$("st-more");if(!DATA[i]||!DATA[i].u)return;a.href=DATA[i].u;a.dataset.k="facet";a.click();a.dataset.k="stone-more"}
 function up(e){if(!drag)return;const p=pos(e);cv.classList.remove("dragging");
-  if(!drag.moved){vel=[0,0];const h=facetAt(p[0],p[1]);if(h>=0){setActive(h,true);pinned=true;lastFeature=performance.now()}else{pinned=false}}
+  if(!drag.moved){vel=[0,0];const h=facetAt(p[0],p[1]);
+    if(h>=0){const again=pinned&&h===active;setActive(h,true);pinned=true;lastFeature=performance.now();if(e.pointerType==="mouse"||again)go(h)}else{pinned=false}}
   else{pinned=false;userUntil=performance.now()+2500;vel=[Math.max(-4,Math.min(4,vel[0])),Math.max(-4,Math.min(4,vel[1]))]}
   drag=null}
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",e=>{drag=null;cv.classList.remove("dragging")});
-cv.addEventListener("pointerleave",()=>{hover=-1});
-cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-0.14,0],ArrowRight:[0.14,0],ArrowUp:[0,-0.14],ArrowDown:[0,0.14]}[e.key];if(!k)return;e.preventDefault();
+cv.addEventListener("pointerleave",()=>{hover=-1;cv.classList.remove("onfacet")});
+cv.addEventListener("keydown",e=>{if(e.key==="Enter"&&active>=0){go(active);return}const k={ArrowLeft:[-0.14,0],ArrowRight:[0.14,0],ArrowUp:[0,-0.14],ArrowDown:[0,0.14]}[e.key];if(!k)return;e.preventDefault();
   q=qn(qmul(qmul(qax(0,1,0,k[0]),qax(1,0,0,k[1])),q));userUntil=performance.now()+2500});
 
 /* ---------- controls ---------- */
