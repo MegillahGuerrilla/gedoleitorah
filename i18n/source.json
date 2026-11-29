@@ -2826,8 +2826,8 @@
  },
  {
   "k": "tr.rabbi.yosef.context",
-  "he": "פסיקתו של הרב עובדיה תלויה בשיקולי פיקוח נפש. בפסקו הידוע משנת 1979 כתב שההכרעה תלויה בהערכת אנשי הביטחון: היכן שמסירת שטחים מסכנת חיים, היא אסורה.",
-  "en": "Rav Ovadia's ruling turns on pikuach nefesh. In his well-known 1979 ruling he held that the decision depends on the judgment of security experts: where giving up territory endangers lives, it is forbidden."
+  "he": "בספר נדפס סיכום דבריו כפי שנמסרו על ידי דובר לשכתו: ההכרעה תלויה בפיקוח נפש, ואם ראשי הצבא יחד עם הממשלה יקבעו שהחזרת שטחים מסכנת חיים, ההלכה אוסרת זאת. בי״ב בכסלו תשמ״ב (8 בדצמבר 1981) דיווח ״שערים״ שעמד בראש כאלף איש ליד הכותל המערבי במחאה על הנסיגה מסיני, וקרא להמשיך במאבק.",
+  "en": "The book prints a summary given by his office’s spokesman: the question turns on danger to life, and if the heads of the army, together with the government, find that returning territory endangers lives, halacha forbids it. On 12 Kislev 5742 (December 8, 1981), Shearim reported that he led about a thousand people at the Western Wall against the withdrawal from Sinai and called to continue the struggle."
  },
  {
   "k": "tr.rabbi.yisraeli.name",
@@ -2940,14 +2940,19 @@
   "en": "Rabbi Klausner"
  },
  {
+  "k": "tr.rabbi.klausner.bio",
+  "he": "ר״מ בקרית מלאכי.",
+  "en": "Taught in Kiryat Malachi."
+ },
+ {
   "k": "tr.say.1.quote",
   "he": "ארץ ישראל תהא שלנו כל זמן שהעולם קיים",
   "en": "The Land of Israel will be ours for as long as the world exists."
  },
  {
   "k": "tr.say.1.note",
-  "he": "נאמר בפני אלפי ישראל בירושלים, קיץ תשל״ח.",
-  "en": "Spoken before thousands of Jews in Jerusalem, summer 5738 (1978)."
+  "he": "מתוך ספרו ״מנחת יהודה וירושלים״, פרשת שופטים. נאמר בפני אלפי ישראל בירושלים, ו׳ אלול תשל״ח (1978).",
+  "en": "From his book Minchat Yehuda VeYerushalayim, Parashat Shoftim. Spoken before thousands in Jerusalem on 6 Elul 5738 (September 1978)."
  },
  {
   "k": "tr.say.2.quote",
@@ -2955,9 +2960,19 @@
   "en": "The view of the halachic authorities is clear: it is forbidden to return territories."
  },
  {
+  "k": "tr.say.2.note",
+  "he": "שו״ת ״דבר יהושע״ סימן מח, מכתב שני. ערב שבת קודש וישב תשכ״ח (1967).",
+  "en": "Responsa Dvar Yehoshua, section 48, second letter. Erev Shabbat Vayeshev 5728 (December 22, 1967)."
+ },
+ {
   "k": "tr.say.3.quote",
   "he": "אסור להוציא מתחת ידינו שום שטח מארץ ישראל",
   "en": "It is forbidden to let any part of the Land of Israel leave our hands."
+ },
+ {
+  "k": "tr.say.3.note",
+  "he": "שו״ת ״ישכיל עבדי״. נכתב לאחר מלחמת ששת הימים (1967).",
+  "en": "Responsa Yaskil Avdi. Written after the Six-Day War (1967)."
  },
  {
   "k": "tr.say.4.quote",
@@ -2965,9 +2980,19 @@
   "en": "Saving lives (pikuach nefesh) overrides the return of territories."
  },
  {
+  "k": "tr.say.4.note",
+  "he": "קובץ ״הפרדס״, שבט–אדר תשל״ט (1979).",
+  "en": "The journal HaPardes, Shevat–Adar 5739 (1979)."
+ },
+ {
   "k": "tr.say.5.quote",
   "he": "אסור לוותר על שעל מארצנו",
   "en": "It is forbidden to give up a single foot of our land."
+ },
+ {
+  "k": "tr.say.5.note",
+  "he": "שבועון ״צופר״, י״ג תשרי תש״מ (1979).",
+  "en": "The weekly Tzofar, 13 Tishrei 5740 (October 4, 1979)."
  },
  {
   "k": "tr.say.6.quote",
@@ -2975,9 +3000,19 @@
   "en": "Autonomy for another people in the Land of Israel is contrary to halacha."
  },
  {
+  "k": "tr.say.6.note",
+  "he": "מתוך דיווח בעיתונות על הרצאתו בכינוס הארצי לתורה שבעל פה, מוסד הרב קוק, ירושלים, תשל״ט (1979).",
+  "en": "From a press report of his lecture at the national Torah Shebe’al Peh conference, Mossad HaRav Kook, Jerusalem, 5739 (1979)."
+ },
+ {
   "k": "tr.say.7.quote",
   "he": "ההגנה על שטחי ארץ ישראל – מלחמת מצוה",
   "en": "Defending the territories of the Land of Israel is a milchemet mitzvah, a commanded war."
+ },
+ {
+  "k": "tr.say.7.note",
+  "he": "קובץ ״תורה שבעל פה״.",
+  "en": "The annual Torah Shebe’al Peh."
  },
  {
   "k": "tr.say.8.quote",
@@ -2985,9 +3020,19 @@
   "en": "Returning the territories is a grave danger, Heaven forbid, to the survival of the people and the land."
  },
  {
+  "k": "tr.say.8.note",
+  "he": "מתוך מכתבו לראש הממשלה מנחם בגין, י״ד כסלו תשל״ח (1977), ובו חוות דעתם של גדולי הרבנים. ראש הממשלה השיב כעבור שלושה ימים שקרא את הדברים ״בכל תשומת הלב״.",
+  "en": "From his letter to Prime Minister Menachem Begin, 14 Kislev 5738 (November 24, 1977), conveying the opinion of leading rabbis. The Prime Minister replied three days later that he had read it “with full attention.”"
+ },
+ {
   "k": "tr.say.9.quote",
   "he": "החזקת השטחים אינה שאלה מדינית אלא הלכתית",
   "en": "Holding the territories is not a political question but a halachic one."
+ },
+ {
+  "k": "tr.say.9.note",
+  "he": "מתוך תשובה להלכה.",
+  "en": "From a halachic responsum."
  },
  {
   "k": "tr.say.10.quote",
@@ -2995,9 +3040,19 @@
   "en": "It is forbidden to bring our enemies closer to Israel's border."
  },
  {
+  "k": "tr.say.10.note",
+  "he": "מתוך מכתב שו״ת, תשרי תש״מ (1979).",
+  "en": "From a responsum letter, Tishrei 5740 (1979)."
+ },
+ {
   "k": "tr.say.11.quote",
   "he": "חוב גמור על כל יחיד וציבור לפעול למניעת החזרת השטחים",
   "en": "Every individual and every community has an absolute duty to act to prevent the return of the territories."
+ },
+ {
+  "k": "tr.say.11.note",
+  "he": "פסק דין שנתקבל בכינוס רבנים ב״ירחי כלה״, מוצאי שבת קודש עקב, י״ט מנחם אב תשל״ט (1979).",
+  "en": "A ruling adopted by a gathering of rabbis at a Yarchei Kallah, Motzaei Shabbat Ekev, 19 Av 5739 (August 11, 1979)."
  },
  {
   "k": "tr.say.12.quote",
@@ -3005,9 +3060,19 @@
   "en": "Halacha forbids returning territories wherever lives are at stake."
  },
  {
+  "k": "tr.say.12.note",
+  "he": "סיכום דברי הרב כפי שנמסרו על ידי דובר לשכתו.",
+  "en": "A summary of his position given by his office’s spokesman."
+ },
+ {
   "k": "tr.say.13.quote",
   "he": "יש להחזיק בשטחים ששוחררו בכל תוקף",
   "en": "The liberated territories must be held with full force."
+ },
+ {
+  "k": "tr.say.13.note",
+  "he": "קובץ ״תורה שבעל פה״.",
+  "en": "The annual Torah Shebe’al Peh."
  },
  {
   "k": "tr.say.14.quote",
@@ -3015,9 +3080,19 @@
   "en": "The government has no authority to return even a single foot of land."
  },
  {
+  "k": "tr.say.14.note",
+  "he": "קובץ ״תורה שבעל פה״. בתשרי תש״מ (1979) אמר לרבנים שביקרוהו שדעתו לא נשתנתה, וביקש לפרסם את פסקו.",
+  "en": "The annual Torah Shebe’al Peh. In Tishrei 5740 (1979) he told rabbis who visited him that his view had not changed, and asked that the ruling be publicized."
+ },
+ {
   "k": "tr.say.15.quote",
   "he": "החזרת שטחים – תסכן את הארץ ויושביה",
   "en": "Returning territories will endanger the land and those who live in it."
+ },
+ {
+  "k": "tr.say.15.note",
+  "he": "״אלגמיינער ז׳ורנאל״, ניו יורק, תשל״ט (1979); תרגום מאידיש.",
+  "en": "Algemeiner Journal, New York, 5739 (1979); translated from Yiddish."
  },
  {
   "k": "tr.say.16.quote",
@@ -3025,9 +3100,19 @@
   "en": "The talk of “peace” is false and misleading."
  },
  {
+  "k": "tr.say.16.note",
+  "he": "מתוך נאומו האחרון, בוועידת אגודת ישראל באמריקה, שבועות מספר לפני פטירתו. נדפס ב״דגלנו״, ניסן תשל״ט (1979).",
+  "en": "From his last address, at the Agudath Israel of America convention, a few weeks before his passing. Printed in Diglenu, Nisan 5739 (1979)."
+ },
+ {
   "k": "tr.say.17.quote",
   "he": "אסור להחזיר שטחים ולסמוך על נס שיחזרו אלינו",
   "en": "It is forbidden to return territories and rely on a miracle to bring them back to us."
+ },
+ {
+  "k": "tr.say.17.note",
+  "he": "מתוך תשובה להלכה.",
+  "en": "From a halachic responsum."
  },
  {
   "k": "tr.say.18.quote",
@@ -3035,14 +3120,29 @@
   "en": "Considerations of pikuach nefesh forbid withdrawing from the territories."
  },
  {
+  "k": "tr.say.18.note",
+  "he": "מתוך תשובה להלכה.",
+  "en": "From a halachic responsum."
+ },
+ {
   "k": "tr.say.19.quote",
   "he": "היש מקום לחילוקי דעות ביחס לחיינו וחיי בנינו?",
   "en": "Can there be any room for disagreement when our lives and our children's lives are at stake?"
  },
  {
+  "k": "tr.say.19.note",
+  "he": "מתוך מאמרו ב״שערים״, שהיה עורכו. הוא כותב שם כבעל בית ולא כפוסק.",
+  "en": "From his article in Shearim, of which he was editor. He writes there as a layman, not as a halachic authority."
+ },
+ {
   "k": "tr.say.20.quote",
   "he": "פינוי ישוב יהודי מתושביו – איסור הלכתי",
   "en": "Uprooting a Jewish community from its homes is forbidden by halacha."
+ },
+ {
+  "k": "tr.say.20.note",
+  "he": "נכתב על הישוב אלון מורה (1979–80).",
+  "en": "Written about the settlement of Elon Moreh (1979–80)."
  },
  {
   "k": "tr.open.0.title",
