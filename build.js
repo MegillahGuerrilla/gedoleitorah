@@ -21,7 +21,9 @@ const L = {
   he: {
     dir: 'rtl', site: 'גדולי תורה בשאלות השעה', other: 'en', otherName: 'English',
     tagline: 'דברי גדולי התורה על השאלות שעמדו לפני עם ישראל, בלשונם, עם המקור והתאריך.',
-    nav: { home: 'ראשי', territories: 'החזרת שטחים', elections: 'הבחירות לכנסת', rabbis: 'הרבנים', map: 'מפה', others: 'עוד מגדולי ישראל', connect: 'הקשר בין השאלות', archive: 'הדפים המקוריים' },
+    nav: { home: 'ראשי', territories: 'החזרת שטחים', elections: 'הבחירות לכנסת', rabbis: 'הרבנים', map: 'מפה', others: 'עוד מגדולי ישראל', connect: 'הקשר בין השאלות', archive: 'הדפים המקוריים', support: 'תמיכה' },
+    share: { h: 'העבירו הלאה', copy: 'העתקת הקישור', copied: 'הועתק', email: 'דוא״ל', native: 'שיתוף' },
+    video: { h: 'וידאו', watch: 'לצפייה באתר Chabad.org', credit: 'מתוך ״תורת חיים״ של Jewish Educational Media ‏(JEM), בנגן של Chabad.org. ביידיש, עם כתוביות באנגלית.' },
     q1: 'שאלה ראשונה', q2: 'שאלה שנייה',
     terrTitle: 'החזרת שטחים', terrQ: 'האם מותר למסור חלק מארץ ישראל?',
     terrMeta: '20 מאמרים של 19 רבנים, מתוך ״גדולי תורה על החזרת שטחים״, בני ברק תש״מ (1980), ודברים ממקורות נוספים',
@@ -58,7 +60,9 @@ const L = {
   en: {
     dir: 'ltr', site: 'Torah Leaders on the Questions of the Hour', other: 'he', otherName: 'עברית',
     tagline: 'What the Torah leaders said on the questions facing the Jewish people, in their own words, with source and date.',
-    nav: { home: 'Home', territories: 'Giving up land', elections: 'Knesset elections', rabbis: 'The rabbis', map: 'Map', others: 'More Torah leaders', connect: 'How they connect', archive: 'Original pages' },
+    nav: { home: 'Home', territories: 'Giving up land', elections: 'Knesset elections', rabbis: 'The rabbis', map: 'Map', others: 'More Torah leaders', connect: 'How they connect', archive: 'Original pages', support: 'Support' },
+    share: { h: 'Pass it on', copy: 'Copy link', copied: 'Copied', email: 'Email', native: 'Share' },
+    video: { h: 'Video', watch: 'Watch on Chabad.org', credit: 'From Living Torah, by Jewish Educational Media (JEM), in Chabad.org’s player. In Yiddish, with English subtitles.' },
     q1: 'First question', q2: 'Second question',
     terrTitle: 'Giving Up Land', terrQ: 'May any part of the Land of Israel be handed over?',
     terrMeta: '20 sayings by 19 rabbis, from Gedolei Torah al Hachzarat Shetachim, Bnei Brak 1980, with statements from other sources',
@@ -154,8 +158,37 @@ const OTX = {
 const bySlug = Object.fromEntries(people.map(p => [p.slug, p]));
 const collName = (lang, c) => c === 'territories' ? L[lang].terrTitle : c === 'others' ? OTX[lang].title : L[lang].elTitle;
 
+// ---------- support page, videos ----------
+const SUP = {
+  he: { title: 'תמיכה באתר', lede: 'הקריאה באתר חינם, וכך תישאר. הקמתו אינה חינם.',
+    p1: 'כל אחד מן הדברים מובא כאן בלשון אומרו, מתוך הספרים שנדפסו, ומוגש בשבע לשונות. איתור המקורות, בדיקתם, התרגום, אחזקת האתר והבאתו לפני הקוראים עולים ממון, ועוד רבה המלאכה: עוד מגדולי ישראל ועוד מדבריהם.',
+    p2: 'מי שרוצה שהדברים יישמעו, יכול לסייע בשתי דרכים.',
+    giveH: 'תרומה', giveP: 'כל תרומה, בכל סכום, מסייעת להמשך המלאכה. התרומה נעשית דרך PayPal; מיישומון PayPal אפשר לסרוק את הקוד.', giveBtn: 'לתרומה דרך PayPal', qrAlt: 'קוד PayPal',
+    shareP: 'שלחו את האתר, או את דבריו של אחד הרבנים, לאדם אחד שראוי שיראה אותם. הכפתורים לכך נמצאים בכל דף.', foot: 'תמיכה באתר' },
+  en: { title: 'Support This Work', lede: 'The archive is free to read and will stay free. Building it is not free.',
+    p1: 'Each statement here is brought in the rabbi’s own words, from the printed sources, and set out in seven languages. Locating the sources, checking them, translating them, keeping the site up and getting it in front of readers all cost money, and there is more to bring: more Torah leaders, and more of what they said.',
+    p2: 'If you want these words heard, there are two ways to help.',
+    giveH: 'Give', giveP: 'Every gift, of any size, helps carry this work. Giving is through PayPal; from the PayPal app you can scan the code.', giveBtn: 'Give through PayPal', qrAlt: 'PayPal code',
+    shareP: 'Send the archive, or one rabbi’s statement, to one person who should see it. The buttons for it are on every page.', foot: 'Support this work' },
+};
+const PAYPAL = 'https://paypal.me/MordechaiSones';
+// A talk on film, shown with the publisher's own player (Chabad.org's terms allow its embeddable player, unmodified).
+const VIDEOS = {
+  'menachem-mendel-schneerson': { aid: 2349215, page: 'https://www.chabad.org/therebbe/livingtorah/player_cdo/aid/2349215/jewish/Land-for-Peace.htm',
+    he: '״שטחים תמורת שלום?״ מתוך שיחת פורים תש״מ (2 במרץ 1980): דין עיר הסמוכה לספר, שולחן ערוך אורח חיים סימן שכ״ט, ומה שעולה ממנו לעניין מסירת שטחים.',
+    en: '“Land for Peace?” From the talk of Purim 5740 (March 2, 1980): the law of a border town, Shulchan Aruch, Orach Chaim 329, and what follows from it for giving up land.' },
+};
+const SHARE_VIA = [['WhatsApp', 'wa', (u, t) => `https://wa.me/?text=${encodeURIComponent(t + '\n' + u)}`], ['Telegram', 'tg', (u, t) => `https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`],
+  ['X', 'x', (u, t) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(t.length > 200 ? t.slice(0, 199) + '…' : t)}&url=${encodeURIComponent(u)}`], ['Facebook', 'fb', u => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`]];
+// The row of buttons for sending a page on. Each link carries a short tag (?s=wa) so the source of a visit can be told apart later.
+function shareRow(lang, p, text, subject) {
+  const t = L[lang], base = `https://gedoleitorah.com${url(lang, p)}`, via = k => `${base}?s=${k}`;
+  return `<div class="sharerow"><span class="sharelab">${esc0(t.share.h)}</span>${SHARE_VIA.map(([name, k, fn]) => `<a class="sb" href="${esc0(fn(via(k), text))}" target="_blank" rel="noopener">${name}</a>`).join('')}<a class="sb" href="mailto:?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(text + '\n' + via('em'))}">${esc0(t.share.email)}</a><button type="button" class="sb" data-copy="${esc0(via('cp'))}" data-done="${esc0(t.share.copied)}">${esc0(t.share.copy)}</button><button type="button" class="sb" data-share="${esc0(via('nt'))}" data-text="${esc0(text)}" hidden>${esc0(t.share.native)}</button></div>`;
+}
+const SHARE_JS = `<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy],[data-share]');if(!b)return;if(b.dataset.share){navigator.share({text:b.dataset.text,url:b.dataset.share}).catch(function(){});return}var u=b.dataset.copy,l=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=l},1600)}).catch(function(){prompt('',u)})});if(navigator.share)document.querySelectorAll('[data-share]').forEach(function(b){b.hidden=false})</script>`;
+
 // ---------- layout ----------
-function layout(lang, p, { title, desc, body, og, active, wide, bleed }) {
+function layout(lang, p, { title, desc, body, og, active, wide, bleed, share, shareText }) {
   const t = L[lang];
   const full = title ? `${title} | ${t.site}` : t.site;
   const navKeys = ['territories', 'elections', 'others', 'rabbis', 'map', 'connect', 'archive'];
@@ -173,7 +206,9 @@ ${INDEX ? '' : '<meta name="robots" content="noindex">\n'}<title>${esc0(full)}</
 <meta property="og:site_name" content="${esc0(t.site)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gedoleitorah.com${url(lang, p)}">
-${og ? `<meta property="og:image" content="https://gedoleitorah.com${og}">\n` : ''}${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://gedoleitorah.com${urlFor(l.code, p)}">`).join('\n')}
+<meta property="og:image" content="https://gedoleitorah.com${og || `/img/share/${cur}.jpg`}">
+<meta name="twitter:card" content="${og ? 'summary' : 'summary_large_image'}">
+${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://gedoleitorah.com${urlFor(l.code, p)}">`).join('\n')}
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,13 +223,14 @@ ${og ? `<meta property="og:image" content="https://gedoleitorah.com${og}">\n` : 
     <details class="langs"><summary aria-label="${esc0(t.langLabel)}">${LANGS.find(l => l.code === cur).name}</summary><ul>${SITE_LANGS.filter(l => l.code !== cur).map(l => `<li><a href="${urlFor(l.code, p)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}">${l.name}</a></li>`).join('')}</ul></details>
   </div>
   <nav class="wrap nav" aria-label="${esc0(t.navLabel)}">
-    ${navKeys.map(k => `<a href="${url(lang, k + '/')}"${active === k ? ' aria-current="page"' : ''}>${esc0(t.nav[k])}</a>`).join('')}
+    ${navKeys.map(k => `<a href="${url(lang, k + '/')}"${active === k ? ' aria-current="page"' : ''}>${esc0(t.nav[k])}</a>`).join('')}<a class="navsup" href="${url(lang, 'support/')}"${active === 'support' ? ' aria-current="page"' : ''}>${esc0(t.nav.support)}</a>
   </nav>
 </header>
 <main id="main" class="${bleed ? 'bleed' : 'wrap' + (wide ? ' wide' : '')}">
 ${body}
 </main>
-<footer class="foot"><div class="wrap"><p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com</p></div></footer>
+<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p></div></footer>
+${SHARE_JS}
 </body>
 </html>
 `;
@@ -522,7 +558,7 @@ function home(lang) {
 <div class="sctl"><button type="button" id="st-prev">${esc(s.prev)}</button><button type="button" id="st-next">${esc(s.next)}</button><button type="button" id="st-auto" aria-pressed="true">${esc(s.auto)}</button><label for="st-names"><input type="checkbox" id="st-names" checked><span>${esc(s.names)}</span></label></div></div>
 </div></section>
 <script>window.STONE=${JSON.stringify(STONE).replace(/</g, '\\u003c')};</script><script src="/assets/diamond.js"></script>`;
-  const body = `<section class="heroband"><button type="button" class="jewel" id="st-jewelbtn" aria-label="${esc0(nOf(s.open))}" hidden><canvas id="st-jewel"></canvas></button><div class="wrap wide hero2"><p class="stonehint">${esc(s.hint)}</p><p class="kicker">${esc(h.kicker)}</p><h1>${esc(t.site)}</h1>
+  const body = `<section class="heroband"><button type="button" class="jewel" id="st-jewelbtn" aria-label="${esc0(nOf(s.open))}" hidden><canvas id="st-jewel"></canvas><img class="claws" src="/assets/keter-claws.svg?v=1" alt=""></button><div class="wrap wide hero2"><p class="stonehint">${esc(s.hint)}</p><p class="kicker">${esc(h.kicker)}</p><h1>${esc(t.site)}</h1>
 <div class="stats"><span><b>${people.length}</b> ${h.statR}</span><span><b>${usedComms.length}</b> ${h.statC}</span><span><b>${usedPlaces.size}</b> ${h.statP}</span><span><b>6</b> ${h.statK}</span></div></div></section>
 ${stone}
 ${mapBlock(lang, false)}
@@ -534,7 +570,7 @@ ${card('elections', t.q2, t.elTitle, t.elQ, t.elMeta.replace('{n}', EL.length))}
 ${card('others', OTX[lang].label, OTX[lang].title, OTX[lang].q, OTX[lang].meta)}
 </div>
 <div class="prose">${t.how.map(x => `<p>${esc(x)}</p>`).join('')}<p><a class="more" href="${url(lang, 'connect/')}">${esc(t.connectTeaser)} ${arrow(lang)}</a></p></div></section>`;
-  return layout(lang, '', { title: '', body, active: 'home', bleed: true, og: '/img/zb/00a.jpg' });
+  return layout(lang, '', { title: '', body, active: 'home', bleed: true });
 }
 
 function mapPage(lang) {
@@ -611,15 +647,21 @@ function rabbiPage(lang, p) {
   const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p>${s.scan ? `<a class="scan" href="/img/zb/${s.scan}" target="_blank" rel="noopener"><img src="/img/zb/t/${s.scan}" alt="${esc0(t.origPage)}" loading="lazy" width="420" height="606"><span>${esc(t.origPage)}</span></a>` : ''}</div>`).join('');
   const links = p.links.length ? `<section class="links"><h2>${esc(t.sources)}</h2><ul>${p.links.map(l => `<li><a href="${esc0(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : '';
   const ctx = d.context ? `<aside class="context"><b>${esc(t.note)}</b> ${esc(d.context)}</aside>` : '';
+  const vd = VIDEOS[p.slug];
+  const video = vd ? `<section class="video"><h2>${esc(t.video.h)}</h2><p>${esc(vd[lang])}</p><div class="player"><script src="https://embed.chabad.org/multimedia/mediaplayer/embedded/embed.js.asp?aid=${vd.aid}&amp;width=auto&amp;height=auto"></script></div><p class="src">${esc(t.video.credit)} <a href="${vd.page}" target="_blank" rel="noopener">${esc(t.video.watch)}</a></p></section>` : '';
+  const q0 = lang === 'he' ? p.sayings[0].he : p.sayings[0].en;
+  const shareText = `${bare(d.name)}:\n${q0.length > 260 ? q0.slice(0, 259).replace(/\s+\S*$/, '') + '…' : q0}`;
   const when = d.when ? `<p class="when">${esc(d.when)}</p>` : '';
   const body = `<p class="crumbs"><a href="${url(lang, 'rabbis/')}">${esc(t.allRabbis)}</a></p>
 <header class="rhead"><div class="badges">${collBadge(lang, p.coll)} ${commChip(lang, p.comm)}</div><h1>${esc(d.name)}</h1>${d.title ? `<p class="rtitle">${esc(d.title)}</p>` : ''}${when}</header>
 <section class="bio">${d.fromBook ? `<p class="label">${esc(t.fromBook)}</p>` : ''}<p>${esc(d.bio)}</p>${placeList(lang, p)}</section>
 ${ctx}
 <section>${says}</section>
+<div class="sharehere">${shareRow(lang, `rabbis/${p.slug}/`, shareText, `${bare(d.name)} | ${t.site}`)}</div>
+${video}
 ${links}`;
   const first = p.sayings[0];
-  return layout(lang, `rabbis/${p.slug}/`, { title: bare(d.name), desc: lang === 'he' ? first.he : first.en, body, active: 'rabbis', og: first.scan ? `/img/zb/t/${first.scan}` : null });
+  return layout(lang, `rabbis/${p.slug}/`, { title: bare(d.name), desc: lang === 'he' ? first.he : first.en, body, active: 'rabbis', og: first.scan ? `/img/zb/t/${first.scan}` : null, share: false });
 }
 
 function rabbisIndex(lang) {
@@ -738,6 +780,17 @@ function archive(lang) {
   return layout(lang, 'archive/', { title: t.archiveTitle, desc: t.archiveLede, body, active: 'archive', wide: true });
 }
 
+function support(lang) {
+  const t = L[lang], u = SUP[lang];
+  const body = `<header class="phead"><h1>${esc(u.title)}</h1><p class="lede">${esc(u.lede)}</p></header>
+<div class="prose"><p>${esc(u.p1)}</p><p>${esc(u.p2)}</p></div>
+<div class="supgrid">
+<section class="supcard"><h2>${esc(u.giveH)}</h2><p>${esc(u.giveP)}</p><p><a class="givebtn" href="${PAYPAL}" target="_blank" rel="noopener">${esc(u.giveBtn)}</a></p><a class="qr" href="${PAYPAL}" target="_blank" rel="noopener"><img src="/img/paypal-qr.png" alt="${esc0(u.qrAlt)}" width="176" height="200" loading="lazy"></a></section>
+<section class="supcard"><h2>${esc(t.share.h)}</h2><p>${esc(u.shareP)}</p>${shareRow(lang, '', `${t.site}: ${t.tagline}`, t.site)}</section>
+</div>`;
+  return layout(lang, 'support/', { title: u.title, desc: u.lede, body, active: 'support', share: false });
+}
+
 function notFound(lang) {
   return layout(lang, '', { title: '404', body: `<section class="prose"><h1>${esc(L[lang].notFound)}</h1><p><a href="${url(lang)}">${esc(L[lang].site)}</a></p></section>` });
 }
@@ -759,7 +812,7 @@ const B = [];
 const bind = (key, he, obj, prop) => { if (typeof obj[prop] === 'string' && obj[prop]) B.push({ key, he: he || '', obj, prop, orig: obj[prop] }); };
 const walk = (pre, en, he, skip) => { for (const k of Object.keys(en)) { const v = en[k], h = he == null ? undefined : he[k]; if (skip && skip(k, v)) continue; if (typeof v === 'string') { if (v.length > 1) bind(`${pre}.${k}`, typeof h === 'string' ? h : '', en, k); } else if (v && typeof v === 'object') walk(`${pre}.${k}`, v, h, skip); } };
 walk('ui', L.en, L.he, k => ['dir', 'other', 'otherName'].includes(k));
-walk('home', H.en, H.he); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
+walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
 COMMON.communities.forEach(c => bind(`comm.${c.id}`, c.he, c, 'en'));
 Object.entries(PLACES).forEach(([k, v]) => { if (usedPlaces.has(k)) bind(`place.${k}`, v.he, v, 'en'); });
 EL.forEach(it => ['name', 'title', 'quote', 'date', 'bio'].forEach(f => bind(`el.${it.n}.${f}`, it['he_' + f], it, 'en_' + f)));
@@ -794,6 +847,7 @@ function buildLang(lang, pre) {
   out(pre + 'map/index.html', mapPage(lang));
   out(pre + 'connect/index.html', connect(lang));
   out(pre + 'archive/index.html', archive(lang));
+  out(pre + 'support/index.html', support(lang));
 }
 buildLang('he', ''); buildLang('en', 'en/');
 for (const l of SITE_LANGS.filter(l => l.code !== 'he' && l.code !== 'en')) {
@@ -803,4 +857,10 @@ for (const l of SITE_LANGS.filter(l => l.code !== 'he' && l.code !== 'en')) {
   if (missing.length) console.log(`${l.code}: ${missing.length} strings missing, shown in English (first: ${missing.slice(0, 5).join(', ')})`);
 }
 out('404.html', notFound('he'));
+// When the site is opened to search engines, they are handed the list of pages too.
+if (INDEX) {
+  const pages = written.filter(f => f.endsWith('index.html')).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://gedoleitorah.com/sitemap.xml\n');
+}
 console.log(`Wrote ${written.length} pages; ${people.length} rabbis.`);

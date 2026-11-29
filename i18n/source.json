@@ -50,6 +50,51 @@
   "en": "Original pages"
  },
  {
+  "k": "ui.nav.support",
+  "he": "תמיכה",
+  "en": "Support"
+ },
+ {
+  "k": "ui.share.h",
+  "he": "העבירו הלאה",
+  "en": "Pass it on"
+ },
+ {
+  "k": "ui.share.copy",
+  "he": "העתקת הקישור",
+  "en": "Copy link"
+ },
+ {
+  "k": "ui.share.copied",
+  "he": "הועתק",
+  "en": "Copied"
+ },
+ {
+  "k": "ui.share.email",
+  "he": "דוא״ל",
+  "en": "Email"
+ },
+ {
+  "k": "ui.share.native",
+  "he": "שיתוף",
+  "en": "Share"
+ },
+ {
+  "k": "ui.video.h",
+  "he": "וידאו",
+  "en": "Video"
+ },
+ {
+  "k": "ui.video.watch",
+  "he": "לצפייה באתר Chabad.org",
+  "en": "Watch on Chabad.org"
+ },
+ {
+  "k": "ui.video.credit",
+  "he": "מתוך ״תורת חיים״ של Jewish Educational Media ‏(JEM), בנגן של Chabad.org. ביידיש, עם כתוביות באנגלית.",
+  "en": "From Living Torah, by Jewish Educational Media (JEM), in Chabad.org’s player. In Yiddish, with English subtitles."
+ },
+ {
   "k": "ui.q1",
   "he": "שאלה ראשונה",
   "en": "First question"
@@ -663,6 +708,61 @@
   "k": "home.ctx.2009.0.1",
   "he": "הבחירות לכנסת השמונה־עשרה (10 בפברואר, ט״ז בשבט תשס״ט)",
   "en": "Elections to the Eighteenth Knesset (February 10; 16 Shevat 5769)"
+ },
+ {
+  "k": "support.title",
+  "he": "תמיכה באתר",
+  "en": "Support This Work"
+ },
+ {
+  "k": "support.lede",
+  "he": "הקריאה באתר חינם, וכך תישאר. הקמתו אינה חינם.",
+  "en": "The archive is free to read and will stay free. Building it is not free."
+ },
+ {
+  "k": "support.p1",
+  "he": "כל אחד מן הדברים מובא כאן בלשון אומרו, מתוך הספרים שנדפסו, ומוגש בשבע לשונות. איתור המקורות, בדיקתם, התרגום, אחזקת האתר והבאתו לפני הקוראים עולים ממון, ועוד רבה המלאכה: עוד מגדולי ישראל ועוד מדבריהם.",
+  "en": "Each statement here is brought in the rabbi’s own words, from the printed sources, and set out in seven languages. Locating the sources, checking them, translating them, keeping the site up and getting it in front of readers all cost money, and there is more to bring: more Torah leaders, and more of what they said."
+ },
+ {
+  "k": "support.p2",
+  "he": "מי שרוצה שהדברים יישמעו, יכול לסייע בשתי דרכים.",
+  "en": "If you want these words heard, there are two ways to help."
+ },
+ {
+  "k": "support.giveH",
+  "he": "תרומה",
+  "en": "Give"
+ },
+ {
+  "k": "support.giveP",
+  "he": "כל תרומה, בכל סכום, מסייעת להמשך המלאכה. התרומה נעשית דרך PayPal; מיישומון PayPal אפשר לסרוק את הקוד.",
+  "en": "Every gift, of any size, helps carry this work. Giving is through PayPal; from the PayPal app you can scan the code."
+ },
+ {
+  "k": "support.giveBtn",
+  "he": "לתרומה דרך PayPal",
+  "en": "Give through PayPal"
+ },
+ {
+  "k": "support.qrAlt",
+  "he": "קוד PayPal",
+  "en": "PayPal code"
+ },
+ {
+  "k": "support.shareP",
+  "he": "שלחו את האתר, או את דבריו של אחד הרבנים, לאדם אחד שראוי שיראה אותם. הכפתורים לכך נמצאים בכל דף.",
+  "en": "Send the archive, or one rabbi’s statement, to one person who should see it. The buttons for it are on every page."
+ },
+ {
+  "k": "support.foot",
+  "he": "תמיכה באתר",
+  "en": "Support this work"
+ },
+ {
+  "k": "video.menachem-mendel-schneerson",
+  "he": "״שטחים תמורת שלום?״ מתוך שיחת פורים תש״מ (2 במרץ 1980): דין עיר הסמוכה לספר, שולחן ערוך אורח חיים סימן שכ״ט, ומה שעולה ממנו לעניין מסירת שטחים.",
+  "en": "“Land for Peace?” From the talk of Purim 5740 (March 2, 1980): the law of a border town, Shulchan Aruch, Orach Chaim 329, and what follows from it for giving up land."
  },
  {
   "k": "chart.h",

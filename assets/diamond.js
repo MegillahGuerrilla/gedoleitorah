@@ -95,14 +95,16 @@ function mat(){const[x,y,z,w]=q;M=[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+
 const rot=p=>[M[0]*p[0]+M[1]*p[1]+M[2]*p[2],M[3]*p[0]+M[4]*p[1]+M[5]*p[2],M[6]*p[0]+M[7]*p[1]+M[8]*p[2]];
 
 /* ---------- canvas size ---------- */
-let W=0,H=0,S=1,cx=0,cy=0,dpr=1;const CAM=5.2;
+let W=0,H=0,S=1,cx=0,cy=0,oy=0.25,dpr=1;const CAM=5.2;
 const VW={};
 function size(){for(const[k,c]of[["main",cv],["mini",jw]]){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
     c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d));const m=Math.min(r.width,r.height);
-    VW[k]={W:r.width,H:r.height,dpr:d,S:m*(k==="mini"?0.41:0.47),cx:r.width/2,cy:r.height*(k==="mini"?0.5:0.48)}}use("main")}
-function use(k){const v=VW[k];W=v.W;H=v.H;dpr=v.dpr;S=v.S;cx=v.cx;cy=v.cy;isMini=k==="mini";ctx=isMini?jwCtx:mainCtx}
-function drawAll(now){use("mini");draw(now);use("main");draw(now)}
-const proj=p=>{const f=CAM/(CAM-p[2]);return[cx+p[0]*S*f,cy-(p[1]+0.25)*S*f]};
+    VW[k]={W:r.width,H:r.height,dpr:d,S:m*(k==="mini"?0.41:0.47),cx:r.width/2,cy:r.height*(k==="mini"?0.5:0.48),oy:k==="mini"?0:0.25}}use("main")}
+function use(k){const v=VW[k];W=v.W;H=v.H;dpr=v.dpr;S=v.S;cx=v.cx;cy=v.cy;oy=v.oy;isMini=k==="mini";ctx=isMini?jwCtx:mainCtx}
+// The jewel in the crown turns on its own slanted axis, held in the claws; the angles match the drawing of the claws.
+const SET=qmul(qax(1,0,0,0.17),qax(0,0,1,0.26));let spin=0.9;
+function drawAll(now){const full=q;use("mini");q=qmul(SET,qax(0,1,0,spin));draw(now);q=full;use("main");draw(now)}
+const proj=p=>{const f=CAM/(CAM-p[2]);return[cx+p[0]*S*f,cy-(p[1]+oy)*S*f]};
 
 /* ---------- light ---------- */
 const L1=nrm([-0.55,0.75,0.55]),L2=nrm([0.75,0.25,0.6]),L3=nrm([0.1,-0.7,0.7]);
@@ -179,7 +181,8 @@ function draw(now){
     const b=env(refl(o.n,o.v)),t=nrm(cross(o.n,[0.3,0.9,0.2])),k=0.16;
     const b1=env(refl(nrm([o.n[0]+t[0]*k,o.n[1]+t[1]*k,o.n[2]+t[2]*k]),o.v)),b2=env(refl(nrm([o.n[0]-t[0]*k,o.n[1]-t[1]*k,o.n[2]-t[2]*k]),o.v));
     let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of o.pp){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
-    const gr=ctx.createLinearGradient(x0,y0,x1,y1),c1=shade(pal,b1),c2=shade(pal,b2);
+    const gr=ctx.createLinearGradient(x0,y0,x1,y1);let c1=shade(pal,b1),c2=shade(pal,b2);
+    if(isMini){const w=x=>Math.round(x+(255-x)*0.24);c1=c1.map(w);c2=c2.map(w)}   // the jewel is small: keep it bright
     const al=f.group==="table"?0.16+0.5*Math.max(0,b-0.5):Math.min(0.95,0.36+0.56*b);
     gr.addColorStop(0,"rgba("+c1[0]+","+c1[1]+","+c1[2]+","+al+")");gr.addColorStop(1,"rgba("+c2[0]+","+c2[1]+","+c2[2]+","+al+")");
     path(o.pp);ctx.fillStyle=gr;ctx.fill();ctx.lineWidth=0.7;ctx.strokeStyle="rgba(255,255,255,"+(f.group==="girdle"?0.10:0.20+0.4*Math.min(1,b))+")";ctx.stroke();
@@ -214,7 +217,7 @@ function pickNext(){ // the facet that will face the viewer in a few seconds
   for(const f of F){if(f.d==null||seen.indexOf(f.d)>=0)continue;const n=rot(f.n),c=rot(f.c);if(c[0]<-0.75||c[0]>0.75)continue;
     const s=n[2]+(DATA[f.d].g==="tr"?0.04:0);if(s>bs){bs=s;best=f.d}}
   q=save;return best}
-function tick(now){const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+function tick(now){const dt=Math.min(0.05,(now-last)/1000||0);last=now;if(!still)spin+=0.24*dt;
   if(!drag){
     if(Math.abs(vel[0])+Math.abs(vel[1])>0.02){q=qn(qmul(qmul(qax(0,1,0,vel[0]*dt),qax(1,0,0,vel[1]*dt)),q));const k=Math.exp(-2.6*dt);vel=[vel[0]*k,vel[1]*k]}
     else if(auto&&!pinned&&now>userUntil){const slow=hover>=0?0.25:1;

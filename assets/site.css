@@ -233,7 +233,7 @@ main.bleed>.wrap{padding-block:28px 8px}
 .heroband{position:relative;overflow:hidden;color:var(--cream);text-align:center;
   background:radial-gradient(ellipse 46% 60% at 50% 36%,rgba(236,160,50,.34),rgba(236,160,50,0) 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px,rgba(255,220,160,.025) 9px 10px,transparent 10px 23px),linear-gradient(180deg,#3d2315 0%,#2a170d 55%,#1c0f08 100%)}
 .heroband{--aw:clamp(520px,78vw,940px)}
-.heroband::before{content:"";position:absolute;inset:-12px 0 0;background:url(/assets/ark.svg?v=2) center top/var(--aw) auto no-repeat;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%);mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%)}
+.heroband::before{content:"";position:absolute;inset:-12px 0 0;background:url(/assets/ark.svg?v=3) center top/var(--aw) auto no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%);mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%)}
 .heroband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,15,8,0) 48%,rgba(20,10,5,.8) 100%);pointer-events:none}
 .heroband .hero2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-block:calc(var(--aw)*.455) 40px!important}
 .heroband .kicker{color:var(--goldb);font-size:1.05rem;letter-spacing:.08em}
@@ -353,9 +353,10 @@ body.am .lchart .nm,body.am .lchart .evt{font-size:11px}
 body.yi{font-size:18px}
 
 /* The stone: one cut diamond, a facet for each rabbi. Small in the crown of the Aron; full size on velvet under it. */
-.jewel{position:absolute;left:50%;top:calc(var(--aw)*.2775 - 12px);width:calc(var(--aw)*.19);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%;z-index:2}
-.jewel::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.38),rgba(255,226,150,0));pointer-events:none}
-.jewel canvas{position:relative;display:block;width:100%;height:100%}
+.jewel{position:absolute;left:calc(50% + var(--aw)*-0.01838);top:calc(var(--aw)*0.10163 - 12px);width:calc(var(--aw)*0.18902);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%;z-index:2}
+.jewel::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,180,.30),rgba(255,226,150,0));pointer-events:none}
+.jewel canvas,.jewel .claws{position:absolute;inset:0;display:block;width:100%;height:100%}
+.jewel .claws{pointer-events:none}
 .jewel:focus-visible{outline:2px solid var(--goldb);outline-offset:4px}
 .stonehint{margin:0 0 6px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--goldb)}
 .jewel[hidden]~.hero2 .stonehint{visibility:hidden}
@@ -393,3 +394,24 @@ body.yi{font-size:18px}
 @media (max-width:820px){.stonegrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stone" "words" "bar";gap:10px}.stonewords{min-height:17rem;justify-content:flex-start}#st-gem{aspect-ratio:1/1}}
 @media (max-width:640px){.stonestage{scroll-margin-top:0}}
 @media (prefers-reduced-motion:reduce){.stonewords{transition:none}}
+
+/* passing a page on, the support page, a talk on film */
+.sharerow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.sharelab{font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-inline-end:6px}
+.sb{font:500 .86rem/1 var(--sans);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.sb:hover,.sb:focus-visible{border-color:var(--gold);color:var(--gold)}
+.foot .sharerow{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid rgba(227,191,98,.25)}
+.foot .sharelab{color:var(--cream)}
+.foot .sb{background:transparent;border-color:rgba(227,191,98,.45);color:#ecdcb8}
+.foot .sb:hover,.foot .sb:focus-visible{border-color:var(--goldb);color:var(--goldb)}
+.sharehere{margin:22px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.nav a.navsup{color:var(--goldb);border:1px solid rgba(227,191,98,.55);border-radius:999px;padding-block:5px;margin-inline-start:6px}
+.nav a.navsup:hover,.nav a.navsup[aria-current]{background:rgba(227,191,98,.16)}
+.supgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px;max-width:900px}
+.supcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 20px}
+.supcard h2{margin:0 0 6px}.supcard .sharerow{margin:14px 0 0}.supcard .sharelab{display:none}
+.givebtn{display:inline-block;font:700 1rem/1 var(--sans);padding:13px 22px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none}
+.givebtn:hover,.givebtn:focus-visible{background:var(--el)}
+.qr{display:inline-block;margin-top:6px}.qr img{display:block;width:132px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.video{margin-top:26px;max-width:720px}.video .player{margin:10px 0;border-radius:var(--r);overflow:hidden;background:#000;min-height:120px}
+@media (prefers-color-scheme:dark){.givebtn{background:var(--goldb);color:#1c1108}.givebtn:hover{background:#f0d27e}}
