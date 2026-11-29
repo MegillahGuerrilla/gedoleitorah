@@ -12,6 +12,8 @@ const TR = read('territories.json');
 const OT = read('others.json');
 const PLACES = COMMON.places;
 const COMM = Object.fromEntries(COMMON.communities.map(c => [c.id, c]));
+// proof of ownership for the search engines' webmaster tools (public by design)
+const VERIFY = '<meta name="google-site-verification" content="E3fWmxcvJ-6vSpi4Mj1CkexifJ9rXsB_Ovc4CW6bbVk">\n';
 const INDEX = true; // open to search engines since the opening (Nov 29, 2026); false puts a 'do not index' mark on every page
 
 const esc0 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -218,7 +220,7 @@ function layout(lang, p, { title, desc, body, og, active, wide, bleed, share, sh
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${INDEX ? `<link rel="canonical" href="https://gedoleitorah.com${url(lang, p)}">\n` : '<meta name="robots" content="noindex">\n'}<title>${esc0(full)}</title>
+${INDEX ? `<link rel="canonical" href="https://gedoleitorah.com${url(lang, p)}">\n` : '<meta name="robots" content="noindex">\n'}${VERIFY}<title>${esc0(full)}</title>
 <meta name="description" content="${esc0(desc || t.tagline)}">
 <meta property="og:title" content="${esc0(title || t.site)}">
 <meta property="og:description" content="${esc0(desc || t.tagline)}">
