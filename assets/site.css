@@ -413,5 +413,5 @@ body.yi{font-size:18px}
 .givebtn{display:inline-block;font:700 1rem/1 var(--sans);padding:13px 22px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none}
 .givebtn:hover,.givebtn:focus-visible{background:var(--el)}
 .qr{display:inline-block;margin-top:6px}.qr img{display:block;width:132px;height:auto;border-radius:12px;border:1px solid var(--line)}
-.video{margin-top:26px;max-width:720px}.video .player{margin:10px 0;border-radius:var(--r);overflow:hidden;background:#000;min-height:120px}
+.video{margin-top:26px;max-width:720px}.video .player{margin:10px 0;min-height:120px}.video .player iframe{border-radius:var(--r);background:#000}.video .player .lb{font-size:.9rem;color:var(--muted)}.video .player .lb a{color:var(--gold)}
 @media (prefers-color-scheme:dark){.givebtn{background:var(--goldb);color:#1c1108}.givebtn:hover{background:#f0d27e}}
