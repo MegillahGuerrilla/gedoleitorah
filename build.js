@@ -145,7 +145,7 @@ for (const o of TR.more || []) {
 }
 for (const o of OT) {
   people.push(lazy({
-    slug: o.slug, coll: 'others', comm: o.community, born: o.born, served: o.served, n: o.n, year: o.year,
+    slug: o.slug, coll: 'others', comm: o.community, born: o.born, served: o.served, n: o.n, year: o.year, photo: o.photo ? o : null,
     he: { name: o.he_name, title: o.he_title, when: o.years, bio: o.he_bio, short: o.he_short },
     sayings: [lazy({ n: o.n, he: o.he_quote, he_src: o.he_src }, { en: () => o.en_quote, en_src: () => o.en_src })],
     links: o.links || [], verify: false,
@@ -675,7 +675,7 @@ function jpegHeight(file) {
 
 function rabbiPage(lang, p) {
   const t = L[lang], d = p[lang];
-  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}"${s.scan ? ` data-img="/img/zb/p/${s.scan}"` : ''} data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
+  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}"${s.scan ? ` data-img="/img/zb/p/${s.scan}"` : p.photo ? ` data-img="/img/ot/p/${p.photo.photo}"` : ''} data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
   const links = p.links.length ? `<section class="links"><h2>${esc(t.sources)}</h2><ul>${p.links.map(l => `<li><a href="${esc0(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : '';
   const ctx = d.context ? `<aside class="context"><b>${esc(t.note)}</b> ${esc(d.context)}</aside>` : '';
   const vd = VIDEOS[p.slug];
@@ -684,7 +684,7 @@ function rabbiPage(lang, p) {
   const shareText = `${bare(d.name)}:\n${q0.length > 260 ? q0.slice(0, 259).replace(/\s+\S*$/, '') + '…' : q0}`;
   const when = d.when ? `<p class="when">${esc(d.when)}</p>` : '';
   const scan = (p.sayings.find(s => s.scan) || {}).scan;
-  const card = scan ? `<figure class="rcard"><a href="/img/zb/${scan}" target="_blank" rel="noopener" data-k="card"><img src="/img/zb/${scan}" alt="${esc0(bare(d.name))}" width="760" height="${jpegHeight(path.join(ROOT, 'img', 'zb', scan))}"></a><figcaption>${esc(t.origPage)}</figcaption></figure>` : '';
+  const card = scan ? `<figure class="rcard"><a href="/img/zb/${scan}" target="_blank" rel="noopener" data-k="card"><img src="/img/zb/${scan}" alt="${esc0(bare(d.name))}" width="760" height="${jpegHeight(path.join(ROOT, 'img', 'zb', scan))}"></a><figcaption>${esc(t.origPage)}</figcaption></figure>` : p.photo ? `<figure class="rcard"><a href="/img/ot/${p.photo.photo}" target="_blank" rel="noopener" data-k="card"><img src="/img/ot/${p.photo.photo}" alt="${esc0(bare(d.name))}" width="482" height="${jpegHeight(path.join(ROOT, 'img', 'ot', p.photo.photo))}"></a><figcaption>${esc(lang === 'he' ? p.photo.he_photo : p.photo.en_photo)} <a href="${esc0(p.photo.photo_page)}" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="${esc0(p.photo.photo_license[1])}" target="_blank" rel="noopener">${esc(p.photo.photo_license[0])}</a></figcaption></figure>` : '';
   const body = `<p class="crumbs"><a href="${url(lang, 'rabbis/')}">${esc(t.allRabbis)}</a></p>
 <div class="rtop${card ? ' hascard' : ''}">
 <header class="rhead"><div class="badges">${collBadge(lang, p.coll)} ${commChip(lang, p.comm)}</div><h1>${esc(d.name)}</h1>${d.title ? `<p class="rtitle">${esc(d.title)}</p>` : ''}${when}</header>
@@ -908,7 +908,7 @@ TR.opening.forEach((o, i) => { [['hen', 'hhe', 'title'], ['en', 'he', 'text'], [
 TR.appendix_docs.forEach((d, i) => bind(`tr.appx.${i}`, d.he, d, 'en'));
 bind('tr.pending', TR.pending_bio.he, TR.pending_bio, 'en');
 (TR.more || []).forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src'].forEach(f => bind(`tr.more.${o.key}.${f}`, o['he_' + f], o, 'en_' + f)));
-OT.forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src'].forEach(f => bind(`more.${o.slug}.${f}`, o['he_' + f], o, 'en_' + f)));
+OT.forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src', 'photo'].forEach(f => bind(`more.${o.slug}.${f}`, o['he_' + f], o, 'en_' + f)));
 const flatten = () => B.map(b => ({ k: b.key, he: b.he, en: b.orig }));
 function applyPack(pack, dir) { const missing = []; B.forEach(b => { const v = pack[b.key]; if (typeof v === 'string' && v.trim()) b.obj[b.prop] = v; else { b.obj[b.prop] = b.orig; missing.push(b.key); } }); L.en.dir = dir; return missing; }
 function restore() { B.forEach(b => { b.obj[b.prop] = b.orig; }); L.en.dir = 'ltr'; }
