@@ -42,7 +42,7 @@ const L = {
     terrSource: 'מתוך הקובץ ״גדולי תורה על החזרת שטחים״, בני ברק תש״מ (1980). מספרי העמודים הם של הספר.',
     elSource: 'מתוך הקונטרס ״זכרון בספר״: דברי גדולי ישראל נגד ההשתתפות בבחירות לכנסת. יצא לאור בירושלים על ידי ״דרכי רבותינו״, לקראת הבחירות של ט״ז בשבט תשס״ט (2009).',
     elOrder: 'הרבנים מובאים לפי סדר הקונטרס. תאריכי פטירה שנמסרו בקונטרס בטעות תוקנו כאן.',
-    appendixDocs: 'בנספחי הספר', origPage: 'הדף המקורי', said: 'נאמר', died: 'נלב״ע',
+    appendixDocs: 'בנספחי הספר', origPage: 'הדף המקורי', lifeH: 'תולדותיו', lastH: 'דבריו האחרונים', yiOrig: 'המקור ביידיש', said: 'נאמר', died: 'נלב״ע',
     fromBook: 'מתוך הספר (תש״מ)', places: 'מקומות', born: 'נולד ב', served: 'כיהן ב',
     sources: 'מקורות וקריאה נוספת', verify: 'מקור הדברים נמצא בבדיקה.', note: 'הערה',
     collection: 'אוסף', allRabbis: 'כל הרבנים', rabbisLede: 'כל הרבנים שדבריהם מובאים באתר, לפי האוסף והקהילה.',
@@ -82,7 +82,7 @@ const L = {
     terrSource: 'From the collection Gedolei Torah al Hachzarat Shetachim (Torah Greats on Returning Territories), Bnei Brak, 5740 (1980). Page numbers are the book’s. English translations were made for this site.',
     elSource: 'From the pamphlet Zichron BaSefer: the words of Torah greats against taking part in the Knesset elections. Published in Jerusalem by Darkei Rabboseinu for the elections of 16 Shevat 5769 (2009). English translations were made for this site.',
     elOrder: 'The rabbis appear in the pamphlet’s order. Dates of death the pamphlet gave in error have been corrected here.',
-    appendixDocs: 'In the book’s appendices', origPage: 'Original page', said: 'Said', died: 'Died',
+    appendixDocs: 'In the book’s appendices', origPage: 'Original page', lifeH: 'His life', lastH: 'His last words', yiOrig: 'Yiddish original', said: 'Said', died: 'Died',
     fromBook: 'From the book (1980)', places: 'Places', born: 'Born in', served: 'Served in',
     sources: 'Sources and further reading', verify: 'The source of this statement is being verified.', note: 'Note',
     collection: 'Collection', allRabbis: 'All the rabbis', rabbisLede: 'Every rabbi whose words appear on this site, by collection and community.',
@@ -145,7 +145,7 @@ for (const o of TR.more || []) {
 }
 for (const o of OT) {
   people.push(lazy({
-    slug: o.slug, coll: 'others', comm: o.community, born: o.born, served: o.served, n: o.n, year: o.year,
+    slug: o.slug, coll: 'others', comm: o.community, born: o.born, served: o.served, n: o.n, year: o.year, photo: o.photo ? o : null, life: o.he_life1 ? o : null,
     he: { name: o.he_name, title: o.he_title, when: o.years, bio: o.he_bio, short: o.he_short },
     sayings: [lazy({ n: o.n, he: o.he_quote, he_src: o.he_src }, { en: () => o.en_quote, en_src: () => o.en_src })],
     links: o.links || [], verify: false,
@@ -675,16 +675,24 @@ function jpegHeight(file) {
 
 function rabbiPage(lang, p) {
   const t = L[lang], d = p[lang];
-  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}"${s.scan ? ` data-img="/img/zb/p/${s.scan}"` : ''} data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
+  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}"${s.scan ? ` data-img="/img/zb/p/${s.scan}"` : p.photo ? ` data-img="/img/ot/p/${p.photo.photo}"` : ''} data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
   const links = p.links.length ? `<section class="links"><h2>${esc(t.sources)}</h2><ul>${p.links.map(l => `<li><a href="${esc0(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : '';
   const ctx = d.context ? `<aside class="context"><b>${esc(t.note)}</b> ${esc(d.context)}</aside>` : '';
   const vd = VIDEOS[p.slug];
   const video = vd ? `<section class="video"><h2>${esc(t.video.h)}</h2><p>${esc(vd[lang])}</p><div class="player"><script src="https://embed.chabad.org/multimedia/mediaplayer/embedded/embed.js.asp?aid=${vd.aid}&amp;width=auto&amp;height=auto"></script></div><p class="src">${esc(t.video.credit)} <a data-k="video" href="${vd.page}" target="_blank" rel="noopener">${esc(t.video.watch)}</a></p></section>` : '';
+  // a fuller life and the last words, where we have them from a printed source
+  const lf = p.life, tx = f => lf[(lang === 'he' ? 'he_' : 'en_') + f];
+  const yiPage = lang !== 'he' && code(lang) === 'yi';
+  const lastQ = lf ? (yiPage
+    ? `<blockquote class="q lastq" lang="yi" dir="rtl">${lf.yi_last.map(x => `<p>${esc(x)}</p>`).join('')}</blockquote>`
+    : `<blockquote class="q lastq">${['last1', 'last2'].map(f => `<p>${esc(tx(f))}</p>`).join('')}</blockquote><details class="orig"><summary>${lang === 'he' ? '' : 'יידיש · '}${esc0(t.yiOrig)}</summary><blockquote class="q" lang="yi" dir="rtl">${lf.yi_last.map(x => `<p>${esc(x)}</p>`).join('')}</blockquote></details>`) : '';
+  const life = lf ? `<section class="life"><h2>${esc(t.lifeH)}</h2>${['life1', 'life2', 'life3'].map(f => `<p>${esc(tx(f))}</p>`).join('')}</section>
+<section class="lastwords"><h2>${esc(t.lastH)}</h2><p>${esc(tx('lastpre'))}</p>${lastQ}<p>${esc(tx('lastpost'))}</p><p class="src">${esc(tx('lifesrc'))}</p></section>` : '';
   const q0 = lang === 'he' ? p.sayings[0].he : p.sayings[0].en;
   const shareText = `${bare(d.name)}:\n${q0.length > 260 ? q0.slice(0, 259).replace(/\s+\S*$/, '') + '…' : q0}`;
   const when = d.when ? `<p class="when">${esc(d.when)}</p>` : '';
   const scan = (p.sayings.find(s => s.scan) || {}).scan;
-  const card = scan ? `<figure class="rcard"><a href="/img/zb/${scan}" target="_blank" rel="noopener" data-k="card"><img src="/img/zb/${scan}" alt="${esc0(bare(d.name))}" width="760" height="${jpegHeight(path.join(ROOT, 'img', 'zb', scan))}"></a><figcaption>${esc(t.origPage)}</figcaption></figure>` : '';
+  const card = scan ? `<figure class="rcard"><a href="/img/zb/${scan}" target="_blank" rel="noopener" data-k="card"><img src="/img/zb/${scan}" alt="${esc0(bare(d.name))}" width="760" height="${jpegHeight(path.join(ROOT, 'img', 'zb', scan))}"></a><figcaption>${esc(t.origPage)}</figcaption></figure>` : p.photo ? `<figure class="rcard"><a href="/img/ot/${p.photo.photo}" target="_blank" rel="noopener" data-k="card"><img src="/img/ot/${p.photo.photo}" alt="${esc0(bare(d.name))}" width="482" height="${jpegHeight(path.join(ROOT, 'img', 'ot', p.photo.photo))}"></a><figcaption>${esc(lang === 'he' ? p.photo.he_photo : p.photo.en_photo)} <a href="${esc0(p.photo.photo_page)}" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="${esc0(p.photo.photo_license[1])}" target="_blank" rel="noopener">${esc(p.photo.photo_license[0])}</a></figcaption></figure>` : '';
   const body = `<p class="crumbs"><a href="${url(lang, 'rabbis/')}">${esc(t.allRabbis)}</a></p>
 <div class="rtop${card ? ' hascard' : ''}">
 <header class="rhead"><div class="badges">${collBadge(lang, p.coll)} ${commChip(lang, p.comm)}</div><h1>${esc(d.name)}</h1>${d.title ? `<p class="rtitle">${esc(d.title)}</p>` : ''}${when}</header>
@@ -695,6 +703,7 @@ ${card ? `<section class="rsays">${says}</section>` : ''}
 ${ctx}
 ${card ? '' : `<section>${says}</section>`}
 <div class="sharehere">${shareRow(lang, `rabbis/${p.slug}/`, shareText, `${bare(d.name)} | ${t.site}`)}</div><script src="/assets/card.js" defer></script>
+${life}
 ${video}
 ${links}`;
   const first = p.sayings[0];
@@ -908,7 +917,7 @@ TR.opening.forEach((o, i) => { [['hen', 'hhe', 'title'], ['en', 'he', 'text'], [
 TR.appendix_docs.forEach((d, i) => bind(`tr.appx.${i}`, d.he, d, 'en'));
 bind('tr.pending', TR.pending_bio.he, TR.pending_bio, 'en');
 (TR.more || []).forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src'].forEach(f => bind(`tr.more.${o.key}.${f}`, o['he_' + f], o, 'en_' + f)));
-OT.forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src'].forEach(f => bind(`more.${o.slug}.${f}`, o['he_' + f], o, 'en_' + f)));
+OT.forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src', 'photo', 'life1', 'life2', 'life3', 'lastpre', 'last1', 'last2', 'lastpost', 'lifesrc'].forEach(f => bind(`more.${o.slug}.${f}`, o['he_' + f], o, 'en_' + f)));
 const flatten = () => B.map(b => ({ k: b.key, he: b.he, en: b.orig }));
 function applyPack(pack, dir) { const missing = []; B.forEach(b => { const v = pack[b.key]; if (typeof v === 'string' && v.trim()) b.obj[b.prop] = v; else { b.obj[b.prop] = b.orig; missing.push(b.key); } }); L.en.dir = dir; return missing; }
 function restore() { B.forEach(b => { b.obj[b.prop] = b.orig; }); L.en.dir = 'ltr'; }
