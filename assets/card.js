@@ -49,7 +49,7 @@ function draw(d,pim){var hasP=!!(pim&&pim.complete&&pim.naturalWidth);var c=docu
   return c}
 function ready(d,pim){var w=[];if(pim&&(!pim.complete||!pim.naturalWidth))w.push(new Promise(function(r){pim.addEventListener("load",r);pim.addEventListener("error",r)}));if(document.fonts&&document.fonts.load){var all=d.q+" "+d.name+" "+d.title+" "+d.site+" gedoleitorah.com"; // the faces these very letters need
     ["400 40px "+SERIF,"700 40px "+SERIF,"400 27px "+SANS,"700 25px "+SANS].forEach(function(f){w.push(document.fonts.load(f,all).catch(function(){}))})}
-  if(!emblem.src){emblem.src="/assets/keter.png";flo.src="/assets/flourish.svg"}
+  if(!emblem.src){emblem.src="/assets/keter.png?v=2";flo.src="/assets/flourish.svg"}
   [emblem,flo].forEach(function(im){if(!im.complete||!im.naturalWidth)w.push(new Promise(function(r){im.addEventListener("load",r);im.addEventListener("error",r)}))});return Promise.all(w)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-card]");if(!b)return;
   var d={q:b.dataset.card,name:b.dataset.name,title:b.dataset.title||"",site:b.dataset.site};
