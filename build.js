@@ -563,7 +563,7 @@ function home(lang) {
 <div class="sctl"><button type="button" id="st-prev">${esc(s.prev)}</button><button type="button" id="st-next">${esc(s.next)}</button><button type="button" id="st-auto" aria-pressed="true">${esc(s.auto)}</button><label for="st-names"><input type="checkbox" id="st-names" checked><span>${esc(s.names)}</span></label></div></div>
 </div></section>
 <script>window.STONE=${JSON.stringify(STONE).replace(/</g, '\\u003c')};</script><script src="/assets/diamond.js"></script>`;
-  const body = `<section class="heroband"><button type="button" class="jewel" id="st-jewelbtn" data-k="stone" aria-label="${esc0(nOf(s.open))}" hidden><canvas id="st-jewel"></canvas><img class="claws" src="/assets/keter-claws.svg?v=1" alt=""></button><div class="wrap wide hero2"><p class="stonehint">${esc(s.hint)}</p><p class="kicker">${esc(h.kicker)}</p><h1>${esc(t.site)}</h1>
+  const body = `<section class="heroband"><button type="button" class="jewel" id="st-jewelbtn" data-k="stone" aria-label="${esc0(nOf(s.open))}" hidden><canvas id="st-jewel"></canvas><img class="claws" src="/assets/keter-claws.svg?v=2" alt=""></button><div class="wrap wide hero2"><p class="stonehint">${esc(s.hint)}</p><p class="kicker">${esc(h.kicker)}</p><h1>${esc(t.site)}</h1>
 <div class="stats"><span><b>${people.length}</b> ${h.statR}</span><span><b>${usedComms.length}</b> ${h.statC}</span><span><b>${usedPlaces.size}</b> ${h.statP}</span><span><b>6</b> ${h.statK}</span></div></div></section>
 ${stone}
 ${mapBlock(lang, false)}

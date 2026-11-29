@@ -102,7 +102,7 @@ function size(){for(const[k,c]of[["main",cv],["mini",jw]]){const r=c.getBounding
     VW[k]={W:r.width,H:r.height,dpr:d,S:m*(k==="mini"?0.41:0.47),cx:r.width/2,cy:r.height*(k==="mini"?0.5:0.48),oy:k==="mini"?0:0.25}}use("main")}
 function use(k){const v=VW[k];W=v.W;H=v.H;dpr=v.dpr;S=v.S;cx=v.cx;cy=v.cy;oy=v.oy;isMini=k==="mini";ctx=isMini?jwCtx:mainCtx}
 // The jewel in the crown turns on its own slanted axis, held in the claws; the angles match the drawing of the claws.
-const SET=qmul(qax(1,0,0,0.17),qax(0,0,1,0.26));let spin=0.9;
+const SET=qmul(qax(1,0,0,0.26),qax(0,0,1,0.22));let spin=0.9;
 function drawAll(now){const full=q;use("mini");q=qmul(SET,qax(0,1,0,spin));draw(now);q=full;use("main");draw(now)}
 const proj=p=>{const f=CAM/(CAM-p[2]);return[cx+p[0]*S*f,cy-(p[1]+oy)*S*f]};
 

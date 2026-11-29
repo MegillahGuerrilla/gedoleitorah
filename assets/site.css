@@ -233,7 +233,7 @@ main.bleed>.wrap{padding-block:28px 8px}
 .heroband{position:relative;overflow:hidden;color:var(--cream);text-align:center;
   background:radial-gradient(ellipse 46% 60% at 50% 36%,rgba(236,160,50,.34),rgba(236,160,50,0) 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px,rgba(255,220,160,.025) 9px 10px,transparent 10px 23px),linear-gradient(180deg,#3d2315 0%,#2a170d 55%,#1c0f08 100%)}
 .heroband{--aw:clamp(520px,78vw,940px)}
-.heroband::before{content:"";position:absolute;inset:-12px 0 0;background:url(/assets/ark.svg?v=3) center top/var(--aw) auto no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%);mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%)}
+.heroband::before{content:"";position:absolute;inset:-12px 0 0;background:url(/assets/ark.svg?v=4) center top/var(--aw) auto no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%);mask-image:linear-gradient(180deg,#000 0,#000 36%,rgba(0,0,0,.3) 58%,rgba(0,0,0,.14) 100%)}
 .heroband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,15,8,0) 48%,rgba(20,10,5,.8) 100%);pointer-events:none}
 .heroband .hero2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-block:calc(var(--aw)*.455) 40px!important}
 .heroband .kicker{color:var(--goldb);font-size:1.05rem;letter-spacing:.08em}
@@ -353,8 +353,9 @@ body.am .lchart .nm,body.am .lchart .evt{font-size:11px}
 body.yi{font-size:18px}
 
 /* The stone: one cut diamond, a facet for each rabbi. Small in the crown of the Aron; full size on velvet under it. */
-.jewel{position:absolute;left:calc(50% + var(--aw)*-0.01838);top:calc(var(--aw)*0.10163 - 12px);width:calc(var(--aw)*0.18902);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%;z-index:2}
+.jewel{position:absolute;left:calc(50% + var(--aw)*0.00000);top:calc(var(--aw)*0.21868 - 12px);width:calc(var(--aw)*0.07317);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%;z-index:2}
 .jewel::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,180,.30),rgba(255,226,150,0));pointer-events:none}
+.jewel::after{content:"";position:absolute;inset:-45%;border-radius:50%}
 .jewel canvas,.jewel .claws{position:absolute;inset:0;display:block;width:100%;height:100%}
 .jewel .claws{pointer-events:none}
 .jewel:focus-visible{outline:2px solid var(--goldb);outline-offset:4px}

@@ -19,7 +19,7 @@ function draw(d){var c=document.createElement("canvas");c.width=W;c.height=H;var
   var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#3a2114");g.addColorStop(.45,"#2a170d");g.addColorStop(1,"#170c06");x.fillStyle=g;x.fillRect(0,0,W,H);
   var v=x.createRadialGradient(W/2,250,40,W/2,250,620);v.addColorStop(0,"rgba(255,220,140,.20)");v.addColorStop(1,"rgba(255,220,140,0)");x.fillStyle=v;x.fillRect(0,0,W,H);
   x.strokeStyle="#e3bf62";x.lineWidth=3;x.strokeRect(30,30,W-60,H-60);x.lineWidth=1;x.strokeRect(42,42,W-84,H-84);
-  if(emblem.complete&&emblem.naturalWidth){var ew=600,eh=ew*emblem.naturalHeight/emblem.naturalWidth;x.drawImage(emblem,(W-ew)/2,66,ew,eh)}
+  if(emblem.complete&&emblem.naturalWidth){var ew=540,eh=ew*emblem.naturalHeight/emblem.naturalWidth;x.drawImage(emblem,(W-ew)/2,62,ew,eh)}
   x.direction=rtl?"rtl":"ltr";x.textBaseline="alphabetic";
   // the name and title are measured first, so the statement gets the room that is left
   x.font="700 46px "+SERIF;var nameL=wrap(x,d.name,W-200).slice(0,2);
