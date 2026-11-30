@@ -37,13 +37,14 @@
       var c = document.querySelector(".entry-content");
       if (c) {
         var ps = []; for (var k = 0; k < c.children.length; k++) if (c.children[k].tagName === "P") ps.push(c.children[k]);
-        // in the article: after the fourth paragraph when the article is long enough, and only between two plain
-        // paragraphs: never before a heading, a quotation, a picture or a list, and never after a line that introduces one
+        // in the article, when it is long enough: from the fourth paragraph on, at the first section break (just above
+        // a heading); when there is no heading nearby, between two plain paragraphs. Never before a quotation, a picture
+        // or a list, and never after a line that introduces one.
         if (ps.length >= 8) {
-          for (var j = 3; j < ps.length - 3 && j < 12; j++) {
-            var p = ps[j], n = p.nextElementSibling;
-            if (n && n.tagName === "P" && !/[:：]\s*$/.test(p.textContent)) { after(p, ad("band")); break; }
-          }
+          var spot = null, j, p, n;
+          for (j = 3; j < ps.length - 3 && j < 10; j++) { p = ps[j]; n = p.nextElementSibling; if (n && /^H[1-6]$/.test(n.tagName)) { spot = p; break; } }
+          if (!spot) for (j = 3; j < ps.length - 3 && j < 12; j++) { p = ps[j]; n = p.nextElementSibling; if (n && n.tagName === "P" && !/[:：]\s*$/.test(p.textContent)) { spot = p; break; } }
+          if (spot) after(spot, ad("band"));
         }
         // at the end of the article
         c.appendChild(ad("band"));
