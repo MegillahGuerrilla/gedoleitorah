@@ -258,7 +258,7 @@ ${INDEX ? `<link rel="canonical" href="https://gedoleitorah.com${url(lang, p)}">
 <meta property="og:site_name" content="${esc0(t.site)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gedoleitorah.com${url(lang, p)}">
-<meta property="og:image" content="https://gedoleitorah.com${og || `/img/share/${cur}.jpg?v=4`}">
+<meta property="og:image" content="https://gedoleitorah.com${og || `/img/share/${cur}.jpg?v=5`}">
 <meta name="twitter:card" content="${og ? 'summary' : 'summary_large_image'}">
 ${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://gedoleitorah.com${urlFor(l.code, p)}">`).join('\n')}
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
