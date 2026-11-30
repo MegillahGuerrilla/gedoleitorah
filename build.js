@@ -575,9 +575,13 @@ function home(lang) {
   const stoneData = people.map(p => { const v = p[lang], nm = plainName(v.name);
     return { g: p.coll === 'elections' ? 'el' : p.coll === 'territories' ? 'tr' : 'ot', u: url(lang, `rabbis/${p.slug}/`), n: v.name, f: nm.includes(',') ? '' : nm, s: v.short ? plainName(v.short) : '', t: [v.title, p.coll === 'others' ? s.topNote : ''].filter(Boolean).join(' · '), q: cutq(said(lang, p.sayings[0]), lang === 'he' ? 210 : 250) }; });
   const cnt = g => stoneData.filter(d => d.g === g).length;
+  // a symmetrical cut can leave one facet over in a half; it carries the name of that half's book and opens its collection
+  const bookName = x => String(x).replace(/\s*\([^)]*\)\s*$/, '').replace(/^[\s״«»“”"]+|[\s״«»“”"]+$/g, '');
+  stoneData.push({ g: 'bel', u: url(lang, 'elections/'), n: bookName(t.zbArchive), f: bookName(t.zbArchive), s: '', t: '', q: t.elMeta.replace('{n}', EL.length), m: t.toCollection },
+    { g: 'btr', u: url(lang, 'territories/'), n: bookName(t.terrArchive), f: bookName(t.terrArchive), s: '', t: '', q: t.terrMeta, m: t.toCollection });
   const stoneFont = { ru: "'Noto Serif'", am: "'Noto Serif Ethiopic'" }[code(lang)];
   const STONE = { d: stoneData, font: `${stoneFont ? stoneFont + ',' : ''}'Frank Ruhl Libre',David,'Times New Roman',serif`,
-    t: { upper: s.upper, lower: s.lower, el: t.elTitle, tr: t.terrTitle, top: s.top } };
+    t: { upper: s.upper, lower: s.lower, el: t.elTitle, tr: t.terrTitle, top: s.top, more: s.more, arrow: arrow(lang) } };
   const stone = `<section class="stonestage" id="stone" hidden><div class="stonegrid">
 <div class="stonehead"><p class="skick">${esc(s.kicker)}</p><h2>${esc(nOf(s.h))}</h2></div>
 <div class="stonecv"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(nOf(s.aria))}"></canvas></div>

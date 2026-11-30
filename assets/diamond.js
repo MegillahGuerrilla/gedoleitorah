@@ -16,13 +16,19 @@ function buildGem(P){
   const rim=(azDeg,y,r=1)=>[r*Math.cos(azDeg*D2R),y,r*Math.sin(azDeg*D2R)];
   // table
   add(90,0,P.tableY,'table','table');
-  // every ring is cut with its own number of facets, so the stone has exactly one facet for each name
-  const ring=(n,off,f)=>{for(let k=0;k<n;k++)f(k*360/n+off*360/n)};
-  ring(P.c[0],0,a=>add(P.c1el,a,thru(P.c1el,a,rim(a,P.gy)),'crown','c1'));                  // crown, upper girdle
-  ring(P.c[1],0.5,b=>add(P.c2el,b,thru(P.c2el,b,rim(b,P.gy+P.c2lift,P.c2r)),'crown','c2')); // crown, bezel
-  ring(P.c[2],0,a=>add(P.c3el,a,thru(P.c3el,a,rim(a,P.tableY,P.tableR)),'crown','c3'));     // crown, star
-  ring(P.p[0],0,a=>add(-P.p1el,a,thru(-P.p1el,a,[0,-P.depth,0]),'pav','p1'));               // pavilion, mains to the culet
-  ring(P.p[1],0.5,b=>add(-P.p2el,b,thru(-P.p2el,b,rim(b,-P.gy,P.p2r||1)),'pav','p2'));       // pavilion, lower girdle
+  const nc=P.nc, sc=360/nc;
+  for(let k=0;k<nc;k++){ // crown: three tiers
+    const a=k*sc, b=a+sc/2;
+    add(P.c1el,a,thru(P.c1el,a,rim(a,P.gy)),'crown','c1');                 // upper girdle
+    add(P.c2el,b,thru(P.c2el,b,rim(b,P.gy+P.c2lift,P.c2r)),'crown','c2');   // bezel
+    add(P.c3el,a,thru(P.c3el,a,rim(a,P.tableY,P.tableR)),'crown','c3');     // star
+  }
+  const np=P.np, sp=360/np;
+  for(let k=0;k<np;k++){ // pavilion: two tiers
+    const a=k*sp, b=a+sp/2;
+    add(-P.p1el,a,thru(-P.p1el,a,[0,-P.depth,0]),'pav','p1');               // mains to the culet
+    add(-P.p2el,b,thru(-P.p2el,b,rim(b,-P.gy,P.p2r||1)),'pav','p2');                 // lower girdle
+  }
   const ng=P.ng; for(let k=0;k<ng;k++) add(0,k*360/ng+180/ng,Math.cos(Math.PI/ng),'girdle','g');
   // facet polygons by clipping
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -56,18 +62,18 @@ $("st-jewelbtn").hidden=false;$("stone").hidden=false;
 
 /* ---------- the stone ---------- */
 const el=DATA.map((d,i)=>i).filter(i=>DATA[i].g==="el"), tr=DATA.map((d,i)=>i).filter(i=>DATA[i].g==="tr"), ot=DATA.findIndex(d=>d.g==="ot");
-// the cut follows the counts: three rings above for the elections, two below for the land; the rings share the names out,
-// the wider rings (nearer the girdle) taking the odd ones
-const share=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0));
-const CR=share(Math.max(el.length,9),3),PR=share(Math.max(tr.length,6),2).reverse(),NC=CR[0],NP=PR[1];
-const P={tableY:0.44,tableR:0.46,gy:0.025,c:CR,c1el:40,c2el:52,c2lift:0.14,c2r:0.90,c3el:64,p:PR,p1el:50,p2el:32,p2r:0.97,depth:0.95,ng:Math.max(60,Math.round(NC*NP/2))};
+// a symmetrical cut can leave a facet over in either half: it carries the name of that half's book
+const bel=DATA.findIndex(d=>d.g==="bel"), btr=DATA.findIndex(d=>d.g==="btr"), half=g=>g==="bel"?"el":g==="btr"?"tr":g;
+// the cut follows the counts: three rings above for the elections, two below for the land
+const NC=Math.max(14,Math.ceil(el.length/3)),NP=Math.max(10,Math.ceil(tr.length/2));
+const P={tableY:0.44,tableR:0.46,gy:0.025,nc:NC,c1el:40,c2el:52,c2lift:0.14,c2r:0.90,c3el:64,np:NP,p1el:50,p2el:32,p2r:0.97,depth:0.95,ng:Math.max(60,Math.round(NC*NP/2))};
 const F=buildGem(P).filter(f=>f.area>1e-5);
 const az=f=>Math.atan2(f.n[2],f.n[0]);
 const crown=F.filter(f=>f.group==="crown").sort((a,b)=>az(a)-az(b)||a.tier.localeCompare(b.tier));
 const pav=F.filter(f=>f.group==="pav").sort((a,b)=>az(a)-az(b));
-crown.forEach((f,k)=>{if(el[k]!=null)f.d=el[k]});   // the upper half: the elections
+crown.forEach((f,k)=>{if(el[k]!=null)f.d=el[k];else if(bel>=0)f.d=bel});   // the upper half: the elections
 if(ot>=0)F.find(f=>f.group==="table").d=ot;      // the top facet
-pav.forEach((f,k)=>{if(tr[k]!=null)f.d=tr[k]});     // the lower half: the land
+pav.forEach((f,k)=>{if(tr[k]!=null)f.d=tr[k];else if(btr>=0)f.d=btr});     // the lower half: the land
 const byData=[];F.forEach(f=>{if(f.d!=null)byData[f.d]=f});
 // each facet's own frame, for the engraved name
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
@@ -113,7 +119,7 @@ function shade(pal,b){b=Math.max(0,Math.min(1.25,b));const[a,m,h]=pal;let c;
   if(b<0.5){const t=b/0.5;c=[a[0]+(m[0]-a[0])*t,a[1]+(m[1]-a[1])*t,a[2]+(m[2]-a[2])*t]}
   else{const t=Math.min(1,(b-0.5)/0.6);c=[m[0]+(h[0]-m[0])*t,m[1]+(h[1]-m[1])*t,m[2]+(h[2]-m[2])*t]}
   return c.map(Math.round)}
-const palOf=f=>f.group==="table"?PAL.table:f.group==="girdle"?PAL.girdle:f.d==null?PAL.el:PAL[DATA[f.d].g];
+const palOf=f=>f.group==="table"?PAL.table:f.group==="girdle"?PAL.girdle:f.d==null?PAL.el:PAL[half(DATA[f.d].g)];
 
 /* ---------- state ---------- */
 let active=-1,pinned=false,hover=-1,lastFeature=0,userUntil=0,seen=[];
@@ -123,10 +129,10 @@ const tintVar={el:"var(--st-el)",tr:"var(--st-tr)",ot:"var(--st-ot)"};
 function setActive(i,quick){
   if(i===active||i<0)return;active=i;seen.push(i);if(seen.length>24)seen.shift();
   const fill=()=>{const d=DATA[i];
-    words.style.setProperty("--c",tintVar[d.g]);
-    $("st-chip").lastElementChild.textContent=(d.g==="tr"?T.tr:d.g==="el"?T.el:T.top);
+    const hg=half(d.g);words.style.setProperty("--c",tintVar[hg]);
+    $("st-chip").lastElementChild.textContent=(hg==="tr"?T.tr:hg==="el"?T.el:T.top);
     $("st-name").textContent=d.n;$("st-meta").textContent=d.t;$("st-meta").hidden=!d.t;
-    $("st-quote").textContent=d.q;$("st-more").href=d.u;
+    $("st-quote").textContent=d.q;$("st-more").href=d.u;$("st-more").textContent=(d.m||T.more)+" "+T.arrow;
     words.classList.remove("swap")};
   if(quick){fill()}else{words.classList.add("swap");setTimeout(fill,240)}
 }
@@ -211,7 +217,7 @@ let last=0;
 function pickNext(){ // the facet that will face the viewer in a few seconds
   const ahead=qmul(qax(0,1,0,0.16*3.2),q);const save=q;q=ahead;mat();let best=-1,bs=-9;
   for(const f of F){if(f.d==null||seen.indexOf(f.d)>=0)continue;const n=rot(f.n),c=rot(f.c);if(c[0]<-0.75||c[0]>0.75)continue;
-    const s=n[2]+(DATA[f.d].g==="tr"?0.04:0);if(s>bs){bs=s;best=f.d}}
+    const s=n[2]+(half(DATA[f.d].g)==="tr"?0.04:0);if(s>bs){bs=s;best=f.d}}
   q=save;return best}
 function tick(now){const dt=Math.min(0.05,(now-last)/1000||0);last=now;if(!still)spin+=0.24*dt;
   if(!drag){
