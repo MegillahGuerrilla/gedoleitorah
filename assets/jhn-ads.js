@@ -37,8 +37,14 @@
       var c = document.querySelector(".entry-content");
       if (c) {
         var ps = []; for (var k = 0; k < c.children.length; k++) if (c.children[k].tagName === "P") ps.push(c.children[k]);
-        // in the article: after the fourth paragraph when the article is long enough, never directly before a heading
-        if (ps.length >= 8) { var p = ps[3], n = p.nextElementSibling; if (n && /^H[1-6]$/.test(n.tagName)) p = ps[4]; after(p, ad("band")); }
+        // in the article: after the fourth paragraph when the article is long enough, and only between two plain
+        // paragraphs: never before a heading, a quotation, a picture or a list, and never after a line that introduces one
+        if (ps.length >= 8) {
+          for (var j = 3; j < ps.length - 3 && j < 12; j++) {
+            var p = ps[j], n = p.nextElementSibling;
+            if (n && n.tagName === "P" && !/[:：]\s*$/.test(p.textContent)) { after(p, ad("band")); break; }
+          }
+        }
         // at the end of the article
         c.appendChild(ad("band"));
       }
