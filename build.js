@@ -596,6 +596,60 @@ function timeline(lang) {
 <script>window.TL=${JSON.stringify(dlg)};</script><script src="/assets/home.js"></script>`;
 }
 
+// The advertisement: a small page for other sites to show in a frame, with the stone turning in it.
+// Its width decides its shape (a tall card when narrow, a band when wide); "?f=band" keeps it short on a phone.
+let LAST_STONE = null;
+const AD = {
+  en: { k: 'gedoleitorah.com', h: 'What the Torah Leaders Ruled', p: '{n} rabbis, two questions: giving up land, and voting for the Knesset. Each facet opens one rabbi’s words.', b: 'Turn the stone', aria: 'The stone: {n} rabbis, one facet each. It turns by itself.' },
+};
+function adPage(lang, src) {
+  const a = AD[code(lang)], t = L[lang], N = people.length, q = '?s=' + src, n = x => x.replace('{n}', N);
+  const st = JSON.parse(JSON.stringify(LAST_STONE)); st.d.forEach(d => { d.u += q; });
+  return `<!doctype html>
+<html lang="${code(lang)}" dir="${isRtl(lang) ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${esc0(t.site)}</title><base target="_top">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+html,body{margin:0;height:100%}
+body{overflow:hidden;color:#f1e9d6;font-family:Heebo,"Segoe UI",Arial,sans-serif;background:radial-gradient(120% 90% at 34% 40%,#1c2c62 0%,#0d1530 48%,#060a1a 100%)}
+a{color:inherit;text-decoration:none}
+.ad{box-sizing:border-box;height:100%;display:flex;flex-direction:column;border:1px solid #b9923f;outline:1px solid rgba(227,191,98,.28);outline-offset:-5px}
+.adstone{flex:1 1 0;min-height:0}
+#st-gem{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#st-gem.onfacet{cursor:pointer}#st-gem.dragging{cursor:grabbing}
+.adtext{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 18px 16px}
+.adk{margin:0;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#e3bf62}
+h1{margin:0;font:700 1.5rem/1.14 "Frank Ruhl Libre","Times New Roman",serif;color:#f6ead2;text-wrap:balance}
+.adp{margin:0;font-size:.9rem;line-height:1.42;color:#c9d0e8;max-width:34ch}
+.adnow{width:100%;min-height:4.9em;display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.4;transition:opacity .28s ease;border-top:1px solid #2b3766;padding-top:8px;margin-top:2px}
+.adnow.swap{opacity:0}
+#st-chip,#st-meta{display:none!important}
+#st-name{font:700 .98rem/1.25 "Frank Ruhl Libre","Times New Roman",serif;color:#e9c877}
+#st-quote{color:#dfe4f4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:"Frank Ruhl Libre","Times New Roman",serif}
+.adbtn{display:inline-block;margin-top:4px;padding:8px 20px;border-radius:999px;font-weight:700;font-size:.93rem;color:#21160a;background:linear-gradient(#f3d98a,#d7aa43);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 14px rgba(0,0,0,.35)}
+.adbtn:hover{background:linear-gradient(#f8e3a2,#e0b651)}
+.off{position:absolute;left:-99px;top:0;width:8px;height:8px;overflow:hidden}
+@media (min-width:540px){
+  .ad{flex-direction:row;align-items:stretch}
+  .adstone{flex:0 0 42%}
+  .adtext{flex:1 1 0;align-items:flex-start;text-align:start;justify-content:center;padding:12px 22px 12px 2px;gap:6px}
+  h1{font-size:1.62rem}.adnow{min-height:0}.adp{max-width:none}
+}
+@media (max-width:539px){html.band .adp{display:none}html.band h1{font-size:1.35rem}html.band .adnow{min-height:4.2em}}
+@media (prefers-reduced-motion:reduce){.adnow{transition:none}}
+</style><script>if(/[?&]f=band/.test(location.search))document.documentElement.className='band'</script></head>
+<body><div class="ad" id="stone">
+<div class="adstone"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(n(a.aria))}"></canvas></div>
+<div class="adtext"><p class="adk">${esc(a.k)}</p><h1><a href="${url(lang) + q}" data-k="ad">${esc(a.h)}</a></h1><p class="adp">${esc(n(a.p))}</p>
+<div class="adnow" id="st-words" aria-live="off"><span id="st-chip"><i></i><span></span></span><span id="st-name"></span><span id="st-meta" hidden></span><span id="st-quote"></span></div>
+<a class="adbtn" href="${url(lang) + q}" data-k="ad">${esc(a.b)} ${arrow(lang)}</a></div>
+</div>
+<div class="off" aria-hidden="true"><a id="st-more" href="${url(lang) + q}" tabindex="-1"></a><button type="button" id="st-jewelbtn" tabindex="-1"></button><canvas id="st-jewel"></canvas><button type="button" id="st-auto" tabindex="-1"></button></div>
+<script>window.STONE=${JSON.stringify(st).replace(/</g, '\\u003c')};</script><script src="/assets/diamond.js"></script>
+</body></html>
+`;
+}
+
 function home(lang) {
   const t = L[lang], h = H[lang];
   const card = (k, label, title, q, meta) => `<a class="qcard b-${k}" href="${url(lang, k + '/')}"><span class="qlabel">${esc(label)}</span><span class="qtitle">${esc(title)}</span><span class="qq">${esc(q)}</span><span class="qmeta">${esc(meta)}</span><span class="qgo">${esc(t.toCollection)} ${arrow(lang)}</span></a>`;
@@ -613,6 +667,7 @@ function home(lang) {
   const stoneFont = { ru: "'Noto Serif'", am: "'Noto Serif Ethiopic'" }[code(lang)];
   const STONE = { d: stoneData, font: `${stoneFont ? stoneFont + ',' : ''}'Frank Ruhl Libre',David,'Times New Roman',serif`,
     t: { upper: s.upper, lower: s.lower, el: t.elTitle, tr: t.terrTitle, top: s.top, more: s.more, arrow: arrow(lang) } };
+  LAST_STONE = STONE;
   const stone = `<section class="stonestage" id="stone" hidden><div class="stonegrid">
 <div class="stonehead"><p class="skick">${esc(s.kicker)}</p><h2>${esc(nOf(s.h))}</h2></div>
 <div class="stonecv"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(nOf(s.aria))}"></canvas></div>
@@ -999,6 +1054,7 @@ function buildLang(lang, pre) {
   out(pre + 'support/index.html', support(lang));
   out(pre + 'about/index.html', about(lang));
   out(pre + 'questions/index.html', questions(lang));
+  if (AD[code(lang)]) out(pre + 'ad/index.html', adPage(lang, 'jhn'));
   out(pre + 'territories/sheet/index.html', sheet(lang, 'territories'));
   out(pre + 'elections/sheet/index.html', sheet(lang, 'elections'));
 }
@@ -1013,7 +1069,7 @@ out('404.html', notFound('he'));
 out('admin/index.html', `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Admin</title><meta http-equiv="refresh" content="0;url=${COUNT}"><p><a href="${COUNT}">Admin</a></p>`);
 // When the site is opened to search engines, they are handed the list of pages too.
 if (INDEX) {
-  const pages = written.filter(f => f.endsWith('index.html') && !/(^|\/)(admin|sheet)\//.test(f)).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
+  const pages = written.filter(f => f.endsWith('index.html') && !/(^|\/)(admin|sheet|ad)\//.test(f)).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://gedoleitorah.com/sitemap.xml\n');
 }
