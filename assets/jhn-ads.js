@@ -5,12 +5,12 @@
   "use strict";
   if (window.__gtAds) return; window.__gtAds = true;
   var SRC = "https://gedoleitorah.com/en/ad/";
-  var css = ".gt-ad{clear:both;margin:30px auto;max-width:100%;line-height:0}" +
+  var css = ".gt-ad{clear:both;box-sizing:border-box;flex:0 0 auto;width:100%;margin:30px auto;line-height:0}" +
     ".gt-ad iframe{display:block;width:100%;height:100%;border:0;border-radius:3px}" +
     ".gt-ad-band{height:260px;max-width:860px}" +
     ".gt-ad-wide{height:260px;max-width:1240px;width:calc(100% - 40px)}" +
     ".gt-ad-tall{height:590px;max-width:340px;margin:26px auto}" +
-    "@media (max-width:640px){.gt-ad-band,.gt-ad-wide{height:430px;max-width:400px;width:auto}}";
+    "@media (max-width:640px){.gt-ad-band,.gt-ad-wide{height:430px;max-width:400px;width:100%}}";
   function ad(kind) {
     var d = document.createElement("div"); d.className = "gt-ad gt-ad-" + kind;
     var f = document.createElement("iframe");
