@@ -330,7 +330,7 @@ const H = {
       upper: 'החצי העליון', lower: 'החצי התחתון', top: 'הפאה העליונה',
       topNote: 'נהרג על קידוש השם בשנת תש״א, קודם שנשאלו שתי השאלות',
       more: 'לדברים המלאים', prev: 'הקודם', next: 'הבא', auto: 'מסתובבת מעצמה', names: 'שמות על הפאות',
-      aria: 'יהלום מלוטש בן {n} פאות. על כל פאה שמו של רב אחד. הכפתורים ״הקודם״ ו״הבא״ מביאים את דבריהם בזה אחר זה.',
+      aria: 'יהלום מלוטש בן {n} פאות. על כל פאה שמו של רב אחד.',
     },
     mapH: 'שתי שאלות. על כל אחת, תשובה אחת מכל קצות תבל',
     mapP: 'כל נקודה היא עיר שבה נולד אחד הרבנים או כיהן בה, וכל קו הוא דרכו של רב ממקום למקום. הצבע מסמן את החוג שלו. לחצו על נקודה.',
@@ -369,7 +369,7 @@ const H = {
       upper: 'Upper half', lower: 'Lower half', top: 'The top facet',
       topNote: 'Killed for the sanctification of G-d’s name in 1941, before either question was asked',
       more: 'Read the full statement', prev: 'Previous', next: 'Next', auto: 'Turns by itself', names: 'Names on the facets',
-      aria: 'A cut diamond with {n} facets. Each facet carries the name of one rabbi. The Previous and Next buttons bring their statements one after another.',
+      aria: 'A cut diamond with {n} facets. Each facet carries the name of one rabbi.',
     },
     mapH: 'Two Questions. On Each, One Answer from Every Corner of the World',
     mapP: 'Each point is a city where one of the rabbis was born or served, and each line is a rabbi’s path from place to place. The color marks his circle. Tap a point.',
@@ -600,40 +600,48 @@ function timeline(lang) {
 // Its width decides its shape (a tall card when narrow, a band when wide); "?f=band" keeps it short on a phone.
 let LAST_STONE = null;
 const AD = {
+  he: { k: 'gedoleitorah.com', h: 'מה פסקו גדולי התורה', p: '{n} רבנים, שתי שאלות: החזרת שטחים, והבחירות לכנסת. כל פאה באבן פותחת את דברי אחד הרבנים.', b: 'סובבו את האבן', aria: 'האבן: {n} רבנים, פאה לכל אחד. מסתובבת מעצמה.' },
   en: { k: 'gedoleitorah.com', h: 'What the Torah Leaders Ruled', p: '{n} rabbis, two questions: giving up land, and voting for the Knesset. Each facet opens one rabbi’s words.', b: 'Turn the stone', aria: 'The stone: {n} rabbis, one facet each. It turns by itself.' },
 };
 function adPage(lang, src) {
-  const a = AD[code(lang)], t = L[lang], N = people.length, q = '?s=' + src, n = x => x.replace('{n}', N);
+  const a = AD[lang], t = L[lang], N = people.length, q = '?s=' + src, n = x => x.replace('{n}', N);
+  // Cyrillic and Ge'ez letters need their own faces, as on the site itself
+  const fam = { ru: ['Noto+Serif:wght@500;700', 'Noto+Sans:wght@400;500;700', "'Noto Serif',", "'Noto Sans',"], am: ['Noto+Serif+Ethiopic:wght@500;700', 'Noto+Sans+Ethiopic:wght@400;500;700', "'Noto Serif Ethiopic',", "'Noto Sans Ethiopic',"] }[code(lang)] || ['', '', '', ''];
+  const serif = `${fam[2]}"Frank Ruhl Libre","Times New Roman",serif`, sans = `${fam[3]}Heebo,"Segoe UI",Arial,sans-serif`;
   const st = JSON.parse(JSON.stringify(LAST_STONE)); st.d.forEach(d => { d.u += q; });
   return `<!doctype html>
 <html lang="${code(lang)}" dir="${isRtl(lang) ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc0(t.site)}</title><base target="_top">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700${fam[0] ? `&family=${fam[0]}&family=${fam[1]}` : ''}&display=swap">
 <style>
 html,body{margin:0;height:100%}
-body{overflow:hidden;color:#f1e9d6;font-family:Heebo,"Segoe UI",Arial,sans-serif;background:radial-gradient(120% 90% at 34% 40%,#1c2c62 0%,#0d1530 48%,#060a1a 100%)}
+body{overflow:hidden;color:#f1e9d6;font-family:${sans};background:radial-gradient(120% 90% at 34% 40%,#1c2c62 0%,#0d1530 48%,#060a1a 100%)}
 a{color:inherit;text-decoration:none}
 .ad{box-sizing:border-box;height:100%;display:flex;flex-direction:column;border:1px solid #b9923f;outline:1px solid rgba(227,191,98,.28);outline-offset:-5px}
 .adstone{flex:1 1 0;min-height:0}
 #st-gem{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#st-gem.onfacet{cursor:pointer}#st-gem.dragging{cursor:grabbing}
 .adtext{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 18px 16px}
 .adk{margin:0;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#e3bf62}
-h1{margin:0;font:700 1.5rem/1.14 "Frank Ruhl Libre","Times New Roman",serif;color:#f6ead2;text-wrap:balance}
+h1{margin:0;font:700 1.5rem/1.14 ${serif};color:#f6ead2;text-wrap:balance}
 .adp{margin:0;font-size:.9rem;line-height:1.42;color:#c9d0e8;max-width:34ch}
 .adnow{width:100%;min-height:4.9em;display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.4;transition:opacity .28s ease;border-top:1px solid #2b3766;padding-top:8px;margin-top:2px}
 .adnow.swap{opacity:0}
 #st-chip,#st-meta{display:none!important}
-#st-name{font:700 .98rem/1.25 "Frank Ruhl Libre","Times New Roman",serif;color:#e9c877}
-#st-quote{color:#dfe4f4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:"Frank Ruhl Libre","Times New Roman",serif}
+#st-name{font:700 .98rem/1.25 ${serif};color:#e9c877}
+#st-quote{color:#dfe4f4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:${serif}}
 .adbtn{display:inline-block;margin-top:4px;padding:8px 20px;border-radius:999px;font-weight:700;font-size:.93rem;color:#21160a;background:linear-gradient(#f3d98a,#d7aa43);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 14px rgba(0,0,0,.35)}
 .adbtn:hover{background:linear-gradient(#f8e3a2,#e0b651)}
-.off{position:absolute;left:-99px;top:0;width:8px;height:8px;overflow:hidden}
+.off{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (min-width:540px){
   .ad{flex-direction:row;align-items:stretch}
   .adstone{flex:0 0 42%}
-  .adtext{flex:1 1 0;align-items:flex-start;text-align:start;justify-content:center;padding:12px 22px 12px 2px;gap:6px}
-  h1{font-size:1.62rem}.adnow{min-height:0}.adp{max-width:none}
+  .adtext{flex:1 1 0;align-items:flex-start;text-align:start;justify-content:center;padding-block:12px;padding-inline:2px 22px;gap:6px}
+  h1{font-size:1.62rem}.adnow{min-height:0;flex:none}.adp{max-width:none}
+  #st-quote{min-height:2.8em}
+  html.fit1 h1{font-size:1.34rem}html.fit1 .adp{font-size:.82rem;line-height:1.34}html.fit1 .adtext{gap:4px}html.fit1 .adbtn{padding:6px 18px;font-size:.88rem}
+  html.fit2 #st-quote{min-height:1.4em;-webkit-line-clamp:1}
+  html.fit3 .adp{display:none}
 }
 @media (max-width:539px){html.band .adp{display:none}html.band h1{font-size:1.35rem}html.band .adnow{min-height:4.2em}}
 @media (prefers-reduced-motion:reduce){.adnow{transition:none}}
@@ -645,6 +653,12 @@ h1{margin:0;font:700 1.5rem/1.14 "Frank Ruhl Libre","Times New Roman",serif;colo
 <a class="adbtn" href="${url(lang) + q}" data-k="ad">${esc(a.b)} ${arrow(lang)}</a></div>
 </div>
 <div class="off" aria-hidden="true"><a id="st-more" href="${url(lang) + q}" tabindex="-1"></a><button type="button" id="st-jewelbtn" tabindex="-1"></button><canvas id="st-jewel"></canvas><button type="button" id="st-auto" tabindex="-1"></button></div>
+<script>
+// A longer language may not fit the band at its full size: step the text down until it does.
+(function(){var r=document.documentElement,t=document.querySelector('.adtext'),lv=['fit1','fit2','fit3'];
+function fit(){lv.forEach(function(c){r.classList.remove(c)});for(var i=0;i<lv.length&&t.scrollHeight>t.clientHeight+1;i++)r.classList.add(lv[i])}
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
+</script>
 <script>window.STONE=${JSON.stringify(st).replace(/</g, '\\u003c')};</script><script src="/assets/diamond.js"></script>
 </body></html>
 `;
@@ -1016,7 +1030,7 @@ const B = [];
 const bind = (key, he, obj, prop) => { if (typeof obj[prop] === 'string' && obj[prop]) B.push({ key, he: he || '', obj, prop, orig: obj[prop] }); };
 const walk = (pre, en, he, skip) => { for (const k of Object.keys(en)) { const v = en[k], h = he == null ? undefined : he[k]; if (skip && skip(k, v)) continue; if (typeof v === 'string') { if (v.length > 1) bind(`${pre}.${k}`, typeof h === 'string' ? h : '', en, k); } else if (v && typeof v === 'object') walk(`${pre}.${k}`, v, h, skip); } };
 walk('ui', L.en, L.he, k => ['dir', 'other', 'otherName'].includes(k));
-walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); walk('about', ABOUT.en, ABOUT.he); walk('qa', QA.en, QA.he); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
+walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); walk('about', ABOUT.en, ABOUT.he); walk('qa', QA.en, QA.he); walk('ad', AD.en, AD.he, k => k === 'k'); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
 COMMON.communities.forEach(c => bind(`comm.${c.id}`, c.he, c, 'en'));
 Object.entries(PLACES).forEach(([k, v]) => { if (usedPlaces.has(k)) bind(`place.${k}`, v.he, v, 'en'); });
 EL.forEach(it => ['name', 'title', 'quote', 'date', 'bio'].forEach(f => bind(`el.${it.n}.${f}`, it['he_' + f], it, 'en_' + f)));
@@ -1041,6 +1055,8 @@ const packOf = c => { const f = path.join(ROOT, 'i18n', c + '.json'); return fs.
 // A language goes on the site only once its pack has passed independent review and is listed in i18n/published.json.
 const PUBLISHED = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', 'published.json'), 'utf8'));
 const SITE_LANGS = LANGS.filter(l => l.code === 'he' || l.code === 'en' || (PUBLISHED.includes(l.code) && packOf(l.code)));
+// The advertisement page of a language is made only once every line of it has been translated.
+let AD_OK = true;
 function buildLang(lang, pre) {
   out(pre + 'index.html', home(lang));
   out(pre + 'territories/index.html', territories(lang));
@@ -1054,15 +1070,15 @@ function buildLang(lang, pre) {
   out(pre + 'support/index.html', support(lang));
   out(pre + 'about/index.html', about(lang));
   out(pre + 'questions/index.html', questions(lang));
-  if (AD[code(lang)]) out(pre + 'ad/index.html', adPage(lang, 'jhn'));
+  if (AD_OK) out(pre + 'ad/index.html', adPage(lang, 'jhn'));
   out(pre + 'territories/sheet/index.html', sheet(lang, 'territories'));
   out(pre + 'elections/sheet/index.html', sheet(lang, 'elections'));
 }
 buildLang('he', ''); buildLang('en', 'en/');
 for (const l of SITE_LANGS.filter(l => l.code !== 'he' && l.code !== 'en')) {
-  const missing = applyPack(packOf(l.code), l.dir); CUR = l.code;
+  const missing = applyPack(packOf(l.code), l.dir); CUR = l.code; AD_OK = !missing.some(k => k.startsWith('ad.'));
   buildLang('en', l.code + '/');
-  CUR = null; restore();
+  CUR = null; AD_OK = true; restore();
   if (missing.length) console.log(`${l.code}: ${missing.length} strings missing, shown in English (first: ${missing.slice(0, 5).join(', ')})`);
 }
 out('404.html', notFound('he'));

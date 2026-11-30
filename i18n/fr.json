@@ -653,7 +653,7 @@
  "home.stone.next": "Suivant",
  "home.stone.auto": "Tourne d’elle-même",
  "home.stone.names": "Noms sur les facettes",
- "home.stone.aria": "Un diamant taillé à {n} facettes. Chaque facette porte le nom d’un rabbin. Les boutons « Précédent » et « Suivant » font venir les propos des rabbins l’un après l’autre.",
+ "home.stone.aria": "Un diamant taillé à {n} facettes. Chaque facette porte le nom d’un rabbin.",
  "ui.nav.support": "Soutenir",
  "ui.share.h": "Faites passer",
  "ui.share.copy": "Copier le lien",
@@ -765,5 +765,9 @@
  "qa.items.7.q": "Quelles sont les deux facettes qui portent le nom d’un livre ?",
  "qa.items.7.a.0": "Une taille symétrique peut laisser une facette en surnombre dans une moitié de la pierre. Cette facette porte le nom du livre de cette moitié et ouvre son recueil.",
  "qa.items.8.q": "Tous les propos sont-ils des paroles écrites par les rabbins eux-mêmes ?",
- "qa.items.8.a.0": "Pour la plupart. Lorsqu’un propos nous parvient par l’intermédiaire de quelqu’un d’autre (un élève, un porte-parole, un journal, ou une assemblée qui a adopté une décision), la ligne qui figure en dessous l’indique. Chaque propos est accompagné de sa source."
+ "qa.items.8.a.0": "Pour la plupart. Lorsqu’un propos nous parvient par l’intermédiaire de quelqu’un d’autre (un élève, un porte-parole, un journal, ou une assemblée qui a adopté une décision), la ligne qui figure en dessous l’indique. Chaque propos est accompagné de sa source.",
+ "ad.h": "Ce qu’ont tranché les Grands de la Torah",
+ "ad.p": "{n} rabbins, deux questions : céder des territoires et les élections à la Knesset. Chaque facette de la pierre ouvre les propos d’un rabbin.",
+ "ad.b": "Tournez la pierre",
+ "ad.aria": "La pierre : {n} rabbins, une facette pour chacun. Elle tourne d’elle-même."
 }

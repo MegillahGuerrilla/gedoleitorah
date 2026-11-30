@@ -571,8 +571,8 @@
  },
  {
   "k": "home.stone.aria",
-  "he": "יהלום מלוטש בן {n} פאות. על כל פאה שמו של רב אחד. הכפתורים ״הקודם״ ו״הבא״ מביאים את דבריהם בזה אחר זה.",
-  "en": "A cut diamond with {n} facets. Each facet carries the name of one rabbi. The Previous and Next buttons bring their statements one after another."
+  "he": "יהלום מלוטש בן {n} פאות. על כל פאה שמו של רב אחד.",
+  "en": "A cut diamond with {n} facets. Each facet carries the name of one rabbi."
  },
  {
   "k": "home.mapH",
@@ -953,6 +953,26 @@
   "k": "qa.items.8.a.0",
   "he": "רובם. כשהדברים הגיעו אלינו מפי אחר (תלמיד, דובר, עיתון, או כינוס שקיבל פסק), הדבר כתוב בשורה שמתחתם. לכל דבר מצוין מקורו.",
   "en": "Most are. Where a statement reaches us through someone else (a student, a spokesman, a newspaper, or a gathering that adopted a ruling), the line beneath it says so. Every statement carries its source."
+ },
+ {
+  "k": "ad.h",
+  "he": "מה פסקו גדולי התורה",
+  "en": "What the Torah Leaders Ruled"
+ },
+ {
+  "k": "ad.p",
+  "he": "{n} רבנים, שתי שאלות: החזרת שטחים, והבחירות לכנסת. כל פאה באבן פותחת את דברי אחד הרבנים.",
+  "en": "{n} rabbis, two questions: giving up land, and voting for the Knesset. Each facet opens one rabbi’s words."
+ },
+ {
+  "k": "ad.b",
+  "he": "סובבו את האבן",
+  "en": "Turn the stone"
+ },
+ {
+  "k": "ad.aria",
+  "he": "האבן: {n} רבנים, פאה לכל אחד. מסתובבת מעצמה.",
+  "en": "The stone: {n} rabbis, one facet each. It turns by itself."
  },
  {
   "k": "video.menachem-mendel-schneerson",

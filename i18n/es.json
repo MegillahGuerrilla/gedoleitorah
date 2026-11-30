@@ -650,7 +650,7 @@
  "home.stone.next": "Siguiente",
  "home.stone.auto": "Gira sola",
  "home.stone.names": "Nombres en las caras del diamante",
- "home.stone.aria": "Un diamante tallado de {n} caras. Cada cara lleva el nombre de un rabino. Los botones Anterior y Siguiente traen sus declaraciones una tras otra.",
+ "home.stone.aria": "Un diamante tallado de {n} caras. Cada cara lleva el nombre de un rabino.",
  "ui.nav.support": "Apoyar",
  "ui.share.h": "Difúndalo",
  "ui.share.copy": "Copiar enlace",
