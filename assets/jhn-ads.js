@@ -1,18 +1,20 @@
 /* Places the gedoleitorah.com advertisement on jewishhome.news: on the home page and in articles.
-   Each advertisement is a frame showing gedoleitorah.com/en/ad/, where the stone turns.
+   Each advertisement is a frame showing gedoleitorah.com/en/stone/, where the stone turns.
+   Nothing here is named "ad" where a browser can see it (the frame's address, the boxes' names): advertisement
+   blockers refuse frames and hide boxes by such names.
    To take the advertisements down, remove the line that loads this file from the theme's "Top Site" script box. */
 (function () {
   "use strict";
   if (window.__gtAds) return; window.__gtAds = true;
-  var SRC = "https://gedoleitorah.com/en/ad/";
-  var css = ".gt-ad{clear:both;box-sizing:border-box;flex:0 0 auto;width:100%;margin:30px auto;line-height:0}" +
-    ".gt-ad iframe{display:block;width:100%;height:100%;border:0;border-radius:3px}" +
-    ".gt-ad-band{height:260px;max-width:860px}" +
-    ".gt-ad-wide{height:260px;max-width:1240px;width:calc(100% - 40px)}" +
-    ".gt-ad-tall{height:590px;max-width:340px;margin:26px auto}" +
-    "@media (max-width:640px){.gt-ad-band,.gt-ad-wide{height:430px;max-width:400px;width:100%}}";
+  var SRC = "https://gedoleitorah.com/en/stone/";
+  var css = ".gt-stone{clear:both;box-sizing:border-box;flex:0 0 auto;width:100%;margin:30px auto;line-height:0}" +
+    ".gt-stone iframe{display:block;width:100%;height:100%;border:0;border-radius:3px}" +
+    ".gt-stone-band{height:260px;max-width:860px}" +
+    ".gt-stone-wide{height:260px;max-width:1240px;width:calc(100% - 40px)}" +
+    ".gt-stone-tall{height:590px;max-width:340px;margin:26px auto}" +
+    "@media (max-width:640px){.gt-stone-band,.gt-stone-wide{height:430px;max-width:400px;width:100%}}";
   function ad(kind) {
-    var d = document.createElement("div"); d.className = "gt-ad gt-ad-" + kind;
+    var d = document.createElement("div"); d.className = "gt-stone gt-stone-" + kind;
     var f = document.createElement("iframe");
     f.src = SRC + (kind === "tall" ? "" : "?f=band");
     f.title = "Torah Leaders on the Questions of the Hour: gedoleitorah.com";
@@ -22,7 +24,7 @@
   function after(el, node) { if (el && el.parentNode) { el.parentNode.insertBefore(node, el.nextSibling); return true; } return false; }
   function before(el, node) { if (el && el.parentNode) { el.parentNode.insertBefore(node, el); return true; } return false; }
   function place() {
-    if (document.querySelector(".gt-ad")) return;
+    if (document.querySelector(".gt-stone")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var b = document.body, book = document.querySelector("a.ufz-v");
     if (b.classList.contains("home")) {

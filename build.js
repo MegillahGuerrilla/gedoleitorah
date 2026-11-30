@@ -618,44 +618,44 @@ function adPage(lang, src) {
 html,body{margin:0;height:100%}
 body{overflow:hidden;color:#f1e9d6;font-family:${sans};background:radial-gradient(120% 90% at 34% 40%,#1c2c62 0%,#0d1530 48%,#060a1a 100%)}
 a{color:inherit;text-decoration:none}
-.ad{box-sizing:border-box;height:100%;display:flex;flex-direction:column;border:1px solid #b9923f;outline:1px solid rgba(227,191,98,.28);outline-offset:-5px}
-.adstone{flex:1 1 0;min-height:0}
+.gtbox{box-sizing:border-box;height:100%;display:flex;flex-direction:column;border:1px solid #b9923f;outline:1px solid rgba(227,191,98,.28);outline-offset:-5px}
+.gtgem{flex:1 1 0;min-height:0}
 #st-gem{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#st-gem.onfacet{cursor:pointer}#st-gem.dragging{cursor:grabbing}
-.adtext{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 18px 16px}
-.adk{margin:0;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#e3bf62}
+.gttext{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 18px 16px}
+.gtk{margin:0;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#e3bf62}
 h1{margin:0;font:700 1.5rem/1.14 ${serif};color:#f6ead2;text-wrap:balance}
-.adp{margin:0;font-size:.9rem;line-height:1.42;color:#c9d0e8;max-width:34ch}
-.adnow{width:100%;min-height:4.9em;display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.4;transition:opacity .28s ease;border-top:1px solid #2b3766;padding-top:8px;margin-top:2px}
-.adnow.swap{opacity:0}
+.gtp{margin:0;font-size:.9rem;line-height:1.42;color:#c9d0e8;max-width:34ch}
+.gtnow{width:100%;min-height:4.9em;display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.4;transition:opacity .28s ease;border-top:1px solid #2b3766;padding-top:8px;margin-top:2px}
+.gtnow.swap{opacity:0}
 #st-chip,#st-meta{display:none!important}
 #st-name{font:700 .98rem/1.25 ${serif};color:#e9c877}
 #st-quote{color:#dfe4f4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:${serif}}
-.adbtn{display:inline-block;margin-top:4px;padding:8px 20px;border-radius:999px;font-weight:700;font-size:.93rem;color:#21160a;background:linear-gradient(#f3d98a,#d7aa43);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 14px rgba(0,0,0,.35)}
-.adbtn:hover{background:linear-gradient(#f8e3a2,#e0b651)}
+.gtbtn{display:inline-block;margin-top:4px;padding:8px 20px;border-radius:999px;font-weight:700;font-size:.93rem;color:#21160a;background:linear-gradient(#f3d98a,#d7aa43);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 14px rgba(0,0,0,.35)}
+.gtbtn:hover{background:linear-gradient(#f8e3a2,#e0b651)}
 .off{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (min-width:540px){
-  .ad{flex-direction:row;align-items:stretch}
-  .adstone{flex:0 0 42%}
-  .adtext{flex:1 1 0;align-items:flex-start;text-align:start;justify-content:center;padding-block:12px;padding-inline:2px 22px;gap:6px}
-  h1{font-size:1.62rem}.adnow{min-height:0;flex:none}.adp{max-width:none}
+  .gtbox{flex-direction:row;align-items:stretch}
+  .gtgem{flex:0 0 42%}
+  .gttext{flex:1 1 0;align-items:flex-start;text-align:start;justify-content:center;padding-block:12px;padding-inline:2px 22px;gap:6px}
+  h1{font-size:1.62rem}.gtnow{min-height:0;flex:none}.gtp{max-width:none}
   #st-quote{min-height:2.8em}
-  html.fit1 h1{font-size:1.34rem}html.fit1 .adp{font-size:.82rem;line-height:1.34}html.fit1 .adtext{gap:4px}html.fit1 .adbtn{padding:6px 18px;font-size:.88rem}
+  html.fit1 h1{font-size:1.34rem}html.fit1 .gtp{font-size:.82rem;line-height:1.34}html.fit1 .gttext{gap:4px}html.fit1 .gtbtn{padding:6px 18px;font-size:.88rem}
   html.fit2 #st-quote{min-height:1.4em;-webkit-line-clamp:1}
-  html.fit3 .adp{display:none}
+  html.fit3 .gtp{display:none}
 }
-@media (max-width:539px){html.band .adp{display:none}html.band h1{font-size:1.35rem}html.band .adnow{min-height:4.2em}}
-@media (prefers-reduced-motion:reduce){.adnow{transition:none}}
+@media (max-width:539px){html.band .gtp{display:none}html.band h1{font-size:1.35rem}html.band .gtnow{min-height:4.2em}}
+@media (prefers-reduced-motion:reduce){.gtnow{transition:none}}
 </style><script>if(/[?&]f=band/.test(location.search))document.documentElement.className='band'</script></head>
-<body><div class="ad" id="stone">
-<div class="adstone"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(n(a.aria))}"></canvas></div>
-<div class="adtext"><p class="adk">${esc(a.k)}</p><h1><a href="${url(lang) + q}" data-k="ad">${esc(a.h)}</a></h1><p class="adp">${esc(n(a.p))}</p>
-<div class="adnow" id="st-words" aria-live="off"><span id="st-chip"><i></i><span></span></span><span id="st-name"></span><span id="st-meta" hidden></span><span id="st-quote"></span></div>
-<a class="adbtn" href="${url(lang) + q}" data-k="ad">${esc(a.b)} ${arrow(lang)}</a></div>
+<body><div class="gtbox" id="stone">
+<div class="gtgem"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(n(a.aria))}"></canvas></div>
+<div class="gttext"><p class="gtk">${esc(a.k)}</p><h1><a href="${url(lang) + q}" data-k="ad">${esc(a.h)}</a></h1><p class="gtp">${esc(n(a.p))}</p>
+<div class="gtnow" id="st-words" aria-live="off"><span id="st-chip"><i></i><span></span></span><span id="st-name"></span><span id="st-meta" hidden></span><span id="st-quote"></span></div>
+<a class="gtbtn" href="${url(lang) + q}" data-k="ad">${esc(a.b)} ${arrow(lang)}</a></div>
 </div>
 <div class="off" aria-hidden="true"><a id="st-more" href="${url(lang) + q}" tabindex="-1"></a><button type="button" id="st-jewelbtn" tabindex="-1"></button><canvas id="st-jewel"></canvas><button type="button" id="st-auto" tabindex="-1"></button></div>
 <script>
 // A longer language may not fit the band at its full size: step the text down until it does.
-(function(){var r=document.documentElement,t=document.querySelector('.adtext'),lv=['fit1','fit2','fit3'];
+(function(){var r=document.documentElement,t=document.querySelector('.gttext'),lv=['fit1','fit2','fit3'];
 function fit(){lv.forEach(function(c){r.classList.remove(c)});for(var i=0;i<lv.length&&t.scrollHeight>t.clientHeight+1;i++)r.classList.add(lv[i])}
 addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
 </script>
@@ -1070,7 +1070,10 @@ function buildLang(lang, pre) {
   out(pre + 'support/index.html', support(lang));
   out(pre + 'about/index.html', about(lang));
   out(pre + 'questions/index.html', questions(lang));
-  if (AD_OK) out(pre + 'ad/index.html', adPage(lang, 'jhn'));
+  // The page is called "stone", and nothing in it is named "ad": browsers' advertisement blockers refuse frames and
+  // hide buttons by such names (the English page stays at its first address too, for pages that still frame it there).
+  if (AD_OK) out(pre + 'stone/index.html', adPage(lang, 'jhn'));
+  if (pre === 'en/') out(pre + 'ad/index.html', adPage(lang, 'jhn'));
   out(pre + 'territories/sheet/index.html', sheet(lang, 'territories'));
   out(pre + 'elections/sheet/index.html', sheet(lang, 'elections'));
 }
@@ -1085,7 +1088,7 @@ out('404.html', notFound('he'));
 out('admin/index.html', `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Admin</title><meta http-equiv="refresh" content="0;url=${COUNT}"><p><a href="${COUNT}">Admin</a></p>`);
 // When the site is opened to search engines, they are handed the list of pages too.
 if (INDEX) {
-  const pages = written.filter(f => f.endsWith('index.html') && !/(^|\/)(admin|sheet|ad)\//.test(f)).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
+  const pages = written.filter(f => f.endsWith('index.html') && !/(^|\/)(admin|sheet|ad|stone)\//.test(f)).map(f => 'https://gedoleitorah.com/' + f.replace(/index\.html$/, ''));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://gedoleitorah.com/sitemap.xml\n');
 }
