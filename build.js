@@ -185,6 +185,37 @@ const ABOUT = {
     privacyH: 'Privacy', privacyP: 'The site sets no cookies and keeps no visitor’s address. It counts page views and presses on a few buttons, without identifying anyone, to see what is read. Some parts of the pages are loaded from other services: the lettering from Google Fonts, the outlines of the world map from jsDelivr, and the video on one page from Chabad.org. Gifts are handled by PayPal and Stripe. Each of these services has terms of its own.',
     rights: '© {y} Mordechai Sones', foot: 'About' },
 };
+// Questions readers ask about the site: why two questions, two groups of rabbis, and what connects them.
+const QA = {
+  he: { title: 'למה שתי שאלות, ומה מחבר ביניהן', link: 'למה שתי שאלות ושתי קבוצות רבנים, ומה מחבר ביניהן', full: 'דברי הרבנים במלואם',
+    items: [
+      { q: 'למה דווקא שתי השאלות האלה?', a: ['האתר בנוי משני קבצים שנדפסו. ״גדולי תורה על החזרת שטחים״ (בני ברק, תש״מ) עוסק בשאלה אם מותר למסור חלק מארץ ישראל. ״זכרון בספר״ (ירושלים, תשס״ט) עוסק בשאלה אם מותר ליהודי להשתתף בבחירות לכנסת. השאלה הראשונה היא מה מותר לעשות בארץ. השנייה נוגעת לגוף שמחליט מה ייעשה בה.'] },
+      { q: 'האם אותם רבנים השיבו על שתיהן?', a: ['לא. שתי קבוצות שונות של רבנים השיבו עליהן. אף רב אינו מופיע בשני האוספים, ואין לייחס לאיש מהם עמדה בשאלה שלא השיב עליה.'] },
+      { q: 'האם הייתה להם דעה אחת על המדינה?', a: ['לא. בין רבני האוסף הראשון היו רבנים ראשיים ודיינים בבתי הדין הרבניים של המדינה. רבני האוסף השני אסרו כל השתתפות בכנסת שלה. הרב זוין כותב ששלוש השבועות אינן אוסרות את מלחמות ישראל, בתשובה ל״גדול בתורה אחד״ שסבר שהן אוסרות.'] },
+      { q: 'אם כן, מה מחבר ביניהם?', connect: true, a: ['שני דברים.',
+        'האחד: הפסק על הארץ אינו תלוי בדעתו של הרב על המדינה. הרב טרעבניק כותב שגם מי שמתנגד לרעיון הציוני, ואינו רואה כאן אתחלתא דגאולה אלא ״חושך כפול ומכופל״, ״ודאי שאין לזה שום קשר לשאלה״. הרב סאוויצקי כותב שהערבים אינם מבחינים בין יהודי ״נטורי קרתא״ ובין יהודי ״מזרחי״ או ״מפא״י״. וכך מסיים גם הכותב שמסר את דברי הרב יוסף צבי דושינסקי משנת תש״ח: ״אין לזה שום שייכות לענין של שלוש שבועות״.',
+        'השני: שתי השאלות נפגשות בבוחר. רבני ״זכרון בספר״ קובעים שמי ששולח נציג לכנסת נעשה שותף למה שנעשה בה. רבני האוסף הראשון קובעים שאין לשום ממשלה רשות למסור את הארץ. ממשלה שמוסרת שטח מקבלת את כוחה מהכנסת, והכנסת מקבלת את כוחה מהבוחרים. זו מסקנה של מי שקורא את שני האוספים זה לצד זה, ולא דבריו של רב מסוים.'] },
+      { q: 'למה רבי אלחנן וסרמן עומד לעצמו?', a: ['הוא נהרג בשנת תש״א (1941), קודם שנשאלו שתי השאלות, ולכן אינו שייך לאף אחד מן האוספים. הוא כתב על מה שעומד ביסוד שתיהן: לאומיות שכל תורתה ״נהיה ככל הגויים״.'] },
+      { q: 'למה באבן הבחירות למעלה והארץ למטה?', a: ['באבן מלוטשת יש למעלה פאות רבות וקטנות, ולמטה פאות מעטות וגדולות, ורבני הבחירות רבים מרבני הארץ. חציה העליון של אבן מלוטשת נקרא כתר, ושאלת הבחירות היא השאלה מי מושל. הארץ היא הקרקע, ומקומה בבסיס. האור נכנס לאבן מלמעלה ומוחזר מן הבסיס, ומי שמביט בה רואה את החצי התחתון דרך העליון. זו קריאה של העיצוב. איש מן הרבנים לא דירג את שתי השאלות.'] },
+      { q: 'למה רבי אלחנן על הפאה העליונה? האם הוא מדורג מעל האחרים?', a: ['לא. המקום מציין מתי דיבר ועל מה דיבר. הוא לא השיב על אף אחת מן השאלות, ולכן אין מקומו באף אחד מן החצאים. הוא כתב בשנות השלושים, וכל שאר הדברים שעל האבן נאמרו משנת תש״ח (1948) ואילך. ״קובץ שיעורים״ שלו נלמד בישיבות מכל החוגים. והוא נהרג על קידוש השם.'] },
+      { q: 'מהן שתי הפאות שעליהן שם של ספר?', a: ['ליטוש סימטרי משאיר לעיתים פאה אחת יתרה בחצי האבן. על הפאה הזאת חקוק שם הספר של אותו חצי, והיא פותחת את האוסף שלו.'] },
+      { q: 'האם כל הדברים הם מה שכתבו הרבנים עצמם?', a: ['רובם. כשהדברים הגיעו אלינו מפי אחר (תלמיד, דובר, עיתון, או כינוס שקיבל פסק), הדבר כתוב בשורה שמתחתם. לכל דבר מצוין מקורו.'] },
+    ] },
+  en: { title: 'Why Two Questions, and What Connects Them', link: 'Why two questions and two groups of rabbis, and what connects them', full: 'The rabbis’ words in full',
+    items: [
+      { q: 'Why these two questions?', a: ['The site is built from two printed collections. Gedolei Torah al Hachzarat Shetachim (Bnei Brak, 1980) asks whether any part of the Land of Israel may be handed over. Zichron BaSefer (Jerusalem, 2009) asks whether a Jew may take part in the Knesset elections. The first question is what may be done with the Land. The second concerns the body that decides what is done with it.'] },
+      { q: 'Did the same rabbis answer both?', a: ['No. Two different groups of rabbis answered them. No rabbi appears in both collections, and none of them should be credited with a position on a question he did not answer.'] },
+      { q: 'Did they share one view of the State?', a: ['No. Among the rabbis of the first collection were chief rabbis and judges of the State’s rabbinical courts. The rabbis of the second forbade any part in its Knesset. Rabbi Zevin writes that the Three Oaths do not forbid Israel’s wars, in answer to “one great Torah scholar” who held that they do.'] },
+      { q: 'Then what connects them?', connect: true, a: ['Two things.',
+        'First, the ruling on the Land does not depend on a rabbi’s view of the State. Rabbi Trebnik writes that even one who opposes the Zionist idea, and sees here no beginning of the redemption but “a doubled and redoubled darkness,” is bound by it: “certainly this has no connection to the question.” Rabbi Sawitzki writes that the Arabs do not distinguish between a “Neturei Karta” Jew, a “Mizrachi” Jew and a “Mapai” Jew. The writer who reports Rabbi Yosef Tzvi Dushinsky’s words of 1948 concludes the same: it “has no connection to the matter of the Three Oaths.”',
+        'Second, the two questions meet in the voter. The rabbis of Zichron BaSefer hold that whoever sends a representative to the Knesset becomes a partner in what is done there. The rabbis of the first collection hold that no government has the authority to hand over the Land. A government that hands over land draws its power from the Knesset, and the Knesset draws its power from the voters. That is the conclusion of a reader who sets the two collections side by side, not the words of any one rabbi.'] },
+      { q: 'Why does Rabbi Elchanan Wasserman stand apart?', a: ['He was killed in 1941, before either question was asked, so he belongs to neither collection. He wrote of what lies beneath both: a nationalism whose whole teaching is “Let us be like all the nations.”'] },
+      { q: 'On the stone, why are the elections above and the Land below?', a: ['A cut stone has many small facets above and fewer, larger ones below, and the rabbis on the elections outnumber the rabbis on the Land. The upper half of a cut stone is called the crown, and the elections question is the question of who rules. The Land is the ground, and its place is at the base. Light enters a stone from above and is thrown back by the base, so whoever looks into it sees the lower half through the upper. This is a reading of the design. None of the rabbis ranked the two questions.'] },
+      { q: 'Why is Rabbi Elchanan on the top facet? Is he ranked above the others?', a: ['No. The place marks when he spoke and what he spoke about. He answered neither question, so his place is in neither half. He wrote in the nineteen-thirties, and every other statement on the stone dates from 1948 or later. His Kovetz Shiurim is learned in the yeshivas of every circle. And he was killed for the sanctification of God’s name.'] },
+      { q: 'What are the two facets that carry a book’s name?', a: ['A symmetrical cut can leave one facet over in a half of the stone. That facet carries the name of the half’s book and opens its collection.'] },
+      { q: 'Are all the statements the rabbis’ own written words?', a: ['Most are. Where a statement reaches us through someone else (a student, a spokesman, a newspaper, or a gathering that adopted a ruling), the line beneath it says so. Every statement carries its source.'] },
+    ] },
+};
 const CONTACT = 'mordechai@mordechaisones.com';
 const PAYPAL = 'https://paypal.me/MordechaiSones';
 // Gifts by card go through the Stripe account on the mordechaisones.com server.
@@ -250,7 +281,7 @@ ${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://
 <main id="main" class="${bleed ? 'bleed' : 'wrap' + (wide ? ' wide' : '')}">
 ${body}
 </main>
-<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'about/')}">${esc0(ABOUT[lang].foot)}</a> · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p></div></footer>
+<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'questions/')}">${esc0(QA[lang].title)}</a> · <a href="${url(lang, 'about/')}">${esc0(ABOUT[lang].foot)}</a> · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p></div></footer>
 ${SHARE_JS}<script src="/assets/count.js" defer></script>
 </body>
 </html>
@@ -601,7 +632,7 @@ ${card('territories', t.q1, t.terrTitle, t.terrQ, t.terrMeta)}
 ${card('elections', t.q2, t.elTitle, t.elQ, t.elMeta.replace('{n}', EL.length))}
 ${card('others', OTX[lang].label, OTX[lang].title, OTX[lang].q, OTX[lang].meta)}
 </div>
-<div class="prose">${t.how.map(x => `<p>${esc(x)}</p>`).join('')}<p><a class="more" href="${url(lang, 'connect/')}">${esc(t.connectTeaser)} ${arrow(lang)}</a></p></div></section>`;
+<div class="prose">${t.how.map(x => `<p>${esc(x)}</p>`).join('')}<p><a class="more" href="${url(lang, 'questions/')}">${esc(QA[lang].link)} ${arrow(lang)}</a></p></div></section>`;
   return layout(lang, '', { title: '', body, active: 'home', bleed: true });
 }
 
@@ -799,7 +830,8 @@ ${quoteHe(q(19).he_quote)}${cite(q(19), true)}
 <p>רבני ״גדולי תורה על החזרת שטחים״ קבעו שאסור למסור שום חלק מארץ ישראל, ושאין לשום ממשלה רשות לעשות זאת:</p>
 ${quoteHe(s14.he_quote)}<p class="src"><a href="${pr(nissim.slug)}">${esc(nissim.he.name)}</a>, עמ׳ ${s14.page}</p>
 <p>ממשלה שמוסרת שטח מקבלת את כוחה מהכנסת, והכנסת מקבלת את כוחה מהבוחרים. מי שמקבל את שני הפסקים יחד, שמסירת הארץ אסורה ושהבוחר שותף למעשי נציגיו, אינו יכול לראות בקולו עניין פרטי. זו מסקנה של מי שקורא את שני האוספים זה לצד זה, ולא דבריו של רב מסוים.</p>
-<p><a class="more" href="${url(lang, 'territories/')}">להחזרת שטחים ←</a> &nbsp; <a class="more" href="${url(lang, 'elections/')}">לבחירות לכנסת ←</a></p>`;
+<p><a class="more" href="${url(lang, 'territories/')}">להחזרת שטחים ←</a> &nbsp; <a class="more" href="${url(lang, 'elections/')}">לבחירות לכנסת ←</a></p>
+<p><a class="more" href="${url(lang, 'questions/')}">${esc(QA.he.link)} ←</a></p>`;
   const k = CN.en, link = (txt, href) => txt.replace('[[', `<a href="${href}" target="_blank" rel="noopener">`).replace(']]', '</a>');
   const en = `
 <h1>${esc(k.title)}</h1>
@@ -822,7 +854,8 @@ ${quoteEn(q(19).en_quote)}${cite(q(19), false)}
 <p>${esc(k.p5)}</p>
 ${quoteEn(s14.en_quote)}<p class="src"><a href="${pr(nissim.slug)}">${esc(nissim.en.name)}</a>, ${L.en.page} ${s14.page}</p>
 <p>${esc(k.p6)}</p>
-<p><a class="more" href="${url(lang, 'territories/')}">${esc(k.toTerr)} ${arrow('en')}</a> &nbsp; <a class="more" href="${url(lang, 'elections/')}">${esc(k.toEl)} ${arrow('en')}</a></p>`;
+<p><a class="more" href="${url(lang, 'territories/')}">${esc(k.toTerr)} ${arrow('en')}</a> &nbsp; <a class="more" href="${url(lang, 'elections/')}">${esc(k.toEl)} ${arrow('en')}</a></p>
+<p><a class="more" href="${url(lang, 'questions/')}">${esc(QA.en.link)} ${arrow('en')}</a></p>`;
   return layout(lang, 'connect/', { title: lang === 'he' ? CN.he.title : CN.en.title, body: `<article class="prose long">${lang === 'he' ? he : en}</article>`, active: 'connect' });
 }
 
@@ -840,11 +873,19 @@ function archive(lang) {
   return layout(lang, 'archive/', { title: t.archiveTitle, desc: t.archiveLede, body, active: 'archive', wide: true });
 }
 
+function questions(lang) {
+  const a = QA[lang];
+  const body = `<header class="phead"><h1>${esc(a.title)}</h1></header>
+<article class="prose long qa">${a.items.map(it => `<h2>${esc(it.q)}</h2>${it.a.map(x => `<p>${esc(x)}</p>`).join('')}${it.connect ? `<p><a class="more" href="${url(lang, 'connect/')}">${esc(a.full)} ${arrow(lang)}</a></p>` : ''}`).join('')}</article>`;
+  return layout(lang, 'questions/', { title: a.title, desc: a.items[0].a[0], body, active: 'questions' });
+}
+
 function about(lang) {
   const t = L[lang], a = ABOUT[lang];
   const body = `<header class="phead"><h1>${esc(a.title)}</h1></header>
 <div class="prose"><p>${esc(a.p1)}</p>
 <ul><li><a href="${url(lang, 'territories/')}">${esc(t.terrQ)}</a></li><li><a href="${url(lang, 'elections/')}">${esc(t.elQ)}</a></li></ul>
+<p><a class="more" href="${url(lang, 'questions/')}">${esc(QA[lang].link)} ${arrow(lang)}</a></p>
 <p>${esc(a.p2)} <a href="mailto:${CONTACT}" dir="ltr">${CONTACT}</a></p>
 <h2>${esc(a.privacyH)}</h2><p>${esc(a.privacyP)}</p>
 <p class="rights"><a href="mailto:${CONTACT}">${esc(a.rights.replace('{y}', String(new Date().getFullYear())))}</a></p></div>`;
@@ -920,7 +961,7 @@ const B = [];
 const bind = (key, he, obj, prop) => { if (typeof obj[prop] === 'string' && obj[prop]) B.push({ key, he: he || '', obj, prop, orig: obj[prop] }); };
 const walk = (pre, en, he, skip) => { for (const k of Object.keys(en)) { const v = en[k], h = he == null ? undefined : he[k]; if (skip && skip(k, v)) continue; if (typeof v === 'string') { if (v.length > 1) bind(`${pre}.${k}`, typeof h === 'string' ? h : '', en, k); } else if (v && typeof v === 'object') walk(`${pre}.${k}`, v, h, skip); } };
 walk('ui', L.en, L.he, k => ['dir', 'other', 'otherName'].includes(k));
-walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); walk('about', ABOUT.en, ABOUT.he); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
+walk('home', H.en, H.he); walk('support', SUP.en, SUP.he); walk('about', ABOUT.en, ABOUT.he); walk('qa', QA.en, QA.he); Object.entries(VIDEOS).forEach(([k, v]) => bind(`video.${k}`, v.he, v, 'en')); walk('chart', C.en, C.he); walk('more', OTX.en, OTX.he); walk('connect', CN.en, CN.he);
 COMMON.communities.forEach(c => bind(`comm.${c.id}`, c.he, c, 'en'));
 Object.entries(PLACES).forEach(([k, v]) => { if (usedPlaces.has(k)) bind(`place.${k}`, v.he, v, 'en'); });
 EL.forEach(it => ['name', 'title', 'quote', 'date', 'bio'].forEach(f => bind(`el.${it.n}.${f}`, it['he_' + f], it, 'en_' + f)));
@@ -957,6 +998,7 @@ function buildLang(lang, pre) {
   out(pre + 'archive/index.html', archive(lang));
   out(pre + 'support/index.html', support(lang));
   out(pre + 'about/index.html', about(lang));
+  out(pre + 'questions/index.html', questions(lang));
   out(pre + 'territories/sheet/index.html', sheet(lang, 'territories'));
   out(pre + 'elections/sheet/index.html', sheet(lang, 'elections'));
 }

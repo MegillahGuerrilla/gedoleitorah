@@ -840,6 +840,121 @@
   "en": "About"
  },
  {
+  "k": "qa.title",
+  "he": "למה שתי שאלות, ומה מחבר ביניהן",
+  "en": "Why Two Questions, and What Connects Them"
+ },
+ {
+  "k": "qa.link",
+  "he": "למה שתי שאלות ושתי קבוצות רבנים, ומה מחבר ביניהן",
+  "en": "Why two questions and two groups of rabbis, and what connects them"
+ },
+ {
+  "k": "qa.full",
+  "he": "דברי הרבנים במלואם",
+  "en": "The rabbis’ words in full"
+ },
+ {
+  "k": "qa.items.0.q",
+  "he": "למה דווקא שתי השאלות האלה?",
+  "en": "Why these two questions?"
+ },
+ {
+  "k": "qa.items.0.a.0",
+  "he": "האתר בנוי משני קבצים שנדפסו. ״גדולי תורה על החזרת שטחים״ (בני ברק, תש״מ) עוסק בשאלה אם מותר למסור חלק מארץ ישראל. ״זכרון בספר״ (ירושלים, תשס״ט) עוסק בשאלה אם מותר ליהודי להשתתף בבחירות לכנסת. השאלה הראשונה היא מה מותר לעשות בארץ. השנייה נוגעת לגוף שמחליט מה ייעשה בה.",
+  "en": "The site is built from two printed collections. Gedolei Torah al Hachzarat Shetachim (Bnei Brak, 1980) asks whether any part of the Land of Israel may be handed over. Zichron BaSefer (Jerusalem, 2009) asks whether a Jew may take part in the Knesset elections. The first question is what may be done with the Land. The second concerns the body that decides what is done with it."
+ },
+ {
+  "k": "qa.items.1.q",
+  "he": "האם אותם רבנים השיבו על שתיהן?",
+  "en": "Did the same rabbis answer both?"
+ },
+ {
+  "k": "qa.items.1.a.0",
+  "he": "לא. שתי קבוצות שונות של רבנים השיבו עליהן. אף רב אינו מופיע בשני האוספים, ואין לייחס לאיש מהם עמדה בשאלה שלא השיב עליה.",
+  "en": "No. Two different groups of rabbis answered them. No rabbi appears in both collections, and none of them should be credited with a position on a question he did not answer."
+ },
+ {
+  "k": "qa.items.2.q",
+  "he": "האם הייתה להם דעה אחת על המדינה?",
+  "en": "Did they share one view of the State?"
+ },
+ {
+  "k": "qa.items.2.a.0",
+  "he": "לא. בין רבני האוסף הראשון היו רבנים ראשיים ודיינים בבתי הדין הרבניים של המדינה. רבני האוסף השני אסרו כל השתתפות בכנסת שלה. הרב זוין כותב ששלוש השבועות אינן אוסרות את מלחמות ישראל, בתשובה ל״גדול בתורה אחד״ שסבר שהן אוסרות.",
+  "en": "No. Among the rabbis of the first collection were chief rabbis and judges of the State’s rabbinical courts. The rabbis of the second forbade any part in its Knesset. Rabbi Zevin writes that the Three Oaths do not forbid Israel’s wars, in answer to “one great Torah scholar” who held that they do."
+ },
+ {
+  "k": "qa.items.3.q",
+  "he": "אם כן, מה מחבר ביניהם?",
+  "en": "Then what connects them?"
+ },
+ {
+  "k": "qa.items.3.a.0",
+  "he": "שני דברים.",
+  "en": "Two things."
+ },
+ {
+  "k": "qa.items.3.a.1",
+  "he": "האחד: הפסק על הארץ אינו תלוי בדעתו של הרב על המדינה. הרב טרעבניק כותב שגם מי שמתנגד לרעיון הציוני, ואינו רואה כאן אתחלתא דגאולה אלא ״חושך כפול ומכופל״, ״ודאי שאין לזה שום קשר לשאלה״. הרב סאוויצקי כותב שהערבים אינם מבחינים בין יהודי ״נטורי קרתא״ ובין יהודי ״מזרחי״ או ״מפא״י״. וכך מסיים גם הכותב שמסר את דברי הרב יוסף צבי דושינסקי משנת תש״ח: ״אין לזה שום שייכות לענין של שלוש שבועות״.",
+  "en": "First, the ruling on the Land does not depend on a rabbi’s view of the State. Rabbi Trebnik writes that even one who opposes the Zionist idea, and sees here no beginning of the redemption but “a doubled and redoubled darkness,” is bound by it: “certainly this has no connection to the question.” Rabbi Sawitzki writes that the Arabs do not distinguish between a “Neturei Karta” Jew, a “Mizrachi” Jew and a “Mapai” Jew. The writer who reports Rabbi Yosef Tzvi Dushinsky’s words of 1948 concludes the same: it “has no connection to the matter of the Three Oaths.”"
+ },
+ {
+  "k": "qa.items.3.a.2",
+  "he": "השני: שתי השאלות נפגשות בבוחר. רבני ״זכרון בספר״ קובעים שמי ששולח נציג לכנסת נעשה שותף למה שנעשה בה. רבני האוסף הראשון קובעים שאין לשום ממשלה רשות למסור את הארץ. ממשלה שמוסרת שטח מקבלת את כוחה מהכנסת, והכנסת מקבלת את כוחה מהבוחרים. זו מסקנה של מי שקורא את שני האוספים זה לצד זה, ולא דבריו של רב מסוים.",
+  "en": "Second, the two questions meet in the voter. The rabbis of Zichron BaSefer hold that whoever sends a representative to the Knesset becomes a partner in what is done there. The rabbis of the first collection hold that no government has the authority to hand over the Land. A government that hands over land draws its power from the Knesset, and the Knesset draws its power from the voters. That is the conclusion of a reader who sets the two collections side by side, not the words of any one rabbi."
+ },
+ {
+  "k": "qa.items.4.q",
+  "he": "למה רבי אלחנן וסרמן עומד לעצמו?",
+  "en": "Why does Rabbi Elchanan Wasserman stand apart?"
+ },
+ {
+  "k": "qa.items.4.a.0",
+  "he": "הוא נהרג בשנת תש״א (1941), קודם שנשאלו שתי השאלות, ולכן אינו שייך לאף אחד מן האוספים. הוא כתב על מה שעומד ביסוד שתיהן: לאומיות שכל תורתה ״נהיה ככל הגויים״.",
+  "en": "He was killed in 1941, before either question was asked, so he belongs to neither collection. He wrote of what lies beneath both: a nationalism whose whole teaching is “Let us be like all the nations.”"
+ },
+ {
+  "k": "qa.items.5.q",
+  "he": "למה באבן הבחירות למעלה והארץ למטה?",
+  "en": "On the stone, why are the elections above and the Land below?"
+ },
+ {
+  "k": "qa.items.5.a.0",
+  "he": "באבן מלוטשת יש למעלה פאות רבות וקטנות, ולמטה פאות מעטות וגדולות, ורבני הבחירות רבים מרבני הארץ. חציה העליון של אבן מלוטשת נקרא כתר, ושאלת הבחירות היא השאלה מי מושל. הארץ היא הקרקע, ומקומה בבסיס. האור נכנס לאבן מלמעלה ומוחזר מן הבסיס, ומי שמביט בה רואה את החצי התחתון דרך העליון. זו קריאה של העיצוב. איש מן הרבנים לא דירג את שתי השאלות.",
+  "en": "A cut stone has many small facets above and fewer, larger ones below, and the rabbis on the elections outnumber the rabbis on the Land. The upper half of a cut stone is called the crown, and the elections question is the question of who rules. The Land is the ground, and its place is at the base. Light enters a stone from above and is thrown back by the base, so whoever looks into it sees the lower half through the upper. This is a reading of the design. None of the rabbis ranked the two questions."
+ },
+ {
+  "k": "qa.items.6.q",
+  "he": "למה רבי אלחנן על הפאה העליונה? האם הוא מדורג מעל האחרים?",
+  "en": "Why is Rabbi Elchanan on the top facet? Is he ranked above the others?"
+ },
+ {
+  "k": "qa.items.6.a.0",
+  "he": "לא. המקום מציין מתי דיבר ועל מה דיבר. הוא לא השיב על אף אחת מן השאלות, ולכן אין מקומו באף אחד מן החצאים. הוא כתב בשנות השלושים, וכל שאר הדברים שעל האבן נאמרו משנת תש״ח (1948) ואילך. ״קובץ שיעורים״ שלו נלמד בישיבות מכל החוגים. והוא נהרג על קידוש השם.",
+  "en": "No. The place marks when he spoke and what he spoke about. He answered neither question, so his place is in neither half. He wrote in the nineteen-thirties, and every other statement on the stone dates from 1948 or later. His Kovetz Shiurim is learned in the yeshivas of every circle. And he was killed for the sanctification of God’s name."
+ },
+ {
+  "k": "qa.items.7.q",
+  "he": "מהן שתי הפאות שעליהן שם של ספר?",
+  "en": "What are the two facets that carry a book’s name?"
+ },
+ {
+  "k": "qa.items.7.a.0",
+  "he": "ליטוש סימטרי משאיר לעיתים פאה אחת יתרה בחצי האבן. על הפאה הזאת חקוק שם הספר של אותו חצי, והיא פותחת את האוסף שלו.",
+  "en": "A symmetrical cut can leave one facet over in a half of the stone. That facet carries the name of the half’s book and opens its collection."
+ },
+ {
+  "k": "qa.items.8.q",
+  "he": "האם כל הדברים הם מה שכתבו הרבנים עצמם?",
+  "en": "Are all the statements the rabbis’ own written words?"
+ },
+ {
+  "k": "qa.items.8.a.0",
+  "he": "רובם. כשהדברים הגיעו אלינו מפי אחר (תלמיד, דובר, עיתון, או כינוס שקיבל פסק), הדבר כתוב בשורה שמתחתם. לכל דבר מצוין מקורו.",
+  "en": "Most are. Where a statement reaches us through someone else (a student, a spokesman, a newspaper, or a gathering that adopted a ruling), the line beneath it says so. Every statement carries its source."
+ },
+ {
   "k": "video.menachem-mendel-schneerson",
   "he": "״שטחים תמורת שלום?״ מתוך שיחת פורים תש״מ (2 במרץ 1980): דין עיר הסמוכה לספר, שולחן ערוך אורח חיים סימן שכ״ט, ומה שעולה ממנו לעניין מסירת שטחים.",
   "en": "“Land for Peace?” From the talk of Purim 5740 (March 2, 1980): the law of a border town, Shulchan Aruch, Orach Chaim 329, and what follows from it for giving up land."
