@@ -16,19 +16,13 @@ function buildGem(P){
   const rim=(azDeg,y,r=1)=>[r*Math.cos(azDeg*D2R),y,r*Math.sin(azDeg*D2R)];
   // table
   add(90,0,P.tableY,'table','table');
-  const nc=P.nc, sc=360/nc;
-  for(let k=0;k<nc;k++){ // crown: three tiers
-    const a=k*sc, b=a+sc/2;
-    add(P.c1el,a,thru(P.c1el,a,rim(a,P.gy)),'crown','c1');                 // upper girdle
-    add(P.c2el,b,thru(P.c2el,b,rim(b,P.gy+P.c2lift,P.c2r)),'crown','c2');   // bezel
-    add(P.c3el,a,thru(P.c3el,a,rim(a,P.tableY,P.tableR)),'crown','c3');     // star
-  }
-  const np=P.np, sp=360/np;
-  for(let k=0;k<np;k++){ // pavilion: two tiers
-    const a=k*sp, b=a+sp/2;
-    add(-P.p1el,a,thru(-P.p1el,a,[0,-P.depth,0]),'pav','p1');               // mains to the culet
-    add(-P.p2el,b,thru(-P.p2el,b,rim(b,-P.gy,P.p2r||1)),'pav','p2');                 // lower girdle
-  }
+  // every ring is cut with its own number of facets, so the stone has exactly one facet for each name
+  const ring=(n,off,f)=>{for(let k=0;k<n;k++)f(k*360/n+off*360/n)};
+  ring(P.c[0],0,a=>add(P.c1el,a,thru(P.c1el,a,rim(a,P.gy)),'crown','c1'));                  // crown, upper girdle
+  ring(P.c[1],0.5,b=>add(P.c2el,b,thru(P.c2el,b,rim(b,P.gy+P.c2lift,P.c2r)),'crown','c2')); // crown, bezel
+  ring(P.c[2],0,a=>add(P.c3el,a,thru(P.c3el,a,rim(a,P.tableY,P.tableR)),'crown','c3'));     // crown, star
+  ring(P.p[0],0,a=>add(-P.p1el,a,thru(-P.p1el,a,[0,-P.depth,0]),'pav','p1'));               // pavilion, mains to the culet
+  ring(P.p[1],0.5,b=>add(-P.p2el,b,thru(-P.p2el,b,rim(b,-P.gy,P.p2r||1)),'pav','p2'));       // pavilion, lower girdle
   const ng=P.ng; for(let k=0;k<ng;k++) add(0,k*360/ng+180/ng,Math.cos(Math.PI/ng),'girdle','g');
   // facet polygons by clipping
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -62,9 +56,11 @@ $("st-jewelbtn").hidden=false;$("stone").hidden=false;
 
 /* ---------- the stone ---------- */
 const el=DATA.map((d,i)=>i).filter(i=>DATA[i].g==="el"), tr=DATA.map((d,i)=>i).filter(i=>DATA[i].g==="tr"), ot=DATA.findIndex(d=>d.g==="ot");
-// the cut follows the counts: three rings above for the elections, two below for the land
-const NC=Math.max(14,Math.ceil(el.length/3)),NP=Math.max(10,Math.ceil(tr.length/2));
-const P={tableY:0.44,tableR:0.46,gy:0.025,nc:NC,c1el:40,c2el:52,c2lift:0.14,c2r:0.90,c3el:64,np:NP,p1el:50,p2el:32,p2r:0.97,depth:0.95,ng:Math.max(60,Math.round(NC*NP/2))};
+// the cut follows the counts: three rings above for the elections, two below for the land; the rings share the names out,
+// the wider rings (nearer the girdle) taking the odd ones
+const share=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0));
+const CR=share(Math.max(el.length,9),3),PR=share(Math.max(tr.length,6),2).reverse(),NC=CR[0],NP=PR[1];
+const P={tableY:0.44,tableR:0.46,gy:0.025,c:CR,c1el:40,c2el:52,c2lift:0.14,c2r:0.90,c3el:64,p:PR,p1el:50,p2el:32,p2r:0.97,depth:0.95,ng:Math.max(60,Math.round(NC*NP/2))};
 const F=buildGem(P).filter(f=>f.area>1e-5);
 const az=f=>Math.atan2(f.n[2],f.n[0]);
 const crown=F.filter(f=>f.group==="crown").sort((a,b)=>az(a)-az(b)||a.tier.localeCompare(b.tier));
