@@ -258,9 +258,8 @@ function step(d){const order=[ot].concat(el,tr);let i=order.indexOf(active);i=(i
   if(s>1e-4){const ang=Math.atan2(s,c),a=nrm(ax);const from=q,to=qn(qmul(qax(a[0],a[1],a[2],ang),q)),t0=performance.now();
     (function go(now){const u=Math.min(1,(now-t0)/700),e=u*u*(3-2*u);let d4=from[0]*to[0]+from[1]*to[1]+from[2]*to[2]+from[3]*to[3];const sg=d4<0?-1:1;
       q=qn(from.map((x,k)=>x+(to[k]*sg-x)*e));if(u<1&&pinned&&active===id)requestAnimationFrame(go)})(t0)}}
-$("st-prev").onclick=()=>step(-1);$("st-next").onclick=()=>step(1);
 $("st-auto").onclick=function(){auto=!auto;this.setAttribute("aria-pressed",auto);if(auto){pinned=false;lastFeature=0}};
-$("st-names").onchange=function(){showNames=this.checked};
+
 
 /* ---------- start ---------- */
 let raf=0,running=false;const seenBy=new Set();

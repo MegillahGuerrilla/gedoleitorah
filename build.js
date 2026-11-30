@@ -618,7 +618,7 @@ function home(lang) {
 <div class="stonecv"><canvas id="st-gem" tabindex="0" role="img" aria-label="${esc0(nOf(s.aria))}"></canvas></div>
 <div class="stonewords" id="st-words" aria-live="off"><span class="schip" id="st-chip"><i></i><span></span></span><h3 id="st-name"></h3><p class="smeta" id="st-meta"></p><p class="squote" id="st-quote"></p><a class="smore" id="st-more" data-k="stone-more" href="${url(lang, 'rabbis/')}">${esc(s.more)} ${arrow(lang)}</a></div>
 <div class="stonebar"><ul class="slegend"><li><i class="sw-el"></i><b>${esc(t.elTitle)}</b><span>${esc(s.upper)} · ${cnt('el')}</span></li><li><i class="sw-tr"></i><b>${esc(t.terrTitle)}</b><span>${esc(s.lower)} · ${cnt('tr')}</span></li></ul>
-<div class="sctl"><button type="button" id="st-prev">${esc(s.prev)}</button><button type="button" id="st-next">${esc(s.next)}</button><button type="button" id="st-auto" aria-pressed="true">${esc(s.auto)}</button><label for="st-names"><input type="checkbox" id="st-names" checked><span>${esc(s.names)}</span></label></div></div>
+<div class="sctl"><button type="button" id="st-auto" aria-pressed="true">${esc(s.auto)}</button></div></div>
 </div></section>
 <script>window.STONE=${JSON.stringify(STONE).replace(/</g, '\\u003c')};</script><script src="/assets/diamond.js"></script>`;
   const body = `<section class="heroband"><button type="button" class="jewel" id="st-jewelbtn" data-k="stone" aria-label="${esc0(nOf(s.open))}" hidden><canvas id="st-jewel"></canvas><img class="claws" src="/assets/keter-claws.svg?v=2" alt=""></button><div class="wrap wide hero2"><p class="kicker">${esc(h.kicker)}</p><h1>${esc(t.site)}</h1>
