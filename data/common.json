@@ -528,6 +528,48 @@
    "en": "Nikolaev",
    "lat": 46.975,
    "lon": 31.995
+  },
+  "meknes": {
+   "he": "מקנס",
+   "en": "Meknes",
+   "lat": 33.895,
+   "lon": -5.555
+  },
+  "casablanca": {
+   "he": "קזבלנקה",
+   "en": "Casablanca",
+   "lat": 33.573,
+   "lon": -7.589
+  },
+  "haifa": {
+   "he": "חיפה",
+   "en": "Haifa",
+   "lat": 32.794,
+   "lon": 34.989
+  },
+  "trakai": {
+   "he": "טרוקי",
+   "en": "Trakai (Trok)",
+   "lat": 54.638,
+   "lon": 24.934
+  },
+  "gorakalwaria": {
+   "he": "גור",
+   "en": "Góra Kalwaria (Ger)",
+   "lat": 51.976,
+   "lon": 21.215
+  },
+  "paks": {
+   "he": "פאקש",
+   "en": "Paks",
+   "lat": 46.622,
+   "lon": 18.856
+  },
+  "galanta": {
+   "he": "גלנטה",
+   "en": "Galanta",
+   "lat": 48.19,
+   "lon": 17.727
   }
  }
 }

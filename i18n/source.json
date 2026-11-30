@@ -211,8 +211,8 @@
  },
  {
   "k": "ui.terrMoreP",
-  "he": "דברים מאותן שנים שנדפסו מחוץ לקובץ. המקור מצוין ליד כל אחד.",
-  "en": "Statements from the same years, printed outside the 1980 collection. The source is given with each."
+  "he": "דברים שנדפסו מחוץ לקובץ. המקור מצוין ליד כל אחד.",
+  "en": "Statements printed outside the 1980 collection. The source is given with each."
  },
  {
   "k": "ui.together",
@@ -1623,6 +1623,41 @@
   "k": "place.nikolaev",
   "he": "ניקולייב",
   "en": "Nikolaev"
+ },
+ {
+  "k": "place.meknes",
+  "he": "מקנס",
+  "en": "Meknes"
+ },
+ {
+  "k": "place.casablanca",
+  "he": "קזבלנקה",
+  "en": "Casablanca"
+ },
+ {
+  "k": "place.haifa",
+  "he": "חיפה",
+  "en": "Haifa"
+ },
+ {
+  "k": "place.trakai",
+  "he": "טרוקי",
+  "en": "Trakai (Trok)"
+ },
+ {
+  "k": "place.gorakalwaria",
+  "he": "גור",
+  "en": "Góra Kalwaria (Ger)"
+ },
+ {
+  "k": "place.paks",
+  "he": "פאקש",
+  "en": "Paks"
+ },
+ {
+  "k": "place.galanta",
+  "he": "גלנטה",
+  "en": "Galanta"
  },
  {
   "k": "el.1.name",
@@ -3295,6 +3330,26 @@
   "en": "From his speech at the Knessia Gedola"
  },
  {
+  "k": "tr.open.imreiemes.title",
+  "he": "האדמו״ר מגור, רבי אברהם מרדכי אלתר, בעל ״אמרי אמת״ זצ״ל",
+  "en": "The Gerer Rebbe, Rabbi Avraham Mordechai Alter, the Imrei Emes"
+ },
+ {
+  "k": "tr.open.imreiemes.text",
+  "he": "את זה אפשר ללמוד מפשוטו של הפסוק ביואל פרק ד׳: וקבצתי את כל הגוים והורדתים אל עמק יהושפט ונשפטתי עמם שם על עמי ונחלתי ישראל אשר פזרו בגוים ואת ארצי חלקו.",
+  "en": "This can be learned from the plain meaning of the verse in Joel, chapter 4: ‘I will gather all the nations and bring them down to the Valley of Jehoshaphat, and I will enter into judgment with them there over My people and My inheritance Israel, whom they scattered among the nations; and they divided My land.’"
+ },
+ {
+  "k": "tr.open.imreiemes.note",
+  "he": "במועצת גדולי התורה במרינבד, י״ד אלול תרצ״ז (אוגוסט 1937), נתבקש לחוות דעת תורה על הצעת בריטניה לחלק את ארץ ישראל, והשיב ביידיש:",
+  "en": "At the Council of Torah Sages in Marienbad, 14 Elul 5697 (August 1937), he was asked for Da’at Torah on Britain’s proposal to partition the Land of Israel, and answered in Yiddish:"
+ },
+ {
+  "k": "tr.open.imreiemes.place",
+  "he": "״דעת תורה בעניני המצב בארץ הקדש״, עמ׳ 243, מתוך ״פסקי תשובה״ חלק ג׳",
+  "en": "Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh, p. 243, quoting Piskei Teshuva, vol. 3"
+ },
+ {
   "k": "tr.open.3.title",
   "he": "הגאון ר׳ אליעזר סילווער זצ״ל",
   "en": "Rabbi Eliezer Silver"
@@ -3363,6 +3418,231 @@
   "k": "tr.more.schneerson.src",
   "he": "מכתב מי״ג מנחם אב תשל״ט (1979) לאחד הרבנים בירושלים. נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 187–188",
   "en": "Letter of 13 Menachem Av 5739 (1979) to a rabbi in Jerusalem. Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, pp. 187–188"
+ },
+ {
+  "k": "tr.more.messas.name",
+  "he": "הרב שלום משאש זצ״ל",
+  "en": "Rabbi Shalom Messas"
+ },
+ {
+  "k": "tr.more.messas.short",
+  "he": "הרב משאש",
+  "en": "Rabbi Messas"
+ },
+ {
+  "k": "tr.more.messas.title",
+  "he": "הרב הראשי וראש אבות בתי הדין לירושלים",
+  "en": "Chief Rabbi and head of the rabbinical courts of Jerusalem"
+ },
+ {
+  "k": "tr.more.messas.bio",
+  "he": "1909–2003. נולד במקנס שבמרוקו. הרב הראשי של קזבלנקה ואחר כך של מרוקו, ומשנת תשל״ח (1978) הרב הראשי הספרדי וראש אבות בתי הדין בירושלים. מחבר ״תבואות שמ״ש״ ו״שמ״ש ומגן״.",
+  "en": "1909–2003. Born in Meknes, Morocco. Chief Rabbi of Casablanca and then of Morocco, and from 1978 Sephardi Chief Rabbi and head of the rabbinical courts of Jerusalem. Author of Tevuot Shemesh and Shemesh uMagen."
+ },
+ {
+  "k": "tr.more.messas.quote",
+  "he": "וזהו דעת תורה באמת שלא להחזיר אף כברת ארץ, מקומות שהגיעו לנו בדם ונפש החיילים הצעירים מבני ישראל, אשר מסרו נפשם ע״ז. ואיך נחזיר זה בשאט נפש, דבר שעתיד ח״ו להעמיד כל הארץ ויושביה בסכנה עצומה, ואחריות גדולה נושאים על כתיפם אלו החושבים להחזיר… וכ״ש שלא להעלות אף בחלום להסכים להחזיר מירושלים והכותל שו״ד, בין בעתיקה בין בחדשה, והיא עיר שחוברה לה יחדיו, וזהו דעת תורה.",
+  "en": "This is truly Da’at Torah: not to return even a small stretch of land, places that came to us through the blood and lives of the young soldiers of Israel, who gave their lives for it. How can we return it with contempt, a thing that would, Heaven forbid, put the whole Land and its inhabitants in enormous danger? A great responsibility rests on the shoulders of those who think of returning… All the more must one not even dream of agreeing to return anything of Jerusalem and the Western Wall, whether the Old City or the New, for it is “a city joined together.” This is Da’at Torah."
+ },
+ {
+  "k": "tr.more.messas.src",
+  "he": "מכתב מי״ד שבט תש״מ (1 בפברואר 1980) לרב שלום דב וולפא. נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 256",
+  "en": "Letter of 14 Shevat 5740 (February 1, 1980) to Rabbi Shalom Dov Wolpo. Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, p. 256"
+ },
+ {
+  "k": "tr.more.cohen.name",
+  "he": "הרב שאר ישוב כהן זצ״ל",
+  "en": "Rabbi She’ar Yashuv Cohen"
+ },
+ {
+  "k": "tr.more.cohen.short",
+  "he": "הרב שאר ישוב כהן",
+  "en": "Rabbi She’ar Yashuv Cohen"
+ },
+ {
+  "k": "tr.more.cohen.title",
+  "he": "הרב הראשי לחיפה",
+  "en": "Chief Rabbi of Haifa"
+ },
+ {
+  "k": "tr.more.cohen.bio",
+  "he": "1927–2016. נולד בירושלים, בנו של ״הנזיר״, הרב דוד כהן. הרב הראשי לחיפה בשנים 1975–2011.",
+  "en": "1927–2016. Born in Jerusalem, the son of “the Nazir,” Rabbi David Cohen. Chief Rabbi of Haifa from 1975 to 2011."
+ },
+ {
+  "k": "tr.more.cohen.quote",
+  "he": "והנה דבר ידוע, שכל המומחים הצבאיים צועקים ככרוכיא נגד כל נסיגה בטחונית, מיהודה ושומרון. אדרבא, לדבריהם, לא השארתינו שם, היא הסכנה לעצם קיומינו, אלא הנסיגה משם והכנסת אויבינו לתוכה היא היא הסכנה האמיתית. איך נעיז לעבור על עבירות חמורות שבתורה, שעליהן נצטווינו ב״יהרג ואל יעבור״, ונתכסה באיצטלא של הצלת כלל ישראל, ונסתמך על דברי הבל של רודפי שלום בפיהם ושקר בליבם…",
+  "en": "It is well known that all the military experts cry out against any withdrawal from Judea and Samaria on security grounds. On the contrary, they say, it is not our remaining there that endangers our very existence; the withdrawal from there, and bringing our enemies into it, is the real danger. How can we dare to transgress grave prohibitions of the Torah, for which we are commanded “be killed rather than transgress,” and cloak ourselves in the saving of the Jewish people, relying on the empty words of those who pursue peace with their mouths and have falsehood in their hearts…"
+ },
+ {
+  "k": "tr.more.cohen.src",
+  "he": "מתוך תשובה שלו, שנשלחה עם מכתבו מערב חג השבועות תש״מ (מאי 1980). נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 255",
+  "en": "From a responsum of his, sent with his letter of Erev Shavuot 5740 (May 1980). Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, p. 255"
+ },
+ {
+  "k": "tr.more.grossman.name",
+  "he": "הרב ישראל גרוסמן זצ״ל",
+  "en": "Rabbi Yisrael Grossman"
+ },
+ {
+  "k": "tr.more.grossman.short",
+  "he": "הרב גרוסמן",
+  "en": "Rabbi Grossman"
+ },
+ {
+  "k": "tr.more.grossman.title",
+  "he": "רב, ראש ישיבה ודיין בירושלים",
+  "en": "Rabbi, rosh yeshiva and dayan in Jerusalem"
+ },
+ {
+  "k": "tr.more.grossman.bio",
+  "he": "1922–2007. נולד בעיר העתיקה בירושלים. ראש ישיבת פינסק־קרלין בירושלים קרוב לשישים שנה. מחבר ״שיעורי בבא קמא״, ״שיעורי כתובות״ ושו״ת ״הליכות ישראל״.",
+  "en": "1922–2007. Born in the Old City of Jerusalem. Rosh yeshiva of the Pinsk-Karlin yeshiva in Jerusalem for nearly sixty years. Author of Shiurei Bava Kamma, Shiurei Ketubot and the responsa Halichot Yisrael."
+ },
+ {
+  "k": "tr.more.grossman.quote",
+  "he": "החזרת שטחים לאומה שהעומדים בראשה היו בעבר וגם בהווה אנטישמים שונאי ישראל מובהקים, אשר שתפו פעולה עם הנאצים, היא סכנה גדולה מאוד, ויש בזה סכנת נפשות ממש. וכל מי שמכחיש זאת, וטוען שאין בזה חשש סכ״נ, יודע בלבו האמת, ומתכוון למרוד בו, ושתיקתו יפה מדבורו.",
+  "en": "Returning territories to a nation whose leaders were, and still are, outright antisemites and haters of Israel, who collaborated with the Nazis, is a very great danger, and there is real danger to life in it. Whoever denies this and claims there is no fear of danger to life knows the truth in his heart and means to rebel against it, and his silence is better than his speech."
+ },
+ {
+  "k": "tr.more.grossman.src",
+  "he": "מכתב מכ״א שבט תש״מ (8 בפברואר 1980). נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 235",
+  "en": "Letter of 21 Shevat 5740 (February 8, 1980). Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, p. 235"
+ },
+ {
+  "k": "tr.more.druk.name",
+  "he": "הרב חיים דרוק",
+  "en": "Rabbi Chaim Druk"
+ },
+ {
+  "k": "tr.more.druk.short",
+  "he": "הרב דרוק",
+  "en": "Rabbi Druk"
+ },
+ {
+  "k": "tr.more.druk.title",
+  "he": "מחבר ספר ״אורות חיים״ וראש גבעת שפירא, ירושלים",
+  "en": "Author of Orot Chaim and head of Givat Shapira, Jerusalem"
+ },
+ {
+  "k": "tr.more.druk.bio",
+  "he": "מירושלים, בנו של ר׳ בנימין דרוק. ספרו ״אורות חיים״, על קביעת היום והלילה בשיטות הגאונים ורבנו תם, נדפס בירושלים בשנת תשט״ז (1956).",
+  "en": "Of Jerusalem, the son of R. Binyamin Druk. His book Orot Chaim, on fixing the limits of day and night according to the Geonim and Rabbeinu Tam, was printed in Jerusalem in 1956."
+ },
+ {
+  "k": "tr.more.druk.quote",
+  "he": "איך יתכן לבטוח בפיהם ובכתבם לשלום אמיתי, והרי פיהם דבר שוא וימינם ימין שקר ובשפת שקר ידבר, ורק להרויח שטחים ולהכין מלחמה ח״ו.",
+  "en": "How can one trust their word and their signature for a true peace, when their mouth speaks falsehood and their right hand is a right hand of lies, and they speak with lying lips, only to gain territory and prepare for war, Heaven forbid."
+ },
+ {
+  "k": "tr.more.druk.src",
+  "he": "מכתב מכ״ח אדר תש״מ (16 במרס 1980). נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 244–245",
+  "en": "Letter of 28 Adar 5740 (March 16, 1980). Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, pp. 244–245"
+ },
+ {
+  "k": "tr.more.partzovitz.name",
+  "he": "הרב נחום פרצוביץ זצ״ל",
+  "en": "Rabbi Nachum Partzovitz"
+ },
+ {
+  "k": "tr.more.partzovitz.short",
+  "he": "הרב נחום פרצוביץ",
+  "en": "Rabbi Nachum Partzovitz"
+ },
+ {
+  "k": "tr.more.partzovitz.title",
+  "he": "ראש ישיבת מיר בירושלים",
+  "en": "Rosh yeshiva of Mir, Jerusalem"
+ },
+ {
+  "k": "tr.more.partzovitz.bio",
+  "he": "1923–1986. נולד בטרוקי שבליטא. למד בברנוביץ׳ אצל רבי אלחנן וסרמן, ובישיבת מיר. ראש ישיבת מיר בירושלים, חתנו של רבי חיים שמואלביץ.",
+  "en": "1923–1986. Born in Trakai (Trok), Lithuania. Studied in Baranovich under Rabbi Elchanan Wasserman, and at the Mir yeshiva. Rosh yeshiva of Mir in Jerusalem and son-in-law of Rabbi Chaim Shmuelevitz."
+ },
+ {
+  "k": "tr.more.partzovitz.lead",
+  "he": "תלמידו, הרב משה הבלין, כותב:",
+  "en": "His student, Rabbi Moshe Havlin, writes:"
+ },
+ {
+  "k": "tr.more.partzovitz.quote",
+  "he": "אמר לי בעצמו כמה פעמים שבוודאי החזרת השטחים אסורה מטעם ההלכה בשלחן ערוך הל׳ שבת שכ״ט, ו. והוסיף כמה פעמים שאינו יכול להבין איך אפשר כלל לומר אחרת, והרי זו הלכה מפורשת.",
+  "en": "He told me himself several times that returning the territories is certainly forbidden by halacha, by the Shulchan Aruch, Laws of Shabbat 329:6. And he added several times that he cannot understand how one could say otherwise at all, for it is an explicit halacha."
+ },
+ {
+  "k": "tr.more.partzovitz.src",
+  "he": "ממכתבו של תלמידו, הרב משה הבלין, ראש ישיבת תומכי תמימים בקרית גת, מי״ט כסלו תשמ״ב (15 בדצמבר 1981). נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 251",
+  "en": "From a letter of his student, Rabbi Moshe Havlin, rosh yeshiva of Tomchei Temimim in Kiryat Gat, 19 Kislev 5742 (December 15, 1981). Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, p. 251"
+ },
+ {
+  "k": "tr.more.alter.name",
+  "he": "האדמו״ר מגור, רבי שמחה בונם אלתר זצ״ל",
+  "en": "The Gerer Rebbe, Rabbi Simcha Bunim Alter"
+ },
+ {
+  "k": "tr.more.alter.short",
+  "he": "האדמו״ר מגור",
+  "en": "The Gerer Rebbe"
+ },
+ {
+  "k": "tr.more.alter.title",
+  "he": "בעל ״לב שמחה״",
+  "en": "Author of Lev Simcha"
+ },
+ {
+  "k": "tr.more.alter.bio",
+  "he": "1898–1992. נולד בגור שבפולין, בנו של ה״אמרי אמת״. עלה לארץ ישראל בשנת תרצ״ד (1934), ומשנת תשל״ז (1977) האדמו״ר מגור, בירושלים.",
+  "en": "1898–1992. Born in Góra Kalwaria (Ger), Poland, the son of the Imrei Emes. Settled in the Land of Israel in 1934, and from 1977 the Gerer Rebbe, in Jerusalem."
+ },
+ {
+  "k": "tr.more.alter.quote",
+  "he": "אין זה נכון שמטעמי פקוח נפש צריך להחזיר שטחים, אדרבא אפילו באים על עסקי קש ותבן מחללים עליהם את השבת.",
+  "en": "It is not true that territories must be returned for reasons of danger to life. On the contrary: even if they come over straw and hay, one desecrates Shabbat against them."
+ },
+ {
+  "k": "tr.more.alter.src",
+  "he": "נאמר בחול המועד פסח תשמ״א (אפריל 1981) לרב ליב קוטנר, מחסידי גור בתל אביב, ומפורסם בקרב חסידי גור. נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 261",
+  "en": "Said on Chol HaMoed Pesach 5741 (April 1981) to Rabbi Leib Kutner, a Gerer chasid of Tel Aviv, and well known among Gerer chasidim. Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, p. 261"
+ },
+ {
+  "k": "tr.more.dushinsky.name",
+  "he": "הרב יוסף צבי דושינסקי זצ״ל",
+  "en": "Rabbi Yosef Tzvi Dushinsky"
+ },
+ {
+  "k": "tr.more.dushinsky.short",
+  "he": "הרב יוסף צבי דושינסקי",
+  "en": "Rabbi Yosef Tzvi Dushinsky"
+ },
+ {
+  "k": "tr.more.dushinsky.title",
+  "he": "גאב״ד העדה החרדית בירושלים",
+  "en": "Head of the rabbinical court of the Edah HaChareidis, Jerusalem"
+ },
+ {
+  "k": "tr.more.dushinsky.bio",
+  "he": "1867–1948. נולד בפאקש שבהונגריה. רבה של גלנטה ואחר כך של חוסט, ואחרי רבי יוסף חיים זוננפלד גאב״ד העדה החרדית בירושלים. מחברי מועצת גדולי התורה בשנת תרצ״ז.",
+  "en": "1867–1948. Born in Paks, Hungary. Rabbi of Galanta and then of Khust, and, after Rabbi Yosef Chaim Sonnenfeld, head of the rabbinical court of the Edah HaChareidis in Jerusalem. A member of the Council of Torah Sages in 1937."
+ },
+ {
+  "k": "tr.more.dushinsky.lead",
+  "he": "בשנת תש״ח (1948), כשירושלים היתה במצור, אמר, לפי הנמסר בשמו:",
+  "en": "In 5708 (1948), with Jerusalem under siege, he said, as reported in his name:"
+ },
+ {
+  "k": "tr.more.dushinsky.quote",
+  "he": "שלכתחילה, אפשר שלא היו צריכים להתחיל… אבל אחרי שכבר נכנסו למלחמה עם הערבים, אין מקום לנסיגה וכניעה ח״ו.",
+  "en": "At the outset, perhaps they should not have begun… but once they have entered into war with the Arabs, there is no room for withdrawal and surrender, Heaven forbid."
+ },
+ {
+  "k": "tr.more.dushinsky.src",
+  "he": "מתוך דברים שפורסמו בירושלים בחתימת ״אחד הרבנים״, ששמע אותם מפי הרב הלל שלזינגר, יד ימינו של הרב דושינסקי. נדפס ב״דעת תורה בעניני המצב בארץ הקדש״ מאת הרב שלום דב וולפא, עמ׳ 259–260",
+  "en": "From a text published in Jerusalem and signed “one of the rabbis,” who heard it from Rabbi Hillel Schlesinger, Rabbi Dushinsky’s right hand. Printed in Da’at Torah be’Inyanei haMatzav be’Eretz haKodesh by Rabbi Shalom Dov Wolpo, pp. 259–260"
+ },
+ {
+  "k": "tr.more.dushinsky.context",
+  "he": "אין אלה דברים שכתב הרב דושינסקי עצמו. הכותב מסיים מדעתו: ״איך שלא תהי׳ ההתייחסות לדרכים ולסיבות שגרמו למצב של הקמת המדינה… אחרי שכבר נעשה מעשה, הנה כל מקום שכבשו והחזיקו בו ישראל הרי זה רכושם ונחלתם של ישראל לכל דיני תורתנו הקדושה… ואין לזה שום שייכות לענין של שלוש שבועות״. עוד הוא כותב שם שהאדמו״ר מסאטמאר, רבי יואל טייטלבוים, יסד שיכונים על קרקעות שתפסה המדינה, ולא חקר תחילה מי היו בעליהן.",
+  "en": "These are not Rabbi Dushinsky’s own written words. The writer adds his own conclusion: “Whatever one’s view of the ways and causes that led to the founding of the State… once the deed is done, every place that Israel conquered and held is the property and inheritance of Israel for all the laws of our holy Torah… and this has no connection to the matter of the Three Oaths.” He also writes there that the Satmar Rebbe, Rabbi Yoel Teitelbaum, built housing on land the State had taken, and did not first ask who had owned it."
  },
  {
   "k": "more.elchanan-wasserman.name",

@@ -39,7 +39,7 @@ const L = {
       'בכל אוסף מצוין מי עמד יחד: רבנים מקהילות ומחוגים שונים, מירושלים ועד התפוצות, שהגיעו לאותה תשובה.',
       'על שתי השאלות השיבו רבנים שונים, ולא הייתה להם דעה אחת על המדינה. ומה מחבר ביניהן? מן הרבנים שאסרו למסור את הארץ יש שכתבו במפורש שהפסק אינו תלוי בדעה על המדינה, שכן יסודו בפיקוח נפש. ולפי רבני האוסף השני, הבוחר ששולח נציג לכנסת שותף למה שהיא מחליטה על הארץ.'],
     connectTeaser: 'שתי שאלות, נקודת מפגש אחת',
-    terrMoreH: 'ממקורות נוספים', terrMoreP: 'דברים מאותן שנים שנדפסו מחוץ לקובץ. המקור מצוין ליד כל אחד.',
+    terrMoreH: 'ממקורות נוספים', terrMoreP: 'דברים שנדפסו מחוץ לקובץ. המקור מצוין ליד כל אחד.',
     together: 'מי עמד יחד', theSayings: 'הדברים', page: 'עמ׳', inAppendix: 'בנספחים',
     terrSource: 'מתוך הקובץ ״גדולי תורה על החזרת שטחים״, בני ברק תש״מ (1980). מספרי העמודים הם של הספר.',
     elSource: 'מתוך הקונטרס ״זכרון בספר״: דברי גדולי ישראל נגד ההשתתפות בבחירות לכנסת. יצא לאור בירושלים על ידי ״דרכי רבותינו״, לקראת הבחירות של ט״ז בשבט תשס״ט (2009).',
@@ -79,7 +79,7 @@ const L = {
       'Each collection shows who stood together: rabbis of different communities and circles, from Jerusalem to the Diaspora, who reached the same answer.',
       'The two questions were answered by different rabbis, and those rabbis did not share one view of the state. What joins them? Among the rabbis who forbade giving up land, some wrote plainly that the ruling does not depend on one\u2019s view of the state, because it rests on danger to life. And by the ruling of the rabbis of the second collection, the voter who sends a representative to the Knesset is a partner in what it decides about the Land.'],
     connectTeaser: 'Two questions, one meeting point',
-    terrMoreH: 'From other sources', terrMoreP: 'Statements from the same years, printed outside the 1980 collection. The source is given with each.',
+    terrMoreH: 'From other sources', terrMoreP: 'Statements printed outside the 1980 collection. The source is given with each.',
     together: 'Who stood together', theSayings: 'The sayings', page: 'p.', inAppendix: 'appendix',
     terrSource: 'From the collection Gedolei Torah al Hachzarat Shetachim (Torah Greats on Returning Territories), Bnei Brak, 5740 (1980). Page numbers are the book’s. English translations were made for this site.',
     elSource: 'From the pamphlet Zichron BaSefer: the words of Torah greats against taking part in the Knesset elections. Published in Jerusalem by Darkei Rabboseinu for the elections of 16 Shevat 5769 (2009). English translations were made for this site.',
@@ -140,10 +140,10 @@ for (const [k, r] of Object.entries(TR.rabbis)) {
 for (const o of TR.more || []) {
   people.push(lazy({
     slug: o.slug, coll: 'territories', comm: o.community, born: o.born, served: o.served, n: o.n, year: o.year, more: true,
-    he: { name: o.he_name, title: o.he_title, when: o.years, bio: o.he_bio, short: o.he_short },
-    sayings: [lazy({ n: o.n, he: o.he_quote, he_src: o.he_src }, { en: () => o.en_quote, en_src: () => o.en_src })],
+    he: { name: o.he_name, title: o.he_title, when: o.years, bio: o.he_bio, short: o.he_short, context: o.he_context },
+    sayings: [lazy({ n: o.n, he: o.he_quote, he_src: o.he_src, he_lead: o.he_lead }, { en: () => o.en_quote, en_src: () => o.en_src, en_lead: () => o.en_lead })],
     links: o.links || [], verify: false,
-  }, { en: () => ({ name: o.en_name, title: o.en_title, when: o.years, bio: o.en_bio, short: o.en_short }) }));
+  }, { en: () => ({ name: o.en_name, title: o.en_title, when: o.years, bio: o.en_bio, short: o.en_short, context: o.en_context }) }));
 }
 for (const o of OT) {
   people.push(lazy({
@@ -262,6 +262,13 @@ const paras = s => String(s).split('\n').filter(x => x.trim()).map(x => `<p>${es
 const quoteHe = s => `<blockquote class="q" lang="he" dir="rtl">${paras(s)}</blockquote>`;
 const quoteEn = s => `<blockquote class="q${isRtl('en') ? '' : ' en'}" lang="${code('en')}" dir="${L.en.dir}">${paras(s)}</blockquote>`;
 const quotes = (lang, he, en) => lang === 'he' ? quoteHe(he) : quoteEn(en) + `<details class="orig"><summary>${code('en') === 'yi' ? '' : 'עברית · '}${esc0(L.en.origLabel)}</summary>${quoteHe(he)}</details>`;
+// words first said in Yiddish: the Yiddish edition shows them as spoken; every other edition shows its translation with the Yiddish beneath
+const yiQuote = (lang, o) => { const y = `<blockquote class="q" lang="yi" dir="rtl"><p>${esc(o.yi)}</p></blockquote>`;
+  return lang !== 'he' && code(lang) === 'yi' ? y : (lang === 'he' ? quoteHe(o.he) : quoteEn(o.en)) + `<details class="orig"><summary>${lang === 'he' ? '' : 'יידיש · '}${esc0(L[lang].yiOrig)}</summary>${y}</details>`; };
+// a reported statement carries a line saying who reports it: shown above the words, and joined to them wherever the words travel alone
+const leadOf = (lang, s) => (lang === 'he' ? s.he_lead : s.en_lead) || '';
+const leadP = (lang, s) => leadOf(lang, s) ? `<p class="lead">${esc(leadOf(lang, s))}</p>` : '';
+const said = (lang, s) => (leadOf(lang, s) ? leadOf(lang, s) + ' ' : '') + (lang === 'he' ? s.he : s.en);
 const commChip = (lang, c) => `<span class="chip c-${c}">${esc(COMM[c][lang])}</span>`;
 const collBadge = (lang, c) => `<a class="badge b-${c}" href="${url(lang, c + '/')}">${esc(collName(lang, c))}</a>`;
 
@@ -371,7 +378,7 @@ function mapBlock(lang, full) {
   const t = L[lang], h = H[lang];
   const data = {
     rtl: isRtl(lang), places: Object.fromEntries([...usedPlaces].map(k => [k, { name: PLACES[k][lang], lat: PLACES[k].lat, lon: PLACES[k].lon }])),
-    rabbis: people.map(p => ({ slug: p.slug, name: plain(lang, p), coll: p.coll, comm: p.comm, born: p.born, served: p.served, thumb: thumbOf(p), quote: lang === 'he' ? p.sayings[0].he : p.sayings[0].en })),
+    rabbis: people.map(p => ({ slug: p.slug, name: plain(lang, p), coll: p.coll, comm: p.comm, born: p.born, served: p.served, thumb: thumbOf(p), quote: said(lang, p.sayings[0]) })),
     comms: Object.fromEntries(usedComms.map(c => [c.id, c[lang]])),
     t: { servedHere: t.servedHere, bornHere: t.bornHere, fail: t.mapFail, pick: t.mapPick, base: url(lang) },
   };
@@ -537,7 +544,7 @@ function timeline(lang) {
   const decl = TR.opening.find(o => o.kind === 'decl');
   add(1937, { kind: 'doc', title: lang === 'he' ? decl.hhe : decl.hen, quote: lang === 'he' ? decl.he : decl.en });
   for (const p of people.filter(x => x.coll === 'others')) add(p.year, { kind: 'tr', s: { he_quote: p.sayings[0].he, en_quote: p.sayings[0].en }, p });
-  for (const p of people.filter(x => x.more)) add(p.year, { kind: 'tr', s: { he_quote: p.sayings[0].he, en_quote: p.sayings[0].en }, p });
+  for (const p of people.filter(x => x.more)) add(p.year, { kind: 'tr', s: { he_quote: said('he', p.sayings[0]), en_quote: said('en', p.sayings[0]) }, p });
   for (const s of TR.sayings) add(s.n === 1 ? 1978 : 1980, { kind: 'tr', s, p: people.find(x => x.coll === 'territories' && x.sayings.some(y => y.n === s.n)) });
   const years = [...new Set([...Object.keys(byYear).map(Number), ...Object.keys(h.ctx).map(Number)])].sort((a, b) => a - b);
   const elCard = e => `<button type="button" class="tcard c-${e.p.comm}" data-n="${e.n}"><img src="/img/zb/t/${e.p.sayings[0].scan}" alt="" loading="lazy" width="420" height="606"><span class="tn">${esc(plain(lang, e.p))}</span></button>`;
@@ -566,7 +573,7 @@ function home(lang) {
   const cutq = (q, n) => { q = String(q).replace(/\s+/g, ' ').trim(); if (q.length <= n) return q; const c = q.slice(0, n); return c.slice(0, c.lastIndexOf(' ')).replace(/[\s,;:.…–-]+$/, '') + '…'; };
   const plainName = x => String(x).replace(/\s*(זצוק״ל|זצ״ל|הי״ד|שליט״א|זי״ע|ז״ל)$/, '');
   const stoneData = people.map(p => { const v = p[lang], nm = plainName(v.name);
-    return { g: p.coll === 'elections' ? 'el' : p.coll === 'territories' ? 'tr' : 'ot', u: url(lang, `rabbis/${p.slug}/`), n: v.name, f: nm.includes(',') ? '' : nm, s: v.short ? plainName(v.short) : '', t: [v.title, p.coll === 'others' ? s.topNote : ''].filter(Boolean).join(' · '), q: cutq(p.sayings[0][lang], lang === 'he' ? 210 : 250) }; });
+    return { g: p.coll === 'elections' ? 'el' : p.coll === 'territories' ? 'tr' : 'ot', u: url(lang, `rabbis/${p.slug}/`), n: v.name, f: nm.includes(',') ? '' : nm, s: v.short ? plainName(v.short) : '', t: [v.title, p.coll === 'others' ? s.topNote : ''].filter(Boolean).join(' · '), q: cutq(said(lang, p.sayings[0]), lang === 'he' ? 210 : 250) }; });
   const cnt = g => stoneData.filter(d => d.g === g).length;
   const stoneFont = { ru: "'Noto Serif'", am: "'Noto Serif Ethiopic'" }[code(lang)];
   const STONE = { d: stoneData, font: `${stoneFont ? stoneFont + ',' : ''}'Frank Ruhl Libre',David,'Times New Roman',serif`,
@@ -605,7 +612,7 @@ function territories(lang) {
   const open = TR.opening.map(o => {
     const note = lang === 'he' ? o.nhe : o.nen, bio = lang === 'he' ? o.bhe : o.ben;
     const src = o.p ? `${t.page} ${o.p}` : (lang === 'he' ? o.plhe : o.plen);
-    return `<article class="doc"><h3>${esc(lang === 'he' ? o.hhe : o.hen)}</h3>${bio ? `<p class="note">${esc(bio)}</p>` : ''}${o.list ? `<ul class="members">${o.list.map(m => `<li>${esc(lang === 'he' ? m[0] : m[1])}</li>`).join('')}</ul>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}${o.he ? quotes(lang, o.he, o.en) : ''}<p class="src">${esc(src)}</p></article>`;
+    return `<article class="doc"><h3>${esc(lang === 'he' ? o.hhe : o.hen)}</h3>${bio ? `<p class="note">${esc(bio)}</p>` : ''}${o.list ? `<ul class="members">${o.list.map(m => `<li>${esc(lang === 'he' ? m[0] : m[1])}</li>`).join('')}</ul>` : ''}${note ? `<p class="note">${esc(note)}</p>` : ''}${o.yi ? yiQuote(lang, o) : o.he ? quotes(lang, o.he, o.en) : ''}<p class="src">${esc(src)}</p></article>`;
   }).join('');
   const items = TR.sayings.map(s => {
     const p = people.find(x => x.coll === 'territories' && x.sayings.some(y => y.n === s.n));
@@ -616,7 +623,7 @@ function territories(lang) {
       <p class="src">${t.page} ${s.page}${s.appendix ? ` (${t.inAppendix})` : ''}${note ? ' · ' + esc(note) : ''}</p></li>`;
   }).join('');
   const moreItems = people.filter(p => p.more).map(p => { const s = p.sayings[0]; return `<li class="say" id="s${s.n}"><div class="saytop">${commChip(lang, p.comm)}</div>
-      ${quotes(lang, s.he, s.en)}
+      ${leadP(lang, s)}${quotes(lang, s.he, s.en)}
       <p class="who"><a href="${url(lang, 'rabbis/' + p.slug + '/')}">${esc(p[lang].name)}</a></p>
       <p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}</p></li>`; }).join('');
   const more = moreItems ? `<section><h2>${esc(t.terrMoreH)}</h2><p class="note">${esc(t.terrMoreP)}</p><ol class="sayings">${moreItems}</ol></section>` : '';
@@ -677,7 +684,7 @@ function jpegHeight(file) {
 
 function rabbiPage(lang, p) {
   const t = L[lang], d = p[lang];
-  const says = p.sayings.map(s => `<div class="say solo">${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(lang === 'he' ? s.he : s.en)}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}"${s.scan ? ` data-img="/img/zb/p/${s.scan}"` : p.photo ? ` data-img="/img/ot/p/${p.photo.photo}"` : ''} data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
+  const says = p.sayings.map(s => `<div class="say solo">${leadP(lang, s)}${quotes(lang, s.he, s.en)}<p class="src">${esc(lang === 'he' ? s.he_src : s.en_src)}${(lang === 'he' ? s.he_note : s.en_note) ? ' · ' + esc(lang === 'he' ? s.he_note : s.en_note) : ''} · <a href="${url(lang, p.coll + '/')}#s${s.n}">${esc(collName(lang, p.coll))}${p.more ? '' : ', ' + (s.no || s.n)}</a>${p.verify ? ` · <em>${esc(t.verify)}</em>` : ''}</p><p class="picrow"><button type="button" class="sb" data-k="pic" data-card="${esc0(said(lang, s))}" data-name="${esc0(bare(d.name))}" data-title="${esc0(d.title || '')}" data-site="${esc0(t.site)}"${s.scan ? ` data-img="/img/zb/p/${s.scan}"` : p.photo ? ` data-img="/img/ot/p/${p.photo.photo}"` : ''} data-file="${p.slug}-${code(lang)}${p.sayings.length > 1 ? '-' + (p.sayings.indexOf(s) + 1) : ''}">${esc(t.share.pic)}</button></p></div>`).join('');
   const links = p.links.length ? `<section class="links"><h2>${esc(t.sources)}</h2><ul>${p.links.map(l => `<li><a href="${esc0(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : '';
   const ctx = d.context ? `<aside class="context"><b>${esc(t.note)}</b> ${esc(d.context)}</aside>` : '';
   const vd = VIDEOS[p.slug];
@@ -690,7 +697,7 @@ function rabbiPage(lang, p) {
     : `<blockquote class="q lastq">${['last1', 'last2'].map(f => `<p>${esc(tx(f))}</p>`).join('')}</blockquote><details class="orig"><summary>${lang === 'he' ? '' : 'יידיש · '}${esc0(t.yiOrig)}</summary><blockquote class="q" lang="yi" dir="rtl">${lf.yi_last.map(x => `<p>${esc(x)}</p>`).join('')}</blockquote></details>`) : '';
   const life = lf ? `<section class="life"><h2>${esc(t.lifeH)}</h2>${['life1', 'life2', 'life3'].map(f => `<p>${esc(tx(f))}</p>`).join('')}</section>
 <section class="lastwords"><h2>${esc(t.lastH)}</h2><p>${esc(tx('lastpre'))}</p>${lastQ}<p>${esc(tx('lastpost'))}</p><p class="src">${esc(tx('lifesrc'))}</p></section>` : '';
-  const q0 = lang === 'he' ? p.sayings[0].he : p.sayings[0].en;
+  const q0 = said(lang, p.sayings[0]);
   const shareText = `${bare(d.name)}:\n${q0.length > 260 ? q0.slice(0, 259).replace(/\s+\S*$/, '') + '…' : q0}`;
   const when = d.when ? `<p class="when">${esc(d.when)}</p>` : '';
   const scan = (p.sayings.find(s => s.scan) || {}).scan;
@@ -702,14 +709,15 @@ ${card}
 <section class="bio">${d.fromBook ? `<p class="label">${esc(t.fromBook)}</p>` : ''}<p>${esc(d.bio)}</p>${placeList(lang, p)}</section>
 ${card ? `<section class="rsays">${says}</section>` : ''}
 </div>
-${ctx}
+${p.more ? '' : ctx}
 ${card ? '' : `<section>${says}</section>`}
+${p.more ? ctx : ''}
 <div class="sharehere">${shareRow(lang, `rabbis/${p.slug}/`, shareText, `${bare(d.name)} | ${t.site}`)}</div><script src="/assets/card.js" defer></script>
 ${life}
 ${video}
 ${links}`;
   const first = p.sayings[0];
-  return layout(lang, `rabbis/${p.slug}/`, { title: bare(d.name), desc: lang === 'he' ? first.he : first.en, body, active: 'rabbis', og: first.scan ? `/img/zb/t/${first.scan}` : null, share: false });
+  return layout(lang, `rabbis/${p.slug}/`, { title: bare(d.name), desc: said(lang, first), body, active: 'rabbis', og: first.scan ? `/img/zb/t/${first.scan}` : null, share: false });
 }
 
 function rabbisIndex(lang) {
@@ -858,7 +866,7 @@ function sheet(lang, coll) {
   const entry = (name, title, he, en, no) => `<li><b>${no ? `<i>${no}</i> ` : ''}${esc(bare(name))}</b>${title ? ` <span>${esc(title)}</span>` : ''}<br>${esc(lang === 'he' ? he : en)}</li>`;
   const main = el ? EL.map(it => entry(bySlug[it.slug][lang].name, bySlug[it.slug][lang].title, it.he_quote, it.en_quote, it.no))
     : TR.sayings.map(s => { const p = people.find(x => x.coll === 'territories' && x.sayings.some(y => y.n === s.n)); return entry(p[lang].name, '', s.he_quote, s.en_quote, s.n); });
-  const more = el ? [] : people.filter(p => p.more).map(p => entry(p[lang].name, p[lang].title, p.sayings[0].he, p.sayings[0].en, ''));
+  const more = el ? [] : people.filter(p => p.more).map(p => entry(p[lang].name, p[lang].title, said('he', p.sayings[0]), said('en', p.sayings[0]), ''));
   const fonts = { ru: '&family=Noto+Serif:wght@400;700&family=Noto+Sans:wght@400;700', am: '&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Sans+Ethiopic:wght@400;700' }[cur] || '';
   const size = (SHEET_FIT[cur] || {})[coll] || 8.4;
   const title = el ? t.elTitle : t.terrTitle;
@@ -915,10 +923,10 @@ EL.forEach(it => ['name', 'title', 'quote', 'date', 'bio'].forEach(f => bind(`el
 TR.themes.forEach(x => bind(`tr.theme.${x.id}`, x.he, x, 'en'));
 Object.entries(TR.rabbis).forEach(([k, r]) => ['name', 'short', 'bio', 'context'].forEach(f => bind(`tr.rabbi.${k}.${f}`, r['he_' + f], r, 'en_' + f)));
 TR.sayings.forEach(x => ['quote', 'note'].forEach(f => bind(`tr.say.${x.n}.${f}`, x['he_' + f], x, 'en_' + f)));
-TR.opening.forEach((o, i) => { [['hen', 'hhe', 'title'], ['en', 'he', 'text'], ['nen', 'nhe', 'note'], ['ben', 'bhe', 'bio'], ['plen', 'plhe', 'place']].forEach(([e, h, f]) => bind(`tr.open.${i}.${f}`, o[h], o, e)); (o.list || []).forEach((m, j) => bind(`tr.open.${i}.member.${j}`, m[0], m, 1)); });
+{ let oi = 0; TR.opening.forEach(o => { const i = o.key || oi++; [['hen', 'hhe', 'title'], ['en', 'he', 'text'], ['nen', 'nhe', 'note'], ['ben', 'bhe', 'bio'], ['plen', 'plhe', 'place']].forEach(([e, h, f]) => bind(`tr.open.${i}.${f}`, o[h], o, e)); (o.list || []).forEach((m, j) => bind(`tr.open.${i}.member.${j}`, m[0], m, 1)); }); }
 TR.appendix_docs.forEach((d, i) => bind(`tr.appx.${i}`, d.he, d, 'en'));
 bind('tr.pending', TR.pending_bio.he, TR.pending_bio, 'en');
-(TR.more || []).forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src'].forEach(f => bind(`tr.more.${o.key}.${f}`, o['he_' + f], o, 'en_' + f)));
+(TR.more || []).forEach(o => ['name', 'short', 'title', 'bio', 'lead', 'quote', 'src', 'context'].forEach(f => bind(`tr.more.${o.key}.${f}`, o['he_' + f], o, 'en_' + f)));
 OT.forEach(o => ['name', 'short', 'title', 'bio', 'quote', 'src', 'photo', 'life1', 'life2', 'life3', 'lastpre', 'last1', 'last2', 'lastpost', 'lifesrc'].forEach(f => bind(`more.${o.slug}.${f}`, o['he_' + f], o, 'en_' + f)));
 const flatten = () => B.map(b => ({ k: b.key, he: b.he, en: b.orig }));
 function applyPack(pack, dir) { const missing = []; B.forEach(b => { const v = pack[b.key]; if (typeof v === 'string' && v.trim()) b.obj[b.prop] = v; else { b.obj[b.prop] = b.orig; missing.push(b.key); } }); L.en.dir = dir; return missing; }

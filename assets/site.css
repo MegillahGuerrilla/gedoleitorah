@@ -91,6 +91,7 @@ main{padding-block:28px 56px}
 .who a{text-decoration:none}.who a:hover{text-decoration:underline}
 .ttl{font-weight:400;color:var(--muted);font-size:.92rem}
 .src{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.lead{margin:8px 0 2px;color:var(--muted);font-size:.98rem}
 .docs{display:grid;gap:14px}
 .doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .doc h3{margin-top:0}
