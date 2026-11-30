@@ -27,3 +27,10 @@ Do not edit any other file. Do not run the site build. Do not use git.
 
 Report in under 150 words: which keys you changed and why (old text, new text), anything you could not settle,
 and your verdict: fit to publish?
+
+## One correction to the source after translation began
+`qa.items.3.a.1`: the English first read "…is bound by it: “certainly this has no connection to the question.”" The
+words "is bound by it" are not in the Hebrew and have been removed. The sentence now reads: "Rabbi Trebnik writes that
+even for one who opposes the Zionist idea, and sees here no beginning of the redemption but “a doubled and redoubled
+darkness,” “certainly this has no connection to the question.”" Make the translation follow the Hebrew: if it carries
+any equivalent of "is bound by it", take it out.
