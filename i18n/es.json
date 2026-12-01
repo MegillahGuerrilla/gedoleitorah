@@ -49,7 +49,7 @@
  "ui.note": "Nota",
  "ui.collection": "Colección",
  "ui.allRabbis": "Todos los rabinos",
- "ui.rabbisLede": "Todos los rabinos cuyas palabras aparecen en este sitio, por colección y comunidad.",
+ "ui.rabbisLede": "Todos los rabinos cuyas palabras aparecen en este sitio, ordenados por pregunta y por el grupo al que pertenecen.",
  "ui.mapTitle": "De dónde vinieron y dónde ejercieron",
  "ui.mapLede": "Cada punto es un lugar donde nació o ejerció uno de los rabinos. Toque un punto para ver quién. Los lugares que no han sido verificados no se muestran.",
  "ui.views.europe": "Europa y Medio Oriente",
