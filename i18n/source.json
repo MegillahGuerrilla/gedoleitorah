@@ -936,21 +936,11 @@
  },
  {
   "k": "qa.items.7.q",
-  "he": "מהן שתי הפאות שעליהן שם של ספר?",
-  "en": "What are the two facets that carry a book’s name?"
- },
- {
-  "k": "qa.items.7.a.0",
-  "he": "ליטוש סימטרי משאיר לעיתים פאה אחת יתרה בחצי האבן. על הפאה הזאת חקוק שם הספר של אותו חצי, והיא פותחת את האוסף שלו.",
-  "en": "A symmetrical cut can leave one facet over in a half of the stone. That facet carries the name of the half’s book and opens its collection."
- },
- {
-  "k": "qa.items.8.q",
   "he": "האם כל הדברים הם מה שכתבו הרבנים עצמם?",
   "en": "Are all the statements the rabbis’ own written words?"
  },
  {
-  "k": "qa.items.8.a.0",
+  "k": "qa.items.7.a.0",
   "he": "רובם. כשהדברים הגיעו אלינו מפי אחר (תלמיד, דובר, עיתון, או כינוס שקיבל פסק), הדבר כתוב בשורה שמתחתם. לכל דבר מצוין מקורו.",
   "en": "Most are. Where a statement reaches us through someone else (a student, a spokesman, a newspaper, or a gathering that adopted a ruling), the line beneath it says so. Every statement carries its source."
  },
