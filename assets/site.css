@@ -231,6 +231,7 @@ main.bleed>.wrap{padding-block:28px 8px}
 .nav a[aria-current="page"]{background:transparent;color:var(--goldb);box-shadow:inset 0 -2px 0 var(--goldb);border-radius:0}
 .foot{background:var(--wood2);color:#cdbb99;border-top:1px solid var(--goldb);margin-top:8px}
 .foot a{color:var(--goldb)}
+.foot .siteby{font-size:.92em;margin-top:10px}
 
 .heroband{position:relative;overflow:hidden;color:var(--cream);text-align:center;
   background:radial-gradient(ellipse 46% 60% at 50% 36%,rgba(236,160,50,.34),rgba(236,160,50,0) 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px,rgba(255,220,160,.025) 9px 10px,transparent 10px 23px),linear-gradient(180deg,#3d2315 0%,#2a170d 55%,#1c0f08 100%)}

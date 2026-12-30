@@ -279,12 +279,19 @@ ${SITE_LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="https://
 <main id="main" class="${bleed ? 'bleed' : 'wrap' + (wide ? ' wide' : '')}">
 ${body}
 </main>
-<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'questions/')}">${esc0(QA[lang].title)}</a> · <a href="${url(lang, 'about/')}">${esc0(ABOUT[lang].foot)}</a> · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p></div></footer>
+<footer class="foot"><div class="wrap">${share === false ? '' : shareRow(lang, p, shareText || (title ? `${title} | ${t.site}` : `${t.site}: ${desc || t.tagline}`), full)}<p>${esc0(t.footer)}</p><p><a href="${url(lang)}">${esc0(t.site)}</a> · gedoleitorah.com · <a href="${url(lang, 'questions/')}">${esc0(QA[lang].title)}</a> · <a href="${url(lang, 'about/')}">${esc0(ABOUT[lang].foot)}</a> · <a href="${url(lang, 'support/')}">${esc0(SUP[lang].foot)}</a></p>${siteBy(code(lang))}</div></footer>
 ${SHARE_JS}<script src="/assets/count.js" defer></script>
 </body>
 </html>
 `;
 }
+
+// The small line at the foot: who built the site. The Hebrew and Spanish editions lead to the Hebrew and Spanish pages there.
+const SITE_BY = {
+  en: ['Site by', '', 'en'], he: ['בניית האתר:', 'he/', 'he'], es: ['Sitio creado por', 'es/', 'es'], fr: ['Site réalisé par', '', 'en'],
+  ru: ['Создание сайта:', '', 'en'], yi: ['דער וועבזייטל איז געבויט דורך', '', 'en'], am: ['ድረ ገጽ ግንባታ፦', '', 'en'],
+};
+const siteBy = (lang) => { const [say, path, to] = SITE_BY[lang] || SITE_BY.en; return `<p class="siteby">${say} <a href="https://bestsiteforward.com/${path}" hreflang="${to}" rel="noopener"><bdi lang="en" dir="ltr">Best Site Forward</bdi></a></p>`; };
 
 // ---------- pieces ----------
 const paras = s => String(s).split('\n').filter(x => x.trim()).map(x => `<p>${esc(x)}</p>`).join('');
